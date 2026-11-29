@@ -90,6 +90,120 @@ export default function StudyAbroadHero() {
 
 
 
+                        <div class="study-abroad-hero-trust">
+
+                            <div class="study-abroad-trust-item">
+
+                                <strong>
+                                    Global
+                                </strong>
+
+                                <span>
+                                    study destinations
+                                </span>
+
+                            </div>
+
+
+                            <div class="study-abroad-trust-divider"></div>
+
+
+                            <div class="study-abroad-trust-item">
+
+                                <strong>
+                                    Course
+                                </strong>
+
+                                <span>
+                                    and university options
+                                </span>
+
+                            </div>
+
+
+                            <div class="study-abroad-trust-divider"></div>
+
+
+                            <div class="study-abroad-trust-item">
+
+                                <strong>
+                                    Application
+                                </strong>
+
+                                <span>
+                                    planning guidance
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="study-abroad-search-suggestions">
+
+
+
+                            <a href="#study-abroad-universities">
+                                Universities
+                            </a>
+
+                            <a href="#study-abroad-course-explorer">
+                                Courses
+                            </a>
+
+                            <a href="#study-abroad-scholarships">
+                                Scholarships
+                            </a>
+
+                            <a href="#study-abroad-destinations">
+                                Study in the USA
+                            </a>
+
+                            <a href="#study-abroad-destinations">
+                                Study in the UK
+                            </a>
+
+                            <a href="#study-abroad-destinations">
+                                Study in Germany
+                            </a>
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div class="study-abroad-hero-visual">
+
+                        <div
+                            class="study-abroad-hero-card"
+                            aria-label="Study abroad planning overview"
+                        >
+
+
+                            <div class="study-abroad-card-header">
+
+                                <div>
+                                    <span>
+                                        STEPINSTUDENTS
+                                    </span>
+
+                                    <strong>
+                                        Your Study Abroad Plan
+                                    </strong>
+                                </div>
+
+                                <a class="study-abroad-card-status" href="#study-abroad-destination-explorer">
+                                    <span></span>
+                                    Explore
+                                </a>
+
+                            </div>
+
+
+
+                        <div class="study-abroad-search-panel">
                         <div class="institution-search-widget study-abroad-search-widget">
                             <form
                                 class="study-abroad-search"
@@ -183,38 +297,6 @@ export default function StudyAbroadHero() {
 
 
 
-                        <div class="study-abroad-search-suggestions">
-
-
-
-                            <a href="#study-abroad-universities">
-                                Universities
-                            </a>
-
-                            <a href="#study-abroad-course-explorer">
-                                Courses
-                            </a>
-
-                            <a href="#study-abroad-scholarships">
-                                Scholarships
-                            </a>
-
-                            <a href="#study-abroad-destinations">
-                                Study in the USA
-                            </a>
-
-                            <a href="#study-abroad-destinations">
-                                Study in the UK
-                            </a>
-
-                            <a href="#study-abroad-destinations">
-                                Study in Germany
-                            </a>
-
-                        </div>
-
-
-
                         <div class="study-abroad-hero-actions">
 
                             <a
@@ -255,108 +337,10 @@ export default function StudyAbroadHero() {
 
                         </div>
 
-
-
-                        <div class="study-abroad-hero-trust">
-
-                            <div class="study-abroad-trust-item">
-
-                                <strong>
-                                    Global
-                                </strong>
-
-                                <span>
-                                    study destinations
-                                </span>
-
-                            </div>
-
-
-                            <div class="study-abroad-trust-divider"></div>
-
-
-                            <div class="study-abroad-trust-item">
-
-                                <strong>
-                                    Course
-                                </strong>
-
-                                <span>
-                                    and university options
-                                </span>
-
-                            </div>
-
-
-                            <div class="study-abroad-trust-divider"></div>
-
-
-                            <div class="study-abroad-trust-item">
-
-                                <strong>
-                                    Application
-                                </strong>
-
-                                <span>
-                                    planning guidance
-                                </span>
-
-                            </div>
-
                         </div>
 
-                    </div>
 
 
-
-                    <div class="study-abroad-hero-visual">
-
-                        <div
-                            class="study-abroad-hero-card"
-                            aria-label="Study abroad planning overview"
-                        >
-
-
-                            <div class="study-abroad-card-header">
-
-                                <div>
-                                    <span>
-                                        STEPINSTUDENTS
-                                    </span>
-
-                                    <strong>
-                                        Your Study Abroad Plan
-                                    </strong>
-                                </div>
-
-                                <a class="study-abroad-card-status" href="#study-abroad-destination-explorer">
-                                    <span></span>
-                                    Explore
-                                </a>
-
-                            </div>
-
-
-
-                            <div class="study-abroad-plan-progress">
-
-                                <div class="study-abroad-progress-label">
-
-                                    <span>
-                                        Planning progress
-                                    </span>
-
-                                    <strong>
-                                        25%
-                                    </strong>
-
-                                </div>
-
-                                <div class="study-abroad-progress-bar">
-                                    <span></span>
-                                </div>
-
-                            </div>
 
 
 
@@ -455,34 +439,9 @@ export default function StudyAbroadHero() {
 
                             <div class="study-abroad-card-footer">
 
-                                <div class="study-abroad-card-footer-icon">
 
-                                    <svg
-                                        width="20"
-                                        height="20"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <circle cx="12" cy="12" r="9"></circle>
-                                        <path d="M12 7v5l3 2"></path>
-                                    </svg>
 
-                                </div>
 
-                                <div>
-                                    <strong>
-                                        Start planning early
-                                    </strong>
-
-                                    <span>
-                                        Deadlines vary by university and course
-                                    </span>
-                                </div>
 
                             </div>
 

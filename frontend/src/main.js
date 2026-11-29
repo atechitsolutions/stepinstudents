@@ -278,9 +278,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
         primaryNavigation.addEventListener("click", (event) => {
             const dropdownLink = event.target.closest(".navbar-dropdown-link");
-            if (dropdownLink && window.matchMedia("(max-width: 768px)").matches) {
+            if (dropdownLink) {
                 const dropdown = dropdownLink.closest(".navbar-dropdown");
-                if (dropdown && !dropdown.classList.contains("is-open")) {
+                const isDesktop = !window.matchMedia("(max-width: 768px)").matches;
+
+                if (isDesktop) {
+                    event.preventDefault();
+                    const isOpen = dropdown.classList.contains("is-open");
+                    primaryNavigation
+                        .querySelectorAll(".navbar-dropdown.is-open")
+                        .forEach((item) => item.classList.remove("is-open"));
+                    primaryNavigation
+                        .querySelectorAll(".navbar-dropdown-link[aria-expanded='true']")
+                        .forEach((link) => link.setAttribute("aria-expanded", "false"));
+                    if (!isOpen) {
+                        dropdown.classList.add("is-open");
+                        dropdownLink.setAttribute("aria-expanded", "true");
+                    }
+                    return;
+                }
+
+                if (!dropdown.classList.contains("is-open")) {
                     event.preventDefault();
                     primaryNavigation
                         .querySelectorAll(".navbar-dropdown.is-open")

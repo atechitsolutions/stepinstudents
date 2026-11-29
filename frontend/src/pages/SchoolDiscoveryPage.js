@@ -308,7 +308,7 @@ function matches(record, filter) {
 
 function matchesSchoolGroup(record, group) {
     if (group === "all") return true;
-    if (group === "regular") return Boolean(record.isCoreSchool);
+    if (group === "regular") return Boolean(record.isCoreSchool) && !record.isBoardingDirectoryListing && record.schoolTypeGroup !== "boarding";
     const status = `${record.status} ${record.description}`.toLowerCase();
     if (group === "boarding") {
         // Only include an explicit boarding-directory entry or a school whose
@@ -386,13 +386,13 @@ export function SchoolDiscoveryPage() {
         <div class="sd-container">
             <header class="sd-page-heading"><div><span class="sd-eyebrow">SCHOOL DIRECTORY</span><h1>Top Schools in India</h1></div><span class="sd-directory-badge">${listings.length} listings</span></header>
             <section class="sd-search-panel" aria-label="Search schools by region">
-                <div class="sd-search-fields"><label class="sd-select-field"><span>Region</span><select id="sd-region"><option value="">All India</option>${options}</select></label><label class="sd-category-field"><span>School category</span><select id="sd-school-group">${schoolGroupOptions}</select></label><label class="sd-query-field"><span>School or city</span><input id="sd-query" type="search" placeholder="Search school or city" autocomplete="off"></label><button id="sd-search-button" class="sd-button sd-button-primary" type="button">Search</button></div>
+                <div class="sd-search-fields"><label class="sd-select-field"><span>Region</span><select id="sd-region"><option value="">All India</option>${options}</select></label><label class="sd-category-field"><span>School category</span><select id="sd-school-group">${schoolGroupOptions}</select></label><label class="sd-query-field"><span>School or city</span><div class="sd-query-wrapper"><input id="sd-query" type="search" placeholder="Search school or city" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sd-query-suggestions"><span class="sd-query-arrow" aria-hidden="true">⌄</span></div><div id="sd-query-suggestions" class="sd-query-suggestions" role="listbox" hidden></div></label><button id="sd-search-button" class="sd-button sd-button-primary" type="button">Search</button></div>
                 <div class="sd-results-summary" aria-live="polite"><strong id="sd-selected-region">All India</strong><span><b id="sd-result-count">${listings.length}</b> schools</span></div>
             </section>
             <section class="sd-directory" aria-label="School directory">
-                <div class="sd-directory-toolbar"><div><span class="sd-eyebrow">DISCOVER</span><h2>Find your school</h2></div><button id="sd-clear-filters" class="sd-clear-button" type="button">Clear filters</button></div>
+                <div class="sd-directory-toolbar"><div><span class="sd-eyebrow">DISCOVER</span><h2>Find your school</h2></div></div>
                 <div class="sd-extra-school-filters" role="group" aria-label="More school filters"><span class="sd-filter-heading">More filters</span>
-                <div class="sd-filter-list" role="group" aria-label="Filter schools">${filterButtons}</div>
+                <div class="sd-filter-controls"><div class="sd-filter-list" role="group" aria-label="Filter schools">${filterButtons}</div><button id="sd-clear-filters" class="sd-clear-button" type="button">Clear filters</button></div>
                 </div>
                 <div id="sd-school-grid" class="sd-school-grid">${listings.map((record, index) => schoolCard(record, index, "")).join("")}</div>
                 <div id="sd-empty-state" class="sd-empty-state" hidden><strong id="sd-empty-title">No schools match these filters.</strong><span id="sd-empty-description">Try clearing a filter or choosing another region.</span></div>
@@ -412,6 +412,7 @@ export function initSchoolDiscoveryPage() {
     const regionSelect = root.querySelector("#sd-region");
     const schoolGroupSelect = root.querySelector("#sd-school-group");
     const queryInput = root.querySelector("#sd-query");
+    const suggestions = root.querySelector("#sd-query-suggestions");
     const grid = root.querySelector("#sd-school-grid");
     const resultCount = root.querySelector("#sd-result-count");
     const selectedRegion = root.querySelector("#sd-selected-region");
@@ -430,7 +431,18 @@ export function initSchoolDiscoveryPage() {
     const initialSchoolQuery = searchParams.get("q");
     if (initialSchoolQuery) queryInput.value = initialSchoolQuery;
     let selected = new Set();
+    let activeSuggestion = -1;
     const byId = new Map(listings.map((record) => [record.id, record]));
+
+    if (!document.documentElement.dataset.schoolRecommendationBound) {
+        document.documentElement.dataset.schoolRecommendationBound = "true";
+        document.addEventListener("school-recommendation-select", (event) => {
+            const school = listings.find((record) => record.name === event.detail?.name);
+            if (!school) return;
+            const schoolCardElement = grid.querySelector(`[data-school-id="${CSS.escape(school.id)}"]`);
+            schoolCardElement?.querySelector('[data-school-action="details"]')?.click();
+        });
+    }
 
     const render = () => {
         const query = queryInput.value.trim().toLocaleLowerCase();
@@ -470,6 +482,29 @@ export function initSchoolDiscoveryPage() {
         }
     };
 
+    const hideSuggestions = () => {
+        suggestions.hidden = true;
+        suggestions.replaceChildren();
+        queryInput.setAttribute("aria-expanded", "false");
+        queryInput.removeAttribute("aria-activedescendant");
+        activeSuggestion = -1;
+    };
+    const updateSuggestions = () => {
+        const query = queryInput.value.trim().toLocaleLowerCase();
+        if (!query) return hideSuggestions();
+        const regionRecords = activeRegion ? listings.filter((record) => record.regions?.includes(activeRegion)) : listings;
+        const matches = regionRecords
+            .filter((record) => matchesSchoolGroup(record, activeSchoolGroup))
+            .filter((record) => `${record.name} ${record.city} ${record.state}`.toLocaleLowerCase().includes(query))
+            .slice(0, 6);
+        if (!matches.length) return hideSuggestions();
+        suggestions.innerHTML = matches.map((record, index) =>
+            `<div id="sd-suggestion-${index}" class="sd-query-suggestion" role="option" aria-selected="false" data-suggestion-query="${escapeHtml(record.name)}" tabindex="0"><strong>${escapeHtml(record.name)}</strong><span>${escapeHtml(record.city)}, ${escapeHtml(record.state)}</span></div>`,
+        ).join("");
+        suggestions.hidden = false;
+        queryInput.setAttribute("aria-expanded", "true");
+    };
+
     root.querySelector("#sd-search-button").addEventListener("click", () => {
         activeRegion = regionSelect.value;
         render();
@@ -478,7 +513,32 @@ export function initSchoolDiscoveryPage() {
         activeRegion = regionSelect.value;
         render();
     });
-    queryInput.addEventListener("input", render);
+    queryInput.addEventListener("input", () => { render(); updateSuggestions(); });
+    queryInput.addEventListener("keydown", (event) => {
+        const items = [...suggestions.querySelectorAll("[role=option]")];
+        if (event.key === "Escape") return hideSuggestions();
+        if (!items.length) { if (event.key === "Enter") hideSuggestions(); return; }
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            activeSuggestion = (activeSuggestion + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+            items.forEach((item, index) => item.setAttribute("aria-selected", String(index === activeSuggestion)));
+            queryInput.setAttribute("aria-activedescendant", items[activeSuggestion].id);
+        } else if (event.key === "Enter" && activeSuggestion >= 0) {
+            event.preventDefault();
+            queryInput.value = items[activeSuggestion].dataset.suggestionQuery;
+            hideSuggestions();
+            render();
+        }
+    });
+    suggestions.addEventListener("click", (event) => {
+        const option = event.target.closest("[data-suggestion-query]");
+        if (!option) return;
+        queryInput.value = option.dataset.suggestionQuery;
+        hideSuggestions();
+        render();
+        queryInput.focus();
+    });
+    queryInput.addEventListener("blur", () => setTimeout(hideSuggestions, 120));
     schoolGroupSelect.addEventListener("change", () => {
         activeSchoolGroup = schoolGroupSelect.value;
         render();

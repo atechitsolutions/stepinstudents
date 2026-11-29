@@ -23,11 +23,11 @@ export default function Header() {
                         <span>JD</span><span>AR</span><span>PS</span><span>MK</span><b>+</b>
                     </span>
                     <span class="community-promo-copy">
-                        <strong>Global Student Community</strong>
+                        <strong>Global Student LinkUp</strong>
                         <small>Connect · Discuss · Share </small>
                     </span>
                     <span class="community-promo-live"><i></i> LIVE</span>
-                    <span class="community-promo-cta">Explore Community <b aria-hidden="true">→</b></span>
+                    <span class="community-promo-cta">Explore LinkUp <b aria-hidden="true">→</b></span>
                 </a>
                 `
                         : `

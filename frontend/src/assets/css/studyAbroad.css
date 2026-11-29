@@ -2073,3 +2073,15 @@
         margin-top: 26px;
     }
 }
+
+.study-abroad-page .study-abroad-search-panel{position:relative;z-index:4;width:min(100%,900px);margin-top:20px;padding:12px 14px 14px;border:1px solid rgba(214,226,240,.95);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 14px 36px rgba(19,48,79,.12);backdrop-filter:blur(10px)}.study-abroad-page .study-abroad-search-panel .study-abroad-search-widget{margin:0}.study-abroad-page .study-abroad-search-panel .study-abroad-search-suggestions{margin-top:12px}.study-abroad-page .study-abroad-search-panel .study-abroad-hero-actions{margin-top:18px}@media(max-width:680px){.study-abroad-page .study-abroad-search-panel{padding:10px;border-radius:14px}.study-abroad-page .study-abroad-search-panel .study-abroad-search-suggestions{gap:8px 10px}.study-abroad-page .study-abroad-search-panel .study-abroad-hero-actions{gap:8px}.study-abroad-page .study-abroad-search-panel .study-abroad-primary-button,.study-abroad-page .study-abroad-search-panel .study-abroad-secondary-button{min-height:44px;padding-inline:12px}}
+
+.study-abroad-page .study-abroad-hero-card>.study-abroad-search-panel{width:100%;max-width:none;margin:16px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}.study-abroad-page .study-abroad-hero-card .study-abroad-search-suggestions{margin-top:12px;color:#667085}.study-abroad-page .study-abroad-hero-card .study-abroad-search-suggestions a{color:#344054}.study-abroad-page .study-abroad-hero-card .study-abroad-hero-actions{margin-top:16px}.study-abroad-page .study-abroad-hero-card .study-abroad-plan-progress{margin-top:20px}
+
+.study-abroad-page .study-abroad-hero-card{border-color:transparent!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.study-abroad-page .study-abroad-hero-card .study-abroad-card-header{border-bottom-color:rgba(255,255,255,.56)}.study-abroad-page .study-abroad-hero-card .study-abroad-card-header span,.study-abroad-page .study-abroad-hero-card .study-abroad-card-header strong{ text-shadow:0 1px 8px rgba(255,255,255,.75)}
+
+.study-abroad-page .study-abroad-hero-card .study-abroad-plan-list{margin-top:24px!important}
+
+.study-abroad-page .study-abroad-hero{min-height:0!important;padding-bottom:36px!important}@media(min-width:1101px){.study-abroad-page .study-abroad-hero{min-height:0!important;padding-bottom:36px!important}}
+
+#study-abroad-hero.study-abroad-hero{height:auto!important;min-height:0!important;padding-top:8px!important;padding-bottom:18px!important}#study-abroad-hero .study-abroad-hero-layout{height:auto!important;min-height:0!important;align-items:start!important}#study-abroad-hero .study-abroad-hero-visual{min-height:0!important;padding-top:0!important;padding-bottom:0!important}

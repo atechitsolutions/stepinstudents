@@ -332,7 +332,7 @@ function destinationCountryPanel(country) {
             <div class="edu-study-column"><h4>Popular specialisations</h4>${data.specializations.map((name) => internalLink(name, name)).join("")}</div>
             <div class="edu-study-column"><h4>Universities to explore</h4>${data.universities.map((name) => `<a href="#study-abroad-country-comparison">${name}</a>`).join("")}</div>
             <div class="edu-study-column"><h4>Study guides</h4>${DESTINATION_GUIDES.map(([name, href]) => `<a href="${href}">${name}</a>`).join("")}</div>
-            <p class="edu-destination-note">Topic links open StepInStudents discovery. University and programme details can change; confirm them with the institution. This menu does not rank universities.</p>
+
         </section>`;
 }
 

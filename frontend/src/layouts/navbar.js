@@ -32,12 +32,12 @@ export default function Navbar() {
             <div class="navbar-dropdown">
 
                 <a
-                    href="/schools"
+                    href="#"
                     class="navbar-link navbar-dropdown-link"
                     data-school-root
-                    data-auth-required="true"
                     aria-expanded="false"
                     aria-label="Schools"
+                    data-schools-dropdown
                 >
 
                     <span>
@@ -58,27 +58,24 @@ export default function Navbar() {
                 <div class="navbar-dropdown-menu">
 
                     <a
-                        href="/#play-school"
+                        href="/schools?category=playschool"
                         class="navbar-dropdown-item"
-                        data-auth-required="true"
                     >
                         Play Schools
                     </a>
 
 
                     <a
-                        href="/#pre-school"
+                        href="/schools?category=preschool"
                         class="navbar-dropdown-item"
-                        data-auth-required="true"
                     >
                         Pre Schools
                     </a>
 
 
                     <a
-                        href="/#boarding-schools"
+                        href="/schools?category=boarding"
                         class="navbar-dropdown-item"
-                        data-auth-required="true"
                     >
                         Boarding Schools
                     </a>

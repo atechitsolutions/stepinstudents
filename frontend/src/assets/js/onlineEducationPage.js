@@ -1037,7 +1037,7 @@ export async function initOnlineEducationPage() {
                 ? candidateInstitutionUrl
                 : "";
         const campusImage = safeExternalUrl(
-            directoryInstitution.imageUrl || INSTITUTION_CAMPUS_IMAGES[directoryInstitution.id],
+            directoryInstitution.imageUrl || CAMPUS_IMAGE_URLS[directoryInstitution.id],
         );
 
         const details = [
@@ -1072,16 +1072,7 @@ export async function initOnlineEducationPage() {
             </dl>
 
             <div class="oe-dialog-actions">
-                ${
-                    institutionUrl
-                        ? `<a
-                            class="oe-button oe-outline"
-                            href="${escapeHTML(institutionUrl)}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >Official Website ↗</a>`
-                        : ""
-                }
+
 
                 <button
                     type="button"

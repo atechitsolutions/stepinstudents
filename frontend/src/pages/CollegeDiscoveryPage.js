@@ -5,6 +5,33 @@ import photoSourceData from "../data/domestic-college-photo-sources.json";
 import { submitCollegeEnquiry } from "../services/collegePartnerService.js";
 
 const api = `${API_BASE_URL}/api/institution/domestic`;
+const indianStatesAndTerritories = [
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
+    "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh",
+    "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+    "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh",
+    "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh",
+    "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh",
+    "Lakshadweep", "Puducherry",
+];
+const stateByCollegeCity = {
+    Ahmedabad: "Gujarat", Aligarh: "Uttar Pradesh", Bareilly: "Uttar Pradesh", Bengaluru: "Karnataka",
+    Bhopal: "Madhya Pradesh", Dehradun: "Uttarakhand", Dewas: "Madhya Pradesh", Gandhinagar: "Gujarat",
+    "Greater Noida": "Uttar Pradesh", Gurugram: "Haryana", Hyderabad: "Telangana", Indore: "Madhya Pradesh",
+    Jaipur: "Rajasthan", Kanpur: "Uttar Pradesh", Karjat: "Maharashtra", Kolkata: "West Bengal",
+    Lucknow: "Uttar Pradesh", Manipal: "Karnataka", Mathura: "Uttar Pradesh", Meerut: "Uttar Pradesh",
+    Mehsana: "Gujarat", Mohali: "Punjab", Mumbai: "Maharashtra", "Navi Mumbai": "Maharashtra",
+    "New Delhi": "Delhi", Noida: "Uttar Pradesh", Panipat: "Haryana", Phagwara: "Punjab", Pune: "Maharashtra",
+    Rajkot: "Gujarat", Sonipat: "Haryana", Surat: "Gujarat", Udaipur: "Rajasthan", Ujjain: "Madhya Pradesh",
+    Vadodara: "Gujarat", Varanasi: "Uttar Pradesh", Verna: "Goa",
+};
+const collegeState = (college) => {
+    if (college.state) return college.state;
+    const city = String(college.city || "");
+    const suffixState = city.match(/,\s*([^,]+)$/)?.[1];
+    if (suffixState && indianStatesAndTerritories.includes(suffixState)) return suffixState;
+    return stateByCollegeCity[city] || "";
+};
 const esc = (v = "") =>
     String(v).replace(
         /[&<>"']/g,
@@ -70,7 +97,7 @@ export function CollegesPage() {
     return `<main class="college-discovery-page college-home-page">
         <section class="college-discovery-hero">
             <div class="college-hero-copy"><span class="college-eyebrow">COLLEGE DISCOVERY</span><h1>Discover India's Leading Colleges &amp; Universities</h1><p>Find the right college for your next step.</p>
-                <form class="college-hero-search" data-college-search><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search colleges, universities or courses" aria-label="Search colleges, universities or courses"><button>Explore colleges <span>→</span></button></form>
+                <div class="institution-search-widget college-hero-search-widget"><form class="college-hero-search" data-college-search data-institution-search data-search-suggestions-id="college-hero-suggestions" data-search-results-id="college-hero-results"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search colleges, universities or courses" aria-label="Search colleges, universities or courses" autocomplete="off"><button type="submit">Explore colleges <span>→</span></button></form><div id="college-hero-suggestions" class="institution-search-suggestions-list college-hero-suggestions" role="listbox" aria-label="College suggestions" hidden></div><div id="college-hero-results" class="institution-search-results" hidden></div></div>
             </div>
             <div class="college-hero-image" role="img" aria-label="University campus" style="background-image:linear-gradient(180deg,rgba(7,28,56,.04),rgba(7,28,56,.68)),url('${esc(photoData["EC-IN-PG-IIMB"] || "")}')"><span>Find a campus that moves you forward</span></div>
         </section>
@@ -84,6 +111,7 @@ export function CollegesPage() {
             <div class="college-results-grid college-home-card-grid" data-college-home-pg><p class="college-directory-loading">Loading PG colleges…</p></div>
             <button class="college-home-show-more" type="button" data-show-more="pg" hidden>Show more PG colleges <span>↓</span></button>
         </section>
+        <div class="college-compare-dock college-home-compare-dock" data-college-home-compare hidden></div>
     </main>`;
 }
 
@@ -93,17 +121,16 @@ export function CollegeDirectoryPage(level = "UG") {
             ? "Postgraduate colleges & universities"
             : "Undergraduate colleges & universities";
     return `<main class="college-discovery-page college-directory-page" data-college-directory data-level="${level}">
-        <section class="college-directory-heading"><a class="college-back-link" href="/colleges">← College discovery</a><div><span class="college-eyebrow">${level === "PG" ? "POSTGRADUATE" : "UNDERGRADUATE"} DIRECTORY</span><h1>${title}</h1><p>Search and compare institutions in the StepInStudents directory.</p></div></section>
+        <section class="college-directory-heading"><a class="college-back-link" href="/colleges">← College discovery</a><div><span class="college-eyebrow">${level === "PG" ? "POSTGRADUATE" : "UNDERGRADUATE"} DIRECTORY</span><h1>${title}</h1></div></section>
         <nav class="college-level-tabs" aria-label="Study level"><a class="${level === "UG" ? "active" : ""}" href="/colleges/ug">UG Colleges</a><a class="${level === "PG" ? "active" : ""}" href="/colleges/pg">PG Colleges</a></nav>
         <section class="college-filter-panel" aria-label="College search and filters"><form data-college-filter-form>
-            <label class="college-search-field"><span>Search</span><input name="q" type="search" placeholder="College, university or course"></label>
+            <label class="college-search-field"><span>Search</span><div class="college-directory-search-wrap"><input name="q" type="search" placeholder="College, university or course" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="college-directory-suggestions"><div id="college-directory-suggestions" class="college-directory-suggestions" role="listbox" hidden></div></div></label>
             <label><span>State</span><select name="state"><option value="">All states</option></select></label>
-            <label><span>City</span><select name="city"><option value="">All cities</option></select></label>
-            <label><span>Course / stream</span><input name="course" type="search" placeholder="e.g. science, MBA"></label>
+
             <label><span>Institution type</span><select name="type"><option value="">All types</option><option value="UNIVERSITY">University</option><option value="COLLEGE">College</option><option value="INSTITUTION">Institution</option></select></label>
-            <label><span>Ownership</span><select name="ownership"><option value="">All ownership types</option><option value="government">Government</option><option value="private">Private</option></select></label>
+
             <button class="college-filter-submit" type="submit">Search colleges <span>→</span></button><button class="college-clear-filters" type="reset">Clear filters</button>
-        </form><p class="college-filter-note">Ownership and course details are shown only where available in the institution record.</p></section>
+        </form></section>
         <section class="college-results-section"><div class="college-results-heading"><div><span class="college-eyebrow">STEPINSTUDENTS DIRECTORY</span><h2>Explore institutions</h2></div><p data-college-results-count>Loading directory…</p></div><div class="college-results-grid" data-college-results aria-live="polite"></div><div class="college-pagination" data-college-pagination></div></section>
         <div class="college-compare-dock" data-college-compare hidden></div>
     </main>`;
@@ -137,19 +164,50 @@ function bindDirectory(root) {
     const count = root.querySelector("[data-college-results-count]");
     const pagination = root.querySelector("[data-college-pagination]");
     const dock = root.querySelector("[data-college-compare]");
+    const queryInput = form.elements.q;
+    const suggestions = root.querySelector("#college-directory-suggestions");
     let colleges = [];
     let page = 1;
     const pageSize = 12;
     const chosen = new Set();
+    const hideSuggestions = () => {
+        suggestions.hidden = true;
+        suggestions.replaceChildren();
+        queryInput.setAttribute("aria-expanded", "false");
+    };
+    const updateSuggestions = () => {
+        const query = queryInput.value.trim().toLocaleLowerCase();
+        if (query.length < 2 || !colleges.length) return hideSuggestions();
+        const matches = colleges.filter((item) => {
+            if (!isPhysicalInstitution(item)) return false;
+            const code = String(item.directoryCode || "").toUpperCase();
+            const matchesLevel = level === "PG" ? code.includes("-PG-") || !code.includes("-UG-") : !code.includes("-PG-");
+            const searchable = `${item.name || ""} ${item.city || ""} ${item.state || ""} ${item.popularCourses || ""}`.toLocaleLowerCase();
+            return matchesLevel && searchable.includes(query);
+        }).slice(0, 8);
+        if (!matches.length) return hideSuggestions();
+        suggestions.innerHTML = matches.map((item, index) =>
+            `<button type="button" class="college-directory-suggestion" role="option" aria-selected="false" id="college-directory-suggestion-${index}" data-suggestion-id="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc([item.city, item.state].filter(Boolean).join(", ") || "Location not listed")}</span></button>`,
+        ).join("");
+        suggestions.hidden = false;
+        queryInput.setAttribute("aria-expanded", "true");
+    };
+    queryInput.addEventListener("input", updateSuggestions);
+    queryInput.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hideSuggestions();
+        if (event.key === "Enter" && !suggestions.hidden) {
+            const option = suggestions.querySelector("[data-suggestion-id]");
+            if (option) {
+                event.preventDefault();
+                option.click();
+            }
+        }
+    });
+    form.addEventListener("reset", hideSuggestions);
     const params = () => Object.fromEntries(new FormData(form).entries());
     const updateOptions = () => {
-        for (const field of ["state", "city"]) {
-            const select = form.elements[field];
-            const values = [...new Set(colleges.map((c) => c[field]).filter(Boolean))].sort(
-                (a, b) => a.localeCompare(b),
-            );
-            select.innerHTML = `<option value="">All ${field === "state" ? "states" : "cities"}</option>${values.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}`;
-        }
+        const stateSelect = form.elements.state;
+        stateSelect.innerHTML = `<option value="">All states</option>${indianStatesAndTerritories.map((state) => `<option value="${esc(state)}">${esc(state)}</option>`).join("")}`;
     };
     const apply = () => {
         const f = params();
@@ -177,7 +235,7 @@ function bindDirectory(root) {
             return (
                 matchesLevel &&
                 (!f.q || hay.includes(f.q.toLowerCase())) &&
-                (!f.state || c.state === f.state) &&
+                (!f.state || collegeState(c) === f.state) &&
                 (!f.city || c.city === f.city) &&
                 (!f.course ||
                     String(c.popularCourses || "")
@@ -210,6 +268,10 @@ function bindDirectory(root) {
         page = 1;
         apply();
     });
+    form.elements.state.addEventListener("change", () => {
+        page = 1;
+        apply();
+    });
     form.addEventListener("reset", () =>
         setTimeout(() => {
             page = 1;
@@ -217,6 +279,17 @@ function bindDirectory(root) {
         }, 0),
     );
     root.addEventListener("click", (e) => {
+        const suggestion = e.target.closest("[data-suggestion-id]");
+        if (suggestion) {
+            const item = colleges.find((college) => String(college.id) === suggestion.dataset.suggestionId);
+            hideSuggestions();
+            if (item) {
+                const template = document.createElement("template");
+                template.innerHTML = card(item, 0, level).trim();
+                openCollegeDetails(template.content.firstElementChild);
+            }
+            return;
+        }
         const pager = e.target.closest("[data-page]");
         if (pager) {
             page = Number(pager.dataset.page);
@@ -295,7 +368,7 @@ function bindDirectory(root) {
 function showCompare(items) {
     const modal = document.createElement("div");
     modal.className = "college-compare-modal";
-    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="Compare colleges"><button class="college-modal-close" aria-label="Close">×</button><span class="college-eyebrow">SIDE BY SIDE</span><h2>Compare institutions</h2><div class="college-compare-columns">${items.map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc([c.city, c.state].filter(Boolean).join(", ") || "Location not listed")}</p><p>${esc(c.type || "Institution type not listed")}</p><p>${esc(c.popularCourses || "Courses not listed")}</p>${facts(c).website ? `<a href="${esc(facts(c).website)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>` : ""}</article>`).join("")}</div></section>`;
+    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="Compare colleges"><button class="college-modal-close" aria-label="Close">×</button><span class="college-eyebrow">SIDE BY SIDE</span><h2>Compare institutions</h2><div class="college-compare-columns">${items.map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc([c.city, c.state].filter(Boolean).join(", ") || "Location not listed")}</p><p>${esc(c.type || "Institution type not listed")}</p><p>${esc(c.popularCourses || "Courses not listed")}</p></article>`).join("")}</div></section>`;
     modal.addEventListener("click", (e) => {
         if (e.target === modal || e.target.closest(".college-modal-close")) modal.remove();
     });
@@ -308,7 +381,7 @@ function openCollegeDetails(cardElement) {
     const name = cardElement.dataset.collegeName;
     const image = cardElement.querySelector(".college-card-media img")?.src;
     const website = cardElement.dataset.collegeWebsite;
-    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(name)} details"><button class="college-modal-close" type="button" aria-label="Close details">×</button>${image ? `<img class="college-profile-modal-image" src="${esc(image)}" alt="${esc(name)} campus">` : ""}<span class="college-eyebrow">COLLEGE PROFILE</span><h2>${esc(name)}</h2><p class="college-profile-location">${esc(cardElement.dataset.collegeLocation)}</p><dl class="college-profile-facts"><div><dt>Institution</dt><dd>${esc(cardElement.dataset.collegeType)}</dd></div><div><dt>Study level</dt><dd>${esc(cardElement.dataset.collegeLevel)}</dd></div><div><dt>Programmes</dt><dd>${esc(cardElement.dataset.collegePrograms)}</dd></div></dl><section class="college-profile-overview"><h3>Overview</h3><p>${esc(cardElement.dataset.collegeOverview)}</p></section><div class="college-profile-actions">${website ? `<a class="college-button" href="${esc(website)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>` : ""}<button class="college-button college-button-primary" type="button" data-profile-enquiry>Enquiry →</button></div></section>`;
+    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(name)} details"><button class="college-modal-close" type="button" aria-label="Close details">×</button>${image ? `<img class="college-profile-modal-image" src="${esc(image)}" alt="${esc(name)} campus">` : ""}<span class="college-eyebrow">COLLEGE PROFILE</span><h2>${esc(name)}</h2><p class="college-profile-location">${esc(cardElement.dataset.collegeLocation)}</p><dl class="college-profile-facts"><div><dt>Institution</dt><dd>${esc(cardElement.dataset.collegeType)}</dd></div><div><dt>Study level</dt><dd>${esc(cardElement.dataset.collegeLevel)}</dd></div><div><dt>Programmes</dt><dd>${esc(cardElement.dataset.collegePrograms)}</dd></div></dl><section class="college-profile-overview"><h3>Overview</h3><p>${esc(cardElement.dataset.collegeOverview)}</p></section><div class="college-profile-actions"><button class="college-button college-button-primary" type="button" data-profile-enquiry>Enquiry →</button></div></section>`;
     modal.addEventListener("click", (event) => {
         if (event.target === modal || event.target.closest(".college-modal-close")) modal.remove();
     });
@@ -354,6 +427,17 @@ function openCollegeEnquiry(cardElement) {
 }
 
 export function initCollegeDiscoveryPage() {
+    if (!document.documentElement.dataset.collegeRecommendationBound) {
+        document.documentElement.dataset.collegeRecommendationBound = "true";
+        document.addEventListener("college-recommendation-select", (event) => {
+            const item = event.detail?.item;
+            if (!item) return;
+            const level = /postgraduate|master|phd/i.test(String(item.popularCourses || "")) ? "PG" : "UG";
+            const template = document.createElement("template");
+            template.innerHTML = card(item, 0, level).trim();
+            openCollegeDetails(template.content.firstElementChild);
+        });
+    }
     if (!document.documentElement.dataset.collegeImageFallbackBound) {
         document.documentElement.dataset.collegeImageFallbackBound = "true";
         document.addEventListener(
@@ -378,6 +462,42 @@ export function initCollegeDiscoveryPage() {
     });
     const homeUG = document.querySelector("[data-college-home-ug]");
     const homePG = document.querySelector("[data-college-home-pg]");
+    const homeCompareDock = document.querySelector("[data-college-home-compare]");
+    const homeCompared = new Set();
+    let homeCollegeCatalog = [];
+    const updateHomeCompareDock = () => {
+        if (!homeCompareDock) return;
+        const selected = homeCollegeCatalog.filter((item) => homeCompared.has(String(item.id)));
+        homeCompareDock.hidden = selected.length === 0;
+        homeCompareDock.innerHTML = selected.length
+            ? `<span>${selected.length} selected</span><strong>${selected.map((item) => esc(item.name)).join(" · ")}</strong><button type="button" data-home-clear-compare>Clear</button>${selected.length > 1 ? `<button type="button" data-home-show-compare>Compare selected</button>` : `<small>Select one more institution to compare.</small>`}`
+            : "";
+    };
+    document.querySelector(".college-home-page")?.addEventListener("click", (event) => {
+        const compareButton = event.target.closest?.("[data-compare-id]");
+        if (compareButton) {
+            const id = String(compareButton.dataset.compareId);
+            if (homeCompared.has(id)) homeCompared.delete(id);
+            else if (homeCompared.size < 3) homeCompared.add(id);
+            const selected = homeCompared.has(id);
+            compareButton.setAttribute("aria-pressed", String(selected));
+            compareButton.classList.toggle("is-selected", selected);
+            compareButton.innerHTML = selected ? "Added ✓" : "Compare <span>＋</span>";
+            updateHomeCompareDock();
+            return;
+        }
+        if (event.target.closest?.("[data-home-clear-compare]")) {
+            homeCompared.clear();
+            document.querySelectorAll(".college-home-page [data-compare-id]").forEach((button) => {
+                button.setAttribute("aria-pressed", "false");
+                button.classList.remove("is-selected");
+                button.innerHTML = "Compare <span>＋</span>";
+            });
+            updateHomeCompareDock();
+        } else if (event.target.closest?.("[data-home-show-compare]")) {
+            showCompare(homeCollegeCatalog.filter((item) => homeCompared.has(String(item.id))));
+        }
+    });
     if (!document.documentElement.dataset.collegeCardActionsBound) {
         document.documentElement.dataset.collegeCardActionsBound = "true";
         document.addEventListener("click", (event) => {
@@ -401,6 +521,8 @@ export function initCollegeDiscoveryPage() {
             })
             .then((items) => {
                 const colleges = Array.isArray(items) ? items.filter(isPhysicalInstitution) : [];
+                homeCollegeCatalog = colleges;
+                updateHomeCompareDock();
                 const homeLists = {};
                 const draw = (container, level) => {
                     if (!container) return;
@@ -459,7 +581,7 @@ export function initCollegeDiscoveryPage() {
             .then((c) => {
                 const f = facts(c);
                 const content = detail.querySelector(".college-detail-content");
-                content.innerHTML = `<a class="college-back-link" href="/colleges/ug">← Back to directory</a><span class="college-eyebrow">COLLEGE PROFILE</span><h1>${esc(c.name)}</h1><p class="college-detail-location">${esc([c.city, c.state, c.country].filter(Boolean).join(", "))}</p>${f.image ? `<img class="college-detail-image" src="${esc(f.image)}" alt="${esc(c.name)} campus" loading="lazy">` : ""}<section class="college-detail-facts"><h2>Institution overview</h2><p>${esc(f.description)}</p><dl><dt>Institution type</dt><dd>${esc(c.type || "Not listed")}</dd><dt>Courses</dt><dd>${esc(c.popularCourses || "Not listed")}</dd><dt>Location</dt><dd>${esc([c.city, c.state].filter(Boolean).join(", ") || "Not listed")}</dd></dl>${f.website ? `<a class="college-button college-button-primary" href="${esc(f.website)}" target="_blank" rel="noopener noreferrer">Visit official website ↗</a>` : "<p>Official website not listed.</p>"}</section>`;
+                content.innerHTML = `<a class="college-back-link" href="/colleges/ug">← Back to directory</a><span class="college-eyebrow">COLLEGE PROFILE</span><h1>${esc(c.name)}</h1><p class="college-detail-location">${esc([c.city, c.state, c.country].filter(Boolean).join(", "))}</p>${f.image ? `<img class="college-detail-image" src="${esc(f.image)}" alt="${esc(c.name)} campus" loading="lazy">` : ""}<section class="college-detail-facts"><h2>Institution overview</h2><p>${esc(f.description)}</p><dl><dt>Institution type</dt><dd>${esc(c.type || "Not listed")}</dd><dt>Courses</dt><dd>${esc(c.popularCourses || "Not listed")}</dd><dt>Location</dt><dd>${esc([c.city, c.state].filter(Boolean).join(", ") || "Not listed")}</dd></dl></section>`;
             })
             .catch(() => {
                 detail.innerHTML = `<section class="college-empty-state"><h1>College profile unavailable</h1><p>This institution could not be found in the directory.</p><a href="/colleges">Return to college discovery</a></section>`;

@@ -121,6 +121,27 @@ async function getUnifiedMatches(query) {
     return result.slice(0, 24);
 }
 
+async function getCollegeMatches(query) {
+    const term = norm(query);
+    if (!term) return [];
+    const includes = (value) => norm(value).includes(term);
+    const collegeItems = await getCollegeCatalog();
+    return collegeItems
+        .filter((item) =>
+            includes(`${item.name} ${item.city || ""} ${item.state || ""} ${item.popularCourses || ""}`),
+        )
+        .slice(0, 12)
+        .map((item) => ({
+            name: item.name,
+            location: [item.city, item.state].filter(Boolean).join(", "),
+            category: "College",
+            item,
+            href: /^\d+$/.test(String(item.id))
+                ? `/colleges/${item.id}`
+                : `/colleges/ug?q=${encodeURIComponent(item.name)}`,
+        }));
+}
+
 function renderUnifiedResults(container, matches) {
     if (!matches.length) {
         container.innerHTML =
@@ -274,6 +295,20 @@ function initializeSearchForm(form) {
 
     form.dataset.institutionSearchInitialized = "true";
 
+    const isCollegeHeroSearch = Boolean(form.closest(".college-hero-search-widget"));
+    if (isCollegeHeroSearch && suggestions.parentElement !== document.body) {
+        suggestions.classList.add("college-hero-suggestions-portal");
+        document.body.append(suggestions);
+    }
+    const placeCollegeSuggestions = () => {
+        if (!isCollegeHeroSearch || suggestions.hidden) return;
+        const rect = form.getBoundingClientRect();
+        suggestions.style.left = `${Math.max(8, rect.left)}px`;
+        suggestions.style.top = `${rect.bottom + 2}px`;
+        suggestions.style.width = `${Math.min(rect.width, window.innerWidth - 16)}px`;
+        suggestions.style.maxHeight = `${Math.max(100, window.innerHeight - rect.bottom - 12)}px`;
+    };
+
     let suggestionTimer;
     let latestSuggestionRequest = 0;
 
@@ -299,13 +334,16 @@ function initializeSearchForm(form) {
         }
 
         setSuggestionMessage(suggestions, "Finding matching institutions...");
+        placeCollegeSuggestions();
 
         input.setAttribute("aria-expanded", "true");
 
         suggestionTimer = window.setTimeout(async () => {
             try {
                 let matchingSuggestions;
-                if (form.closest(".study-abroad-search-widget")) {
+                if (form.closest(".college-hero-search-widget")) {
+                    matchingSuggestions = await getCollegeMatches(query);
+                } else if (form.closest(".study-abroad-search-widget")) {
                     const response = await fetchSuggestions(query);
                     matchingSuggestions = (
                         Array.isArray(response?.suggestions) ? response.suggestions : []
@@ -331,9 +369,16 @@ function initializeSearchForm(form) {
 
                     option.type = "button";
                     option.className = "institution-search-suggestion";
+                    if (isCollegeHeroSearch) {
+                        option.style.cssText = "appearance:none;box-sizing:border-box;display:flex;width:100%;height:44px;min-height:44px;margin:0;padding:4px 10px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:0;border-bottom:1px solid #e9eef4;border-radius:0;background:#fff;box-shadow:none;color:#173451;font-family:inherit;font-size:13px;line-height:1.2;text-align:left;transform:none";
+                        option.style.setProperty("border-radius", "0", "important");
+                        option.style.setProperty("box-shadow", "none", "important");
+                        option.style.setProperty("text-align", "left", "important");
+                    }
                     option.setAttribute("role", "option");
                     option.dataset.query = suggestion.name;
                     option.dataset.href = suggestion.href;
+                    option._collegeItem = suggestion.item || null;
                     const metadata = [
                         suggestion.category === "Study Abroad" ? "" : suggestion.category,
                         suggestion.location,
@@ -341,11 +386,18 @@ function initializeSearchForm(form) {
                         .filter(Boolean)
                         .join(" · ");
                     option.innerHTML = `<span>${escapeHtml(suggestion.name)}</span>${metadata ? `<small>${escapeHtml(metadata)}</small>` : ""}`;
+                    if (isCollegeHeroSearch) {
+                        const name = option.querySelector("span");
+                        const location = option.querySelector("small");
+                        if (name) name.style.cssText = "display:block;width:100%;margin:0;color:#173451;font-size:13px;font-weight:700;line-height:1.2;text-align:left";
+                        if (location) location.style.cssText = "display:block;width:100%;margin:2px 0 0;color:#718198;font-size:10px;font-weight:500;line-height:1.2;text-align:left";
+                    }
 
                     suggestions.append(option);
                 });
 
                 suggestions.hidden = false;
+                placeCollegeSuggestions();
             } catch (error) {
                 if (requestNumber !== latestSuggestionRequest) {
                     return;
@@ -361,6 +413,11 @@ function initializeSearchForm(form) {
         }, SUGGESTION_DELAY_MS);
     });
 
+    if (isCollegeHeroSearch) {
+        window.addEventListener("resize", placeCollegeSuggestions);
+        window.addEventListener("scroll", placeCollegeSuggestions, true);
+    }
+
     suggestions.addEventListener("click", (event) => {
         const option = event.target.closest(".institution-search-suggestion");
 
@@ -370,6 +427,18 @@ function initializeSearchForm(form) {
 
         input.value = option.dataset.query || "";
         closeSuggestions(form, suggestions);
+        if (form.closest(".college-hero-search-widget")) {
+            document.dispatchEvent(new CustomEvent("college-recommendation-select", {
+                detail: { item: option._collegeItem },
+            }));
+            return;
+        }
+        if (form.closest(".sd-page")) {
+            document.dispatchEvent(new CustomEvent("school-recommendation-select", {
+                detail: { name: input.value },
+            }));
+            return;
+        }
         if (option.dataset.href && !form.closest(".study-abroad-search-widget")) {
             window.location.assign(option.dataset.href);
             return;

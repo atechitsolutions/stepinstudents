@@ -24,7 +24,7 @@ export default function Hero() {
                         aria-hidden="true"
                     ></span>
 
-                    India's Education Discovery Platform for Schools, Colleges & Universities
+                    India's First Platform Bringing Schools, Colleges & Universities Together
 
                 </div>
 
