@@ -727,6 +727,21 @@
     border-radius: 10px;
 }
 
+#oe-programme-results .oe-course-card-actions [data-compare-programme] {
+    grid-column: 1 / -1;
+}
+
+#oe-programme-results .oe-course-card-actions [data-compare-programme][aria-pressed="true"] {
+    color: #1769d2;
+    border-color: #9dc4f4;
+    background: #eef6ff;
+}
+
+#oe-programme-results .oe-course-card-actions [data-compare-programme]:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
 /* Tablet and mobile */
 @media (max-width: 760px) {
     #oe-programme-results {

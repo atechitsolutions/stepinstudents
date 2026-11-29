@@ -1414,6 +1414,14 @@ export async function initOnlineEducationPage() {
                             class="oe-button oe-primary"
                             data-enquire-programme="${escapeHTML(id)}"
                         >Enquire Now</button>
+
+                        <button
+                            type="button"
+                            class="oe-button oe-outline"
+                            data-compare-programme="${escapeHTML(id)}"
+                            aria-pressed="${compared.includes(String(id))}"
+                            ${!compared.includes(String(id)) && compared.length >= 4 ? "disabled" : ""}
+                        >${compared.includes(String(id)) ? "Added to compare" : "Compare"}</button>
                     </div>
                 </div>
             </article>
@@ -1895,6 +1903,20 @@ export async function initOnlineEducationPage() {
 
         if (enquireButton) {
             openEnquiry("programme", enquireButton.dataset.enquireProgramme);
+            return;
+        }
+
+        const compareProgrammeButton = event.target.closest("[data-compare-programme]");
+
+        if (compareProgrammeButton) {
+            const id = compareProgrammeButton.dataset.compareProgramme;
+            if (compared.includes(id)) {
+                compared = compared.filter((item) => item !== id);
+            } else if (compared.length < 4) {
+                compared = [...compared, id];
+            }
+            syncStorage();
+            render();
             return;
         }
 
