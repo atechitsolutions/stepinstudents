@@ -2597,6 +2597,10 @@
     grid-column: 1 / -1;
 }
 
+.oe-institution-details-dialog .oe-institution-detail-programme-information {
+    grid-column: 1 / -1;
+}
+
 @media (max-width: 900px) {
     .oe-page .oe-institution-programme-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));

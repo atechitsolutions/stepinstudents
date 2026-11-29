@@ -281,7 +281,8 @@
 }
 
 /* Keep the institution comparison dialog centered in the viewport. */
-#oe-institution-dialog {
+#oe-institution-dialog,
+#oe-compare-dialog {
     position: fixed !important;
     top: 50% !important;
     right: auto !important;
@@ -296,7 +297,8 @@
 }
 
 @media (max-width: 560px) {
-    #oe-institution-dialog {
+    #oe-institution-dialog,
+    #oe-compare-dialog {
         width: calc(100vw - 20px) !important;
         max-width: calc(100vw - 20px) !important;
         max-height: 90dvh !important;
@@ -1590,6 +1592,10 @@
     padding: 0 !important;
 }
 
+#oe-institution-results > .oe-institution-card[hidden] {
+    display: none !important;
+}
+
 #oe-institution-results .oe-institution-card .oe-course-card-main {
     display: flex !important;
     flex-direction: column !important;
@@ -1732,3 +1738,71 @@
     }
 
 }
+/* Make sure the image wrapper is the positioning context */
+.oe-institution-image,
+.oe-institution-media {            /* use whichever class wraps your <img> + caption */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Caption: bottom-left of the picture */
+.oe-institution-image-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;                       /* cancels the old top positioning */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 48px 24px 20px;         /* extra top padding gives the gradient room */
+  text-align: left;
+  color: #fff;
+  z-index: 2;
+  /* dark fade so the text stays readable on bright photos */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.oe-institution-image-caption h3,
+.oe-institution-image-caption .oe-institution-name {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.oe-institution-image-caption p,
+.oe-institution-image-caption .oe-institution-location {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Fix for the fallback initials showing: respect the hidden attribute */
+.oe-institution-logo[hidden] {
+  display: none !important;
+}.oe-institution-image-caption {
+   gap: 0;                          /* was 4px */
+ }
+
+ .oe-institution-image-caption h3,
+ .oe-institution-image-caption .oe-institution-name {
+   margin: 0;
+   padding: 0;
+   line-height: 1.1;
+ }
+
+ .oe-institution-image-caption p,
+ .oe-institution-image-caption .oe-institution-location {
+   margin: 0;
+   padding: 0;
+   line-height: 1.1;
+ }

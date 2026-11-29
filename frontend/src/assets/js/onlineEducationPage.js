@@ -1042,8 +1042,10 @@ export async function initOnlineEducationPage() {
 
         const details = [
             ["Institution type", directoryInstitution.type, "institution-type"],
-            ["Education levels", directoryInstitution.levels?.join(", "), "education-levels"],
-            ["Subjects", directoryInstitution.subjects?.join(", "), "subjects"],
+            ["Programme levels listed", directoryInstitution.levels?.join(", "), "education-levels"],
+            ["Subjects shown", directoryInstitution.subjects?.join(", "), "subjects"],
+            ["Delivery modes", directoryInstitution.modes?.join(", "), "delivery-modes"],
+            ["Online programme information", directoryInstitution.programmeNote, "programme-information"],
         ].filter(([, value]) => value && value !== "Not listed in verified profile");
 
         dialog.innerHTML = `
