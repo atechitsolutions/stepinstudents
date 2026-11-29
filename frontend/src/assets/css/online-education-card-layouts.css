@@ -280,6 +280,30 @@
     }
 }
 
+/* Keep the institution comparison dialog centered in the viewport. */
+#oe-institution-dialog {
+    position: fixed !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: min(1050px, calc(100vw - 28px)) !important;
+    max-width: calc(100vw - 28px) !important;
+    max-height: min(88vh, 88dvh) !important;
+    margin: 0 !important;
+    overflow: auto;
+    transform: translate(-50%, -50%) !important;
+}
+
+@media (max-width: 560px) {
+    #oe-institution-dialog {
+        width: calc(100vw - 20px) !important;
+        max-width: calc(100vw - 20px) !important;
+        max-height: 90dvh !important;
+        padding: 13px !important;
+    }
+}
+
 /* =========================================================
    ONLINE EDUCATION — REFERENCE CARD
    Light mode only
@@ -1533,4 +1557,163 @@
     .oe-page .oe-institution-card .oe-institution-actions,
     .oe-page .oe-institution-card .oe-institution-actions-enhanced,
     .oe-page .oe-programme-card .oe-programme-card-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Final authority for institution cards: override legacy fixed sizes above. */
+#oe-institution-results.oe-institution-programme-grid,
+#oe-institution-results.oe-provider-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 20px !important;
+}
+
+#oe-institution-results > .oe-institution-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-course-card-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-institution-image-media {
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 210px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+    border-radius: 0 !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-institution-campus-image,
+#oe-institution-results .oe-institution-card .oe-institution-image-media .oe-institution-logo {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-institution-image-caption {
+    position: absolute !important;
+    inset: auto 0 0 !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    padding: 35px 16px 14px !important;
+    background: linear-gradient(transparent, rgba(8, 24, 44, .84)) !important;
+    color: #fff !important;
+}
+
+#oe-institution-results .oe-institution-image-caption h3 {
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+}
+
+#oe-institution-results .oe-institution-image-caption p {
+    margin: 4px 0 0 !important;
+    color: rgba(255, 255, 255, .94) !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-course-card-content {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    padding: 15px 16px 12px !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-course-card-location {
+    margin: 0 0 9px !important;
+    color: #1769d2 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase;
+}
+
+#oe-institution-results .oe-institution-card .oe-course-card-tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    margin: 0 0 9px !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-course-card-tags span {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-institution-card-overview {
+    display: -webkit-box !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    color: #52627a !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+}
+
+#oe-institution-results .oe-institution-card .oe-institution-actions-enhanced {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 8px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 16px 16px !important;
+    border: 0 !important;
+}
+
+#oe-institution-results .oe-institution-actions-enhanced > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 42px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 8px 6px !important;
+    flex: initial !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+}
+
+#oe-institution-results .oe-institution-actions-enhanced > [data-institution-compare-toggle] {
+    grid-column: 1 / -1 !important;
+}
+
+@media (max-width: 900px) {
+    #oe-institution-results.oe-institution-programme-grid,
+    #oe-institution-results.oe-provider-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 560px) {
+    #oe-institution-results.oe-institution-programme-grid,
+    #oe-institution-results.oe-provider-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
 }

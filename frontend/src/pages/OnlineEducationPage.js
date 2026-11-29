@@ -865,7 +865,7 @@ export default function OnlineEducationPage() {
         <nav class="oe-nav" aria-label="Online education sections">
           <div class="oe-nav-inner">
             <a class="oe-brand" href="#oe-top">
-              EC <span>| ONLINE EDUCATION</span>
+              STEPINSTUDENTS
             </a>
 
             <button
@@ -1384,19 +1384,16 @@ export default function OnlineEducationPage() {
                                 .join("")}
                           </div>
 
+                          <div class="oe-institution-image-caption">
+                            <h3>${institution.name}</h3>
+                            <p>${institution.city}${institution.city && institution.country ? " · " : ""}${institution.country}</p>
+                          </div>
+
                         </div>
                         <div class="oe-course-card-content">
 
                           <p class="oe-course-card-location">
                             ${institution.type} · ${institution.country}
-                          </p>
-
-                          <h3 class="oe-course-card-title">
-                            ${institution.name}
-                          </h3>
-
-                          <p class="oe-course-card-provider">
-                            ${institution.city}
                           </p>
 
                           ${
@@ -1422,6 +1419,10 @@ export default function OnlineEducationPage() {
                                 .join("")}
                           </div>
 
+                          <p class="oe-institution-card-overview">
+                            ${institution.overview || institution.programmeNote || "Explore this institution’s study options, campus information and available programmes."}
+                          </p>
+
                         </div>
                       </div>
                       <div class="oe-institution-actions oe-institution-actions-enhanced">
@@ -1430,7 +1431,7 @@ export default function OnlineEducationPage() {
                           class="oe-button oe-outline"
                           data-view-institution-details="${institution.id}"
                         >
-                          View Details
+                          Explore College
                         </button>
 
                         <button
@@ -1438,10 +1439,14 @@ export default function OnlineEducationPage() {
                           class="oe-button oe-primary"
                           data-enquire-institution="${institution.id}"
                         >
-                          Enquire Now
+                          Enquire
                         </button>
-
-
+                        <button
+                          type="button"
+                          class="oe-button oe-outline oe-institution-compare-toggle"
+                          data-institution-compare-toggle="${institution.id}"
+                          aria-pressed="false"
+                        >Compare</button>
                       </div>
 
 

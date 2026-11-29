@@ -518,6 +518,36 @@
     border-radius: 99px;
 }
 
+/* Keep the country list's scrollbar visible so the remaining destinations are discoverable. */
+.edu-study-mega[data-mega-menu="exams"] .edu-study-mega-sidebar,
+.edu-study-mega[data-mega-menu="resources"] .edu-study-mega-sidebar {
+    min-height: 0;
+    align-self: stretch;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    scrollbar-width: auto;
+    scrollbar-color: #d7e5fb #253858;
+}
+
+.edu-study-mega[data-mega-menu="exams"] .edu-study-mega-sidebar::-webkit-scrollbar,
+.edu-study-mega[data-mega-menu="resources"] .edu-study-mega-sidebar::-webkit-scrollbar {
+    width: 12px;
+}
+
+.edu-study-mega[data-mega-menu="exams"] .edu-study-mega-sidebar::-webkit-scrollbar-track,
+.edu-study-mega[data-mega-menu="resources"] .edu-study-mega-sidebar::-webkit-scrollbar-track {
+    background: #253858;
+    border-radius: 8px;
+}
+
+.edu-study-mega[data-mega-menu="exams"] .edu-study-mega-sidebar::-webkit-scrollbar-thumb,
+.edu-study-mega[data-mega-menu="resources"] .edu-study-mega-sidebar::-webkit-scrollbar-thumb {
+    min-height: 36px;
+    border: 3px solid #253858;
+    border-radius: 8px;
+    background: #d7e5fb;
+}
+
 .edu-study-side-item {
     width: 100%;
 
@@ -648,6 +678,13 @@
 
 .edu-study-panel.active {
     display: grid;
+}
+
+.edu-country-guidance-panel .edu-study-column p {
+    margin: 0 0 14px;
+    color: var(--edu-muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 @keyframes eduMegaFade {
@@ -2237,6 +2274,107 @@
     background: #ffffff;
     text-decoration: none;
     transform: translateX(2px);
+}
+
+.edu-local-tests-feature {
+    gap: 0;
+}
+
+.edu-local-tests-feature > strong {
+    margin-bottom: 2px;
+}
+
+.edu-local-tests-feature p {
+    margin-bottom: 10px;
+}
+
+.edu-local-test-links {
+    position: relative;
+    display: grid;
+    width: 100%;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.edu-study-feature .edu-local-test-links a {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+    padding: 3px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #43536d;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.edu-study-feature .edu-local-test-links a strong {
+    color: #43536d;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.edu-study-feature .edu-local-test-links a span {
+    color: var(--edu-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.edu-study-feature .edu-local-test-links a:hover {
+    background: transparent;
+    color: var(--edu-primary);
+    transform: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.edu-study-feature .edu-local-test-links a:hover strong {
+    color: var(--edu-primary);
+}
+
+.edu-admission-pathway-feature {
+    min-height: 100%;
+}
+
+.edu-admission-pathway-intro {
+    margin-bottom: 8px !important;
+}
+
+.edu-admission-pathway {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    counter-reset: pathway-step;
+}
+
+.edu-admission-pathway li {
+    position: relative;
+    min-height: 24px;
+    padding-left: 28px;
+    color: #43536d;
+    font-size: 12px;
+    line-height: 1.45;
+    counter-increment: pathway-step;
+}
+
+.edu-admission-pathway li::before {
+    content: counter(pathway-step, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--edu-primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.edu-admission-pathway-feature > a {
+    margin-top: auto;
 }
 
 @media (max-width: 1180px) {

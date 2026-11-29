@@ -4,9 +4,6 @@ import universityDirectory from "../data/study-abroad-university-directory.json"
 import { getInstitutionLogoUrl } from "../utils/institutionLogo.js";
 import { openInstitutionDetails } from "../components/studyAbroad/InstitutionDetailsModals.js";
 
-const UPGRAD_CS_CATALOG_SOURCE =
-    "https://www.upgrad.com/study-abroad/abroad/courses/computer-science/";
-const UPGRAD_STUDY_ABROAD_SOURCE = "https://www.upgrad.com/study-abroad/";
 
 // Local discovery content for the country switcher. These are topic prompts
 // and illustrative university names, not a live catalogue or ranking.
@@ -1126,6 +1123,302 @@ const COUNTRY_MENU_LABELS = {
     Italy: { country: "Italy", aliases: ["italy", "it"] },
 };
 
+const COUNTRY_STUDY_INFO = {
+    USA: {
+        examNote: "U.S. institutions set their own admission test and English score requirements. For an F-1 student visa, students generally need an I-20 from an SEVP-certified school.",
+        examSource: ["U.S. student visa guidance", "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"],
+        studySource: ["EducationUSA · study in the United States", "https://educationusa.state.gov/your-5-steps-us-study"],
+        visaSource: ["U.S. Department of State · student visas", "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"],
+    },
+    Australia: {
+        examNote: "Course providers set admission scores. The Department of Home Affairs also publishes English evidence rules for some Student visa applicants; check the current rules for your situation.",
+        examSource: ["Student visa · English evidence", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"],
+        studySource: ["Study Australia · international students", "https://www.studyaustralia.gov.au/"],
+        visaSource: ["Australian Government · Student visa (subclass 500)", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"],
+    },
+    Canada: {
+        examNote: "Language tests and scores are set by each designated learning institution and programme. Confirm the accepted test with the institution before booking.",
+        examSource: ["Canada · prepare to study", "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare.html"],
+        studySource: ["EduCanada · study plan", "https://www.educanada.ca/study-plan-etudes/index.aspx?lang=eng"],
+        visaSource: ["Canada · study permit", "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html"],
+    },
+    UK: {
+        examNote: "Your university sets course entry tests. Student visa applicants may also need to prove English ability under UK rules; which evidence is accepted depends on the course and sponsor.",
+        examSource: ["GOV.UK · Student visa English requirements", "https://www.gov.uk/student-visa/knowledge-of-english"],
+        studySource: ["UCAS · explore courses", "https://www.ucas.com/undergraduate/what-and-where-study"],
+        visaSource: ["GOV.UK · Student visa", "https://www.gov.uk/student-visa"],
+    },
+    Germany: {
+        examNote: "The language certificate depends on the programme’s language of instruction and admission rules. Check the university requirements before choosing a test.",
+        examSource: ["Make it in Germany · visa for studying", "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying"],
+        studySource: ["DAAD · study and research in Germany", "https://www.daad.de/en/study-and-research-in-germany/"],
+        visaSource: ["Make it in Germany · visa for studying", "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying"],
+    },
+    Ireland: {
+        examNote: "For long-term study visa applications, applicants may need evidence of English or Irish language ability. The course provider also sets its own admission standards.",
+        examSource: ["Irish Immigration · study visa requirements", "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/"],
+        studySource: ["Irish Immigration · eligible study options", "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-third-level-course-or-a-language-course/"],
+        visaSource: ["Irish Immigration · study visa options", "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/"],
+    },
+    France: {
+        examNote: "Language and entrance tests depend on the course and institution. Some applicants also complete the Études en France procedure before their visa application.",
+        examSource: ["Campus France · student visa information", "https://www.campusfrance.org/en/student-visas"],
+        studySource: ["Campus France · study in France", "https://www.campusfrance.org/en"],
+        visaSource: ["France-Visas · student visa", "https://france-visas.gouv.fr/en/student"],
+    },
+    Finland: {
+        examNote: "Universities publish their own admission criteria, language test options and score thresholds. Check the programme listing and admissions service for the current intake.",
+        examSource: ["Study in Finland · admissions", "https://www.studyinfinland.fi/admissions"],
+        studySource: ["Studyinfo · Finnish study programmes", "https://studyinfo.fi/"],
+        visaSource: ["Study in Finland · student residence permit", "https://www.studyinfinland.fi/admissions/student-residence-permit"],
+    },
+    UAE: {
+        examNote: "Universities set their own English proficiency and programme admission requirements. Confirm the accepted tests and scores with the institution you choose.",
+        examSource: ["UAE Government · study residence visa", "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-studying-in-the-uae"],
+        studySource: ["UAE Government · higher education", "https://u.ae/en/information-and-services/education/higher-education"],
+        visaSource: ["UAE Government · residence visa for studying", "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-studying-in-the-uae"],
+    },
+    Hungary: {
+        examNote: "Admission tests and language certificates are programme-specific. The Hungarian residence application may require proof of admission and language ability where relevant.",
+        examSource: ["Enter Hungary · study residence information", "https://enterhungary.gov.hu/eh/tajekoztato/en/okmanytaulmanyok"],
+        studySource: ["Study in Hungary · official study information", "https://studyinhungary.hu/"],
+        visaSource: ["Enter Hungary · residence permit information", "https://enterhungary.gov.hu/eh/tajekoztato/en"],
+    },
+    Netherlands: {
+        examNote: "Institutions publish the accepted language tests and score thresholds for each programme. For longer study, the recognised host institution normally starts the residence process.",
+        examSource: ["Study in NL · admission and visa guidance", "https://www.studyinnl.org/plan-your-stay/do-you-need-a-visa"],
+        studySource: ["Study in NL · official study information", "https://www.studyinnl.org/"],
+        visaSource: ["IND · student residence permit", "https://ind.nl/en/residence-permits/study/student-residence-permit"],
+    },
+    Italy: {
+        examNote: "Universities set course admission and language requirements. Non-EU students should check the current pre-enrolment and visa instructions for their course and consulate.",
+        examSource: ["Study in Italy · visa information", "https://studyinitaly.esteri.it/Static/Visto"],
+        studySource: ["Universitaly · course and pre-enrolment portal", "https://www.universitaly.it/"],
+        visaSource: ["Study in Italy · visa information", "https://studyinitaly.esteri.it/Static/Visto"],
+    },
+};
+
+// Country-specific entrance or subject tests. These are examples, not blanket
+// requirements; each destination's institutions set the tests for their courses.
+const COUNTRY_LOCAL_TESTS = {
+    USA: {
+        note: "Common undergraduate admissions tests; many institutions are test-optional.",
+        tests: [
+            ["SAT", "College admissions test", "https://satsuite.collegeboard.org/sat"],
+            ["ACT", "College admissions test", "https://www.act.org/content/act/en/products-and-services/the-act.html"],
+        ],
+    },
+    Germany: {
+        note: "TestAS is used by some universities and programmes for international applicants.",
+        tests: [["TestAS", "Academic aptitude test", "https://www.testas.de/en/" ]],
+    },
+    France: {
+        note: "French-language study routes may ask for a French proficiency test; requirements depend on the programme.",
+        tests: [["TCF", "French language proficiency", "https://www.france-education-international.fr/en/test/tcf-tout-public?langue=fr"]],
+    },
+    UK: {
+        note: "Course-specific admissions tests are required by some universities, especially for selective subjects.",
+        tests: [["UCAT, LNAT and other course tests", "Examples of subject-specific tests", "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/admissions-tests"]],
+    },
+    Australia: {
+        note: "UCAT ANZ is required for some medical and dental courses at participating universities.",
+        tests: [["UCAT ANZ", "Medicine and dentistry admissions", "https://www.ucat.edu.au/"]],
+    },
+    Finland: {
+        note: "The International UAS Exam is used for selected English-taught programmes at universities of applied sciences.",
+        tests: [["International UAS Exam", "Selected UAS programmes", "https://www.uasinfo.fi/international-uas-exam-autumn-2026/"]],
+    },
+    UAE: {
+        note: "EmSAT may be accepted or required for some UAE university programmes; check current institution rules.",
+        tests: [["EmSAT", "UAE standardized subject tests", "https://emsat.moe.gov.ae/emsat/EmSAT_About.aspx/Test_Centers.aspx"]],
+    },
+    Canada: {
+        note: "Professional programmes may require additional admissions tests; these are not general college entry tests.",
+        tests: [
+            ["MCAT", "Required by some medical programmes", "https://www.ouac.on.ca/guide/omsas-mcat-requirements/"],
+            ["LSAT", "Law school admissions", "https://www.lsac.org/choosing-law-school/find-law-school/canadian-law-schools"],
+        ],
+    },
+    Hungary: {
+        note: "Universities set their own entrance examination for specific courses and applicants.",
+        tests: [["University entrance exams", "Course-specific assessment", "https://stipendiumhungaricum.hu/news/how-to-prepare-for-your-entrance-examinations/"]],
+    },
+    Ireland: {
+        note: "HPAT-Ireland is used for entry to participating undergraduate medicine programmes.",
+        tests: [["HPAT-Ireland", "Undergraduate medicine admissions", "https://hpat-ireland.acer.org/"]],
+    },
+    Netherlands: {
+        note: "Dutch-taught programmes may require proof of Dutch proficiency; programme rules vary.",
+        tests: [["Staatsexamen NT2", "Dutch language proficiency", "https://www.studyinnl.org/dutch-education/study-programmes-in-dutch"]],
+    },
+    Italy: {
+        note: "Many institutions use a CISIA TOLC test for selected degree courses; the test type depends on the subject.",
+        tests: [["CISIA TOLC", "Subject-specific university entry tests", "https://www.cisiaonline.it/en/tolc/all-about-TOLC/what-is-the-TOLC"]],
+    },
+};
+
+const COUNTRY_ADMISSION_PATHWAYS = {
+    USA: [
+        "Choose an SEVP-certified school and eligible programme.",
+        "Check academic, English-language and course test requirements.",
+        "Submit the application and supporting documents before the deadline.",
+        "After admission, receive your I-20 and pay the SEVIS fee.",
+        "Complete the DS-160 and attend the student visa interview.",
+    ],
+    Germany: [
+        "Check that your school qualification is recognised for the chosen degree.",
+        "Find a programme and confirm its language, subject and test requirements.",
+        "Apply directly or through uni-assist, as the university specifies.",
+        "After admission, arrange funding, health insurance and required documents.",
+        "Apply for the student visa and complete local registration after arrival.",
+    ],
+    France: [
+        "Choose a recognised programme and check its language and entry conditions.",
+        "Confirm whether your application uses Études en France, Parcoursup or the institution.",
+        "Submit qualifications, language evidence and any required interview or test.",
+        "Accept the offer and complete any Campus France procedure for your country.",
+        "Apply for the student visa through France-Visas and the consulate.",
+    ],
+    UK: [
+        "Choose a licensed student sponsor and check the course entry requirements.",
+        "Apply through UCAS for most undergraduate courses or directly for postgraduate study.",
+        "Provide transcripts, references, English evidence and any required admissions test.",
+        "Accept your offer and receive the Confirmation of Acceptance for Studies (CAS).",
+        "Apply for a Student visa with the CAS and required financial evidence.",
+    ],
+    Australia: [
+        "Choose a CRICOS-registered course and check its entry requirements.",
+        "Apply to the provider with academic records and English-language evidence.",
+        "Accept the offer and meet the provider’s payment and document conditions.",
+        "Receive your Confirmation of Enrolment (CoE).",
+        "Apply for the Student visa (subclass 500) with the required evidence.",
+    ],
+    Finland: [
+        "Find an eligible programme and note its application period on Studyinfo.",
+        "Apply through the stated joint or separate application route.",
+        "Submit certificates and language evidence; take an entrance exam if required.",
+        "Accept the place and arrange tuition payment or scholarship confirmation.",
+        "Apply for a residence permit for studies before travelling.",
+    ],
+    UAE: [
+        "Choose a licensed institution and confirm the programme is accredited.",
+        "Check the institution’s academic, subject and English-language requirements.",
+        "Apply directly and provide certificates, transcripts and identity documents.",
+        "Receive the offer and complete the institution’s enrolment requirements.",
+        "Arrange the student residence visa with the institution or relevant sponsor.",
+    ],
+    Canada: [
+        "Choose a Designated Learning Institution (DLI) and eligible programme.",
+        "Check admission, language and programme-specific test requirements.",
+        "Apply to the institution with transcripts and all required supporting documents.",
+        "After acceptance, obtain the letter of acceptance and any required PAL/TAL.",
+        "Apply for a study permit with proof of funds and required biometrics/documents.",
+    ],
+    Hungary: [
+        "Choose a programme and check its academic, language and entrance exam rules.",
+        "Apply to the university or the relevant scholarship route by its deadline.",
+        "Submit documents and complete any university entrance examination or interview.",
+        "Receive the admission decision and confirm your place or scholarship.",
+        "Apply for the residence permit for studies and prepare for enrolment.",
+    ],
+    Ireland: [
+        "Choose an eligible full-time programme and check academic and English requirements.",
+        "Apply through the institution or the required undergraduate application route.",
+        "Submit documents and complete any course-specific test or interview.",
+        "Accept the offer and pay the required tuition deposit or fees.",
+        "If visa-required, apply for a study visa; register immigration permission after arrival.",
+    ],
+    Netherlands: [
+        "Choose an accredited programme at an institution recognised as a visa sponsor.",
+        "Register through Studielink where required, then follow the institution’s application steps.",
+        "Provide prior education, language evidence and any selection or entrance assessment.",
+        "Accept the offer and meet enrolment and tuition payment conditions.",
+        "Your institution normally applies for the study residence permit; complete its instructions.",
+    ],
+    Italy: [
+        "Choose a degree and check its entry conditions, language and any admission test.",
+        "Apply to the university and complete Universitaly pre-enrolment if required.",
+        "Submit qualification documents and take the course entrance test where applicable.",
+        "After university validation, request the study visa through the Italian consulate.",
+        "Complete enrolment and apply for a residence permit after arriving in Italy.",
+    ],
+};
+
+function countryMenuOptions(menu) {
+    return Object.entries(COUNTRY_MENU_LABELS)
+        .map(([key, data], index) => `
+            <button type="button" class="edu-study-side-item ${index === 0 ? "active" : ""}" data-mega-panel="${menu}-${key}" aria-pressed="${index === 0}">
+                ${escapeCountryMenuText(data.country)} <span aria-hidden="true">→</span>
+            </button>`)
+        .join("");
+}
+
+function countryOfficialLink(link) {
+    return `<a href="${escapeCountryMenuText(link[1])}" target="_blank" rel="noopener noreferrer">${escapeCountryMenuText(link[0])} ↗</a>`;
+}
+
+function countryExamPanel(key, index) {
+    const country = COUNTRY_MENU_LABELS[key].country;
+    const info = COUNTRY_STUDY_INFO[key];
+    const localTests = COUNTRY_LOCAL_TESTS[key];
+    return `
+        <section class="edu-study-panel edu-country-guidance-panel ${index === 0 ? "active" : ""}" data-mega-content="exams-${key}" aria-label="Exam guidance for ${country}">
+            <div class="edu-study-column"><h4>English proficiency tests</h4>
+                ${countryOfficialLink(["IELTS Academic", "https://ielts.org/take-a-test"])}
+                ${countryOfficialLink(["TOEFL iBT", "https://www.ets.org/toefl/test-takers/ibt/about.html"])}
+                ${countryOfficialLink(["PTE Academic", "https://www.pearsonpte.com/pte-academic/"])}
+                ${countryOfficialLink(["Duolingo English Test", "https://englishtest.duolingo.com/"])}
+            </div>
+            <div class="edu-study-column"><h4>${country} requirements</h4><p>${escapeCountryMenuText(info.examNote)}</p>${countryOfficialLink(info.examSource)}</div>
+            <div class="edu-study-column"><h4>Admission tests</h4>
+                <a href="#study-abroad-course-explorer">Check course entry requirements</a>
+                <a href="#study-abroad-destination-explorer">Compare universities in ${escapeCountryMenuText(country)}</a>
+                <a href="#study-abroad-faq">Review application guidance</a>
+            </div>
+            <aside class="edu-study-feature edu-local-tests-feature"><span class="edu-study-feature-icon" aria-hidden="true">✓</span><strong>Local tests in ${escapeCountryMenuText(country)}</strong><p>${escapeCountryMenuText(localTests.note)}</p><div class="edu-local-test-links">${localTests.tests.map(([name, detail, url]) => `<a href="${escapeCountryMenuText(url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeCountryMenuText(name)}</strong><span>${escapeCountryMenuText(detail)} ↗</span></a>`).join("")}</div></aside>
+        </section>`;
+}
+
+function countryResourcesPanel(key, index) {
+    const country = COUNTRY_MENU_LABELS[key].country;
+    const info = COUNTRY_STUDY_INFO[key];
+    const pathway = COUNTRY_ADMISSION_PATHWAYS[key];
+    return `
+        <section class="edu-study-panel edu-country-guidance-panel ${index === 0 ? "active" : ""}" data-mega-content="resources-${key}" aria-label="Official study resources for ${country}">
+            <div class="edu-study-column"><h4>Study in ${escapeCountryMenuText(country)}</h4>
+                ${countryOfficialLink(info.studySource)}
+                <a href="#study-abroad-destination-explorer">Explore universities and courses</a>
+                <a href="#study-abroad-intakes">Review intake planning</a>
+            </div>
+            <div class="edu-study-column"><h4>Visa and residence</h4>
+                ${countryOfficialLink(info.visaSource)}
+                <a href="#study-abroad-cost">Plan tuition and living costs</a>
+                <a href="#abroad-scholarships">Explore scholarships</a>
+            </div>
+            <div class="edu-study-column"><h4>Application preparation</h4>
+                <a href="#study-abroad-course-explorer">Check course requirements</a>
+                <a href="#study-abroad-lead-form">Application support</a>
+                <a href="#study-abroad-faq">Frequently asked questions</a>
+            </div>
+            <aside class="edu-study-feature edu-admission-pathway-feature"><strong>Admission pathway</strong><ol class="edu-admission-pathway">${pathway.map((step) => `<li>${escapeCountryMenuText(step)}</li>`).join("")}</ol>${countryOfficialLink(info.visaSource)}</aside>
+        </section>`;
+}
+
+function setupCountrySpecificMegaMenus(nav) {
+    ["exams", "resources"].forEach((menuName) => {
+        const menu = nav.querySelector(`[data-mega-menu="${menuName}"]`);
+        const sidebar = menu?.querySelector(".edu-study-mega-sidebar");
+        const content = menu?.querySelector(".edu-study-mega-content");
+        if (!sidebar || !content || menu.dataset.countryPanelsReady === "true") return;
+        sidebar.setAttribute("aria-label", `Choose a country for ${menuName}`);
+        sidebar.innerHTML = countryMenuOptions(menuName);
+        content.innerHTML = Object.keys(COUNTRY_MENU_LABELS)
+            .map((key, index) => menuName === "exams" ? countryExamPanel(key, index) : countryResourcesPanel(key, index))
+            .join("");
+        menu.dataset.countryPanelsReady = "true";
+    });
+}
+
 async function loadCountryMenuInstitutions() {
     const nav = document.querySelector("#edu-study-nav");
     if (
@@ -1253,6 +1546,8 @@ function renderCountryMenuInstitutions(nav, institutions) {
 }
 
 export function initStudyAbroadCountryMenu() {
+    const nav = document.querySelector("#edu-study-nav");
+    if (nav) setupCountrySpecificMegaMenus(nav);
     loadCountryMenuInstitutions();
 }
 
@@ -1591,11 +1886,7 @@ export default function StudyAbroadNavbar() {
                     class="edu-study-brand"
                 >
 
-                    <span
-                        class="edu-study-brand-mark"
-                    >
-                        EC
-                    </span>
+
 
                     STEPINSTUDENTS
 
@@ -1958,7 +2249,7 @@ export default function StudyAbroadNavbar() {
 
                     <div class="edu-study-nav-item">
                         <button type="button" class="edu-study-nav-button" data-mega-trigger="destinations" aria-expanded="false">
-                            Destinations <span>⌄</span>
+                            Explore Courses <span>⌄</span>
                         </button>
                         <div class="edu-study-mega edu-destination-mega" data-mega-menu="destinations">
                             <div class="edu-study-mega-inner edu-destination-mega-inner">

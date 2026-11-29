@@ -1018,7 +1018,7 @@ export async function initOnlineEducationPage() {
                     levels: (card.dataset.levels || "").split("|").filter(Boolean),
                     subjects: (card.dataset.subjects || "").split("|").filter(Boolean),
                     overview:
-                        card.querySelector(".oe-institution-location + p")?.textContent?.trim() ||
+                        card.querySelector(".oe-institution-card-overview")?.textContent?.trim() ||
                         "Institution information is being confirmed.",
                     imageUrl: card.querySelector("img")?.src || "",
                     url: "",
@@ -1041,28 +1041,31 @@ export async function initOnlineEducationPage() {
         );
 
         const details = [
-            ["Institution type", directoryInstitution.type],
-            ["Education levels", directoryInstitution.levels?.join(", ")],
-            ["Subjects", directoryInstitution.subjects?.join(", ")],
+            ["Institution type", directoryInstitution.type, "institution-type"],
+            ["Education levels", directoryInstitution.levels?.join(", "), "education-levels"],
+            ["Subjects", directoryInstitution.subjects?.join(", "), "subjects"],
         ].filter(([, value]) => value && value !== "Not listed in verified profile");
 
         dialog.innerHTML = `
             <div class="oe-institution-detail-hero">
                 ${campusImage ? `<img class="oe-institution-detail-campus" src="${escapeHTML(campusImage)}" alt="Campus photo for ${escapeHTML(directoryInstitution.name)}" loading="lazy" onerror="this.hidden=true">` : ""}
                 <div class="oe-institution-detail-intro">
-                    <p class="oe-eyebrow">INSTITUTION OVERVIEW</p>
                     <h2>${escapeHTML(directoryInstitution.name)}</h2>
                     <p class="oe-institution-detail-location">${escapeHTML(directoryInstitution.city || "")}${directoryInstitution.city && directoryInstitution.country ? " · " : ""}${escapeHTML(directoryInstitution.country || "")}</p>
-                    <p class="oe-institution-detail-summary">${escapeHTML(directoryInstitution.overview || directoryInstitution.programmeNote || "Institution information is being confirmed.")}</p>
                 </div>
                 <button type="button" class="oe-icon-button oe-institution-detail-close" data-close-details aria-label="Close institution details">×</button>
             </div>
 
+            <section class="oe-institution-detail-overview">
+                <p class="oe-eyebrow">INSTITUTION OVERVIEW</p>
+                <p class="oe-institution-detail-summary">${escapeHTML(directoryInstitution.overview || directoryInstitution.programmeNote || "Institution information is being confirmed.")}</p>
+            </section>
+
             <dl class="oe-institution-detail-facts">
                 ${details
                     .map(
-                        ([label, value]) => `
-                    <div class="oe-detail-row">
+                    ([label, value, kind]) => `
+                    <div class="oe-detail-row oe-institution-detail-${kind}">
                         <dt>${escapeHTML(label)}</dt>
                         <dd>${escapeHTML(value || "Not specified")}</dd>
                     </div>
@@ -1681,6 +1684,13 @@ export async function initOnlineEducationPage() {
         if (showButton) {
             showButton.disabled = institutionCompared.length < 2;
         }
+
+        root.querySelectorAll("[data-institution-compare-toggle]").forEach((button) => {
+            const selected = institutionCompared.includes(button.dataset.institutionCompareToggle);
+            button.textContent = selected ? "Added to compare" : "Compare";
+            button.setAttribute("aria-pressed", String(selected));
+            button.disabled = !selected && institutionCompared.length >= 3;
+        });
     };
 
     const filterInstitutions = () => {
@@ -1742,6 +1752,7 @@ export async function initOnlineEducationPage() {
     });
 
     filterInstitutions();
+    updateInstitutionCompare();
 
     root.addEventListener("click", (event) => {
         const menu = event.target.closest(".oe-menu-toggle");
@@ -1888,6 +1899,19 @@ export async function initOnlineEducationPage() {
         }
 
         // Institution card / popup: Enquire Now
+        const institutionCompareButton = event.target.closest("[data-institution-compare-toggle]");
+
+        if (institutionCompareButton) {
+            const id = institutionCompareButton.dataset.institutionCompareToggle;
+            institutionCompared = institutionCompared.includes(id)
+                ? institutionCompared.filter((item) => item !== id)
+                : institutionCompared.length < 3
+                  ? [...institutionCompared, id]
+                  : institutionCompared;
+            updateInstitutionCompare();
+            return;
+        }
+
         const institutionEnquiryButton = event.target.closest("[data-enquire-institution]");
 
         if (institutionEnquiryButton) {
