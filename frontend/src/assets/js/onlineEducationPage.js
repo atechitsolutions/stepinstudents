@@ -1912,6 +1912,7 @@ export async function initOnlineEducationPage() {
 
         if (compareProgrammeButton) {
             const id = compareProgrammeButton.dataset.compareProgramme;
+            const isAddingSelection = !compared.includes(String(id));
             if (compared.includes(id)) {
                 compared = compared.filter((item) => item !== id);
             } else if (compared.length < 4) {
@@ -1919,6 +1920,7 @@ export async function initOnlineEducationPage() {
             }
             syncStorage();
             render();
+            if (isAddingSelection && compared.length === 2) compareView();
             return;
         }
 
@@ -2200,10 +2202,12 @@ export async function initOnlineEducationPage() {
             return;
         }
 
+        const isAddingSelection = checkbox.checked;
         compared = checkbox.checked ? [...compared, id] : compared.filter((item) => item !== id);
 
         syncStorage();
         render();
+        if (isAddingSelection && compared.length === 2) compareView();
     });
 
     for (const key of filters) {
@@ -2302,6 +2306,7 @@ export async function initOnlineEducationPage() {
             byId("oe-hero-query").value = initialQuery;
         }
         render();
+        if (compared.length >= 2) compareView();
 
         const programmeQuery = new URLSearchParams(location.search);
         const enquiryProgramme = programmeQuery.get("enquireProgramme");
