@@ -5,6 +5,7 @@ import domesticCampusPhotos from "../data/domestic-college-campus-photos.json";
 import domesticPhotoSources from "../data/domestic-college-photo-sources.json";
 import domesticInstitutionOverviews from "../data/institution-overviews.json";
 import { onlineEducationProgrammes } from "../data/onlineEducationProgrammes.js";
+import { careerStudyPaths } from "../data/careerStudyPaths.js";
 import onlineEducationHeroVideo from "../assets/images/online-education-hero.mp4";
 import onlineEducationHeroPoster from "../assets/images/online-education-hero.jpg";
 import onlineEducationStudentPortrait from "../assets/images/online-education-student-portrait.jpg";
@@ -879,21 +880,23 @@ export default function OnlineEducationPage() {
             </button>
 
             <div class="oe-nav-links" id="oe-nav-links">
-              <a href="#oe-programmes">Courses</a>
+              <details class="oe-nav-dropdown oe-courses-dropdown">
+                <summary>Courses <span aria-hidden="true">⌄</span></summary>
+                <div class="oe-nav-dropdown-menu oe-course-menu" id="oe-course-menu" aria-label="Online courses">
+                  <label class="oe-university-search"><span class="oe-visually-hidden">Search online courses</span><input type="search" id="oe-course-search" placeholder="Search courses…" autocomplete="off"></label>
+                  <div class="oe-university-menu-results" id="oe-course-menu-results"><span class="oe-university-menu-loading">Loading courses…</span></div>
+                </div>
+              </details>
 
-              <details class="oe-nav-dropdown">
-                <summary>
+              <details class="oe-nav-dropdown oe-study-path-dropdown">
+                <summary data-open-study-guide role="button" tabindex="0" aria-label="Open study paths by country">
                   Study paths <span aria-hidden="true">⌄</span>
                 </summary>
-                <div class="oe-nav-dropdown-menu">
-                  <a href="#oe-study-guide" data-open-study-guide>Explore study paths by country</a>
-                </div>
               </details>
 
               <details class="oe-nav-dropdown oe-universities-dropdown">
                 <summary>Universities <span aria-hidden="true">⌄</span></summary>
                 <div class="oe-nav-dropdown-menu oe-university-menu" id="oe-university-menu" aria-label="Online education universities and institutions">
-                  <div class="oe-university-menu-heading"><p class="oe-eyebrow">ONLINE EDUCATION</p><h2>Choose a university</h2></div>
                   <label class="oe-university-search"><span class="oe-visually-hidden">Search universities and institutions</span><input type="search" id="oe-university-search" placeholder="Search universities…" autocomplete="off"></label>
                   <div class="oe-university-menu-results" id="oe-university-menu-results">
                   <span class="oe-university-menu-loading">Loading institutions…</span>
@@ -984,9 +987,7 @@ export default function OnlineEducationPage() {
                   <select id="oe-hero-level"><option value="">All Levels</option>${levels.map((level) => `<option value="${level}">${level}</option>`).join("")}</select>
                 </label>
                 <label class="oe-hero-filter-field">
-                  <span class="oe-visually-hidden">Destination</span>
-                  <i aria-hidden="true">⌖</i>
-                  <select id="oe-hero-destination"><option value="">All Destinations</option>${destinations.map((destination) => `<option value="${destination}">${destination}</option>`).join("")}</select>
+                 
                 </label>
                 <button class="oe-button oe-primary oe-submit" type="submit"><span aria-hidden="true">⌕</span> Search</button>
               </form>
@@ -995,8 +996,9 @@ export default function OnlineEducationPage() {
         </section>
 
         <section class="oe-study-guide" id="oe-study-guide" aria-label="Online programme and institution paths by country" hidden>
-          <header class="oe-study-guide-header"><div><p class="oe-eyebrow">ONLINE EDUCATION</p><h2>Explore online study paths by country</h2><p>Choose a country to see matching online programmes and institutions from our catalogue.</p></div><button class="oe-study-guide-close" type="button" data-close-study-guide aria-label="Close study paths">×</button></header>
+          <header class="oe-study-guide-header"><div><p class="oe-eyebrow">CAREER STUDY PATHS</p><h2>Choose your country path</h2></div><button class="oe-study-guide-close" type="button" data-close-study-guide aria-label="Close study paths">×</button></header>
           <div class="oe-study-guide-layout"><nav class="oe-study-guide-sidebar" aria-label="Choose a destination">
+            ${careerStudyPaths.map((item, index) => `<button type="button" class="oe-study-guide-country${index === 0 ? " is-active" : ""}" data-study-guide-select="${item.country}" aria-pressed="${index === 0}">${item.country}<span aria-hidden="true">→</span></button>`).join("")}
           </nav><div class="oe-study-guide-content" id="oe-study-guide-content" aria-live="polite"><p class="oe-study-guide-empty">Loading countries from the online programme catalogue…</p></div></div>
         </section>
 

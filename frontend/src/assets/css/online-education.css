@@ -2657,11 +2657,19 @@
 .oe-page .oe-degree-icon{width:58px;height:58px;flex-basis:58px}.oe-page .oe-degree-icon svg{width:30px;height:30px}
 .oe-page .oe-degree-copy{text-align:left;justify-items:start}.oe-page .oe-degree-copy strong{font-size:23px}.oe-page .oe-degree-copy small{font-size:13px}
 .oe-page .oe-premium-search{margin-top:0;padding:9px;border-radius:999px;background:rgba(255,255,255,.78)}
+.oe-page .oe-hero-panel{grid-template-rows:auto auto;row-gap:clamp(20px,2vw,32px);padding-bottom:clamp(24px,2.4vw,38px)}
+.oe-page .oe-hero-copy,.oe-page .oe-hero-student,.oe-page .oe-hero-degrees{grid-row:1}
+.oe-page .oe-premium-search{grid-row:2;align-self:start}
 .oe-page .oe-hero-query-field,.oe-page .oe-hero-filter-field{min-height:64px;padding-inline:22px}
 .oe-page .oe-hero-query-field input,.oe-page .oe-hero-filter-field select{font-size:16px}
 .oe-page .oe-premium-search .oe-submit{min-width:190px;min-height:62px;border-radius:999px;font-size:17px}
 .oe-page .oe-hero-premium .oe-premium-search .oe-submit{border:1px solid rgba(255,255,255,.75);background:linear-gradient(115deg,#5912e2,#9220f1)!important;color:#fff!important;box-shadow:0 10px 20px rgba(86,22,203,.26)}
 }
+.oe-page #oe-top .oe-hero-panel{grid-template-rows:auto auto!important;row-gap:20px!important;padding-bottom:28px!important}
+.oe-page #oe-top .oe-hero-copy,.oe-page #oe-top .oe-hero-student,.oe-page #oe-top .oe-hero-degrees{grid-row:1!important}
+.oe-page #oe-top .oe-premium-search{grid-row:2!important;align-self:start!important;margin-top:0!important}
+@media(max-width:1100px) and (min-width:761px){.oe-page #oe-top .oe-hero-panel{grid-template-rows:auto auto auto!important}.oe-page #oe-top .oe-hero-degrees{grid-row:2!important}.oe-page #oe-top .oe-premium-search{grid-row:3!important}}
+@media(max-width:760px){.oe-page #oe-top .oe-hero-panel{grid-template-rows:auto!important;row-gap:18px!important;padding-bottom:22px!important}.oe-page #oe-top .oe-hero-copy,.oe-page #oe-top .oe-hero-student,.oe-page #oe-top .oe-hero-degrees,.oe-page #oe-top .oe-premium-search{grid-row:auto!important}}
 /* Enquiry modal: keep it compact and make every form field visible. */
 .oe-enquiry-dialog {
     position: fixed;
@@ -2817,8 +2825,16 @@
 .oe-page .oe-study-guide-empty,.oe-page .oe-study-guide-more{padding:14px;border:1px dashed #c9d8eb;border-radius:12px;background:#fff;color:#65758c;font-size:12px}
 @media(max-width:1100px){.oe-page .oe-study-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.oe-page .oe-study-guide-title{align-items:flex-start;flex-direction:column}.oe-page .oe-study-path-grid{grid-template-columns:1fr}.oe-page .oe-study-path-card{min-height:160px}}
-.oe-page .oe-universities-dropdown{position:static!important}
-.oe-page .oe-universities-dropdown>.oe-university-menu{position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:min(1080px,calc(100vw - 40px))!important;min-width:0!important;height:min(740px,82vh)!important;max-height:82vh!important;margin:0!important;padding:22px!important;border:1px solid #d8e3f0!important;border-radius:24px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 28px 90px rgba(15,32,58,.34)!important;z-index:9999!important}
+.oe-page .oe-universities-dropdown{position:relative!important}
+.oe-page .oe-courses-dropdown{position:relative!important}
+.oe-page .oe-courses-dropdown>.oe-course-menu{position:absolute!important;top:calc(100% + 22px)!important;left:-18px!important;right:auto!important;bottom:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:min(420px,calc(100vw - 28px))!important;min-width:0!important;height:auto!important;max-height:min(68vh,560px)!important;margin:0!important;padding:8px!important;border:1px solid #d8e3f0!important;border-radius:14px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 18px 38px rgba(24,53,91,.2)!important;z-index:9999!important}
+.oe-page .oe-course-menu .oe-university-search{position:sticky}
+.oe-page .oe-course-menu .oe-university-menu-results{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;max-height:calc(min(68vh,560px) - 60px);overflow-x:hidden!important;overflow-y:auto!important}
+.oe-page .oe-course-menu .oe-university-menu-item{display:flex!important;flex:none!important;align-items:flex-start!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;height:auto!important;min-height:54px!important;margin:0!important;padding:10px 12px!important;overflow:hidden!important;text-align:left!important;white-space:normal!important;border:1px solid #dce5f0!important;border-radius:0!important;box-shadow:none!important}
+.oe-page .oe-course-menu .oe-university-menu-item span,.oe-page .oe-course-menu .oe-university-menu-item small{display:block;width:100%;min-width:0;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+.oe-page .oe-course-menu .oe-university-menu-item span{line-height:1.45}
+.oe-page .oe-course-menu .oe-university-menu-item small{line-height:1.4}
+.oe-page .oe-universities-dropdown>.oe-university-menu{position:absolute!important;top:calc(100% + 22px)!important;left:-18px!important;right:auto!important;bottom:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:min(420px,calc(100vw - 28px))!important;min-width:0!important;height:auto!important;max-height:min(68vh,560px)!important;margin:0!important;padding:8px!important;border:1px solid #d8e3f0!important;border-radius:14px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 18px 38px rgba(24,53,91,.2)!important;z-index:9999!important}
 .oe-page .oe-universities-dropdown>.oe-university-menu:before{content:none!important}
 .oe-page .oe-university-menu-heading{display:block!important;flex:none;margin:0 0 12px;padding:0}
 .oe-page .oe-university-menu-heading .oe-eyebrow{margin:0 0 5px;color:#1769d2;font-size:11px;font-weight:850;letter-spacing:.15em}
@@ -2826,83 +2842,32 @@
 .oe-page .oe-university-search{position:relative;top:auto;z-index:2;display:block!important;flex:none;width:100%;margin:0;padding:0 0 10px;border:0;background:#fff}
 .oe-page .oe-university-search input{display:block;width:100%;height:48px;margin:0;padding:10px 14px;border:1px solid #cbd7e6;border-radius:0!important;background:#fff;color:#263a58;font-size:14px;text-align:left}
 .oe-page .oe-university-search input::placeholder{text-align:left;color:#8390a2}
-.oe-page .oe-university-menu-results{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;align-items:stretch!important;gap:9px!important;width:100%;flex:1;min-height:0;padding:2px 5px 4px 0;overflow:auto}
-.oe-page .oe-university-menu-item{display:flex!important;align-items:flex-start!important;justify-content:center!important;flex-direction:column!important;gap:3px;width:100%!important;min-height:66px!important;margin:0!important;padding:11px 14px!important;border:1px solid #dce5f0!important;border-radius:0!important;background:#fff;text-align:left!important;text-transform:none;color:#263a58;box-shadow:none!important;cursor:pointer}
+.oe-page .oe-university-menu-results{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;align-items:stretch!important;gap:2px!important;width:100%;max-height:calc(min(68vh,560px) - 60px);overflow:auto}
+.oe-page .oe-university-menu-item{display:flex!important;align-items:flex-start!important;justify-content:center!important;flex-direction:column!important;gap:3px;width:100%!important;min-height:54px!important;margin:0!important;padding:9px 11px!important;border:0!important;border-bottom:1px solid #e8edf4!important;border-radius:0!important;background:#fff;text-align:left!important;text-transform:none;color:#263a58;box-shadow:none!important;cursor:pointer}
 .oe-page .oe-university-menu-item:hover,.oe-page .oe-university-menu-item:focus-visible{background:#f0f6ff;color:#1769d2}
 .oe-page .oe-university-menu-item span{font-size:13px;font-weight:750;line-height:1.4}
 .oe-page .oe-university-menu-item small,.oe-page .oe-university-menu-loading,.oe-page .oe-university-menu-empty{font-size:10px;color:#77869c}
 .oe-page .oe-university-menu-loading,.oe-page .oe-university-menu-empty{grid-column:1/-1;padding:12px;text-align:left}
-@media(max-width:680px){.oe-page .oe-universities-dropdown>.oe-university-menu{width:calc(100vw - 24px)!important;height:90vh!important;max-height:90vh!important;padding:16px!important;border-radius:0!important}.oe-page .oe-university-menu-heading h2{font-size:21px}.oe-page .oe-university-menu-results{grid-template-columns:1fr!important}.oe-page .oe-university-menu-item{min-height:58px!important}}
-.oe-university-menu-results.oe-university-menu-results {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 14px !important;
-  align-content: start !important;
-}
-
-.oe-university-menu-item.oe-university-menu-item {
-  aspect-ratio: 1 / 1 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  width: 100% !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  border-radius: 16px !important;
-}.oe-university-menu-results {
-   display: grid;
-   grid-template-columns: repeat(4, minmax(0, 1fr));  /* equal columns, never wider than the panel */
-   gap: 14px;
-   align-content: start;
-   width: 100%;
-   min-width: 0;
-   max-height: 60vh;
-   overflow-x: hidden;                                 /* removes the horizontal scrollbar */
-   overflow-y: auto;
- }
-
- .oe-university-menu-item {
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   justify-content: center;
-   gap: 4px;
-   text-align: center;
-   width: 100%;
-   min-width: 0;
-   height: auto;
-   min-height: 0;
-   max-height: none;
-   aspect-ratio: 1 / 1;
-   padding: 12px;
-   border: 1px solid #dce5f0;
-   border-radius: 16px;
-   overflow: hidden;
- }
-
- /* University name: wrap inside the square, max 3 lines */
- .oe-university-menu-item strong,
- .oe-university-menu-item span:first-child {
-   display: -webkit-box;
-   -webkit-line-clamp: 3;
-   -webkit-box-orient: vertical;
-   overflow: hidden;
-   font-size: 0.9rem;
-   line-height: 1.25;
-   white-space: normal;
-   overflow-wrap: anywhere;
- }
-
- /* Country line */
- .oe-university-menu-item small,
- .oe-university-menu-item span:last-child {
-   font-size: 0.75rem;
-   white-space: normal;
- }
-
- @media (max-width: 900px) {
-   .oe-university-menu-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
- }
- @media (max-width: 600px) {
-   .oe-university-menu-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- }
+@media(max-width:680px){.oe-page .oe-universities-dropdown>.oe-university-menu{left:0!important;width:min(420px,calc(100vw - 28px))!important;max-height:70vh!important;padding:8px!important;border-radius:12px!important}.oe-page .oe-university-menu-results{grid-template-columns:1fr!important}.oe-page .oe-university-menu-item{min-height:50px!important}}
+@media(max-width:680px){.oe-page .oe-courses-dropdown>.oe-course-menu{left:0!important;width:min(420px,calc(100vw - 28px))!important;max-height:70vh!important;padding:8px!important;border-radius:12px!important}}
+.oe-page .oe-study-guide{position:fixed;z-index:10000;top:50%;left:50%;width:min(1180px,calc(100vw - 48px));height:min(700px,82vh);margin:0;transform:translate(-50%,-50%);border:1px solid #d8e4f5;border-radius:24px;background:#f5f8fd;box-shadow:0 28px 90px rgba(15,32,58,.35);scroll-margin:0}
+.oe-page .oe-study-guide:not([hidden]){display:block}
+.oe-page .oe-study-guide:before{position:fixed;z-index:-1;inset:-100vh -100vw;content:"";background:rgba(17,31,52,.58);backdrop-filter:blur(3px)}
+.oe-page .oe-study-guide-header{height:110px;padding:18px 22px;background:#fff}
+.oe-page .oe-study-guide-header h2{font-size:21px}
+.oe-page .oe-study-guide-layout{grid-template-columns:260px minmax(0,1fr);height:calc(100% - 110px);min-height:0;max-height:none}
+.oe-page .oe-study-guide-sidebar{gap:8px;padding:16px;background:linear-gradient(155deg,#12233e,#1b3152)}
+.oe-page .oe-study-guide-country{min-height:48px;justify-content:space-between;border-radius:4px;font-size:13px}
+.oe-page .oe-study-guide-country.is-active{border-color:#82afff;background:#e9f1ff;box-shadow:inset 4px 0 #3479f6}
+.oe-page .oe-study-guide-content{display:flex;flex-direction:column;min-height:0;padding:26px 30px;background:radial-gradient(circle at 100% 0,rgba(97,157,255,.13),transparent 38%),linear-gradient(145deg,#fff,#f5f8ff)}
+.oe-page .oe-career-path-heading h2{margin:0 0 5px;color:#172844;font-size:24px}
+.oe-page .oe-career-path-heading p:last-child{margin:0;color:#64748b;font-size:12px}
+.oe-page .oe-career-step-list{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none;overflow:auto}
+.oe-page .oe-career-step-item{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:12px;padding:13px 15px;border:1px solid #dce6f3;border-radius:10px;background:rgba(255,255,255,.92)}
+.oe-page .oe-career-step-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eaf2ff;color:#2563eb;font-size:11px;font-weight:850}
+.oe-page .oe-career-step-item>p{margin:2px 0;color:#263a58;font-size:14px;font-weight:550;line-height:1.55}
+.oe-page .oe-career-path-footer{display:grid;justify-items:center;gap:10px;margin-top:auto}
+.oe-page .oe-career-path-footer>p{margin:0;color:#748197;font-size:10px;text-align:center}
+.oe-page .oe-study-path-open{width:100%;padding:10px 12px;border:0;border-radius:0;background:transparent;color:#344761;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.oe-page .oe-study-path-open:hover{background:#f0f6ff;color:#1769d2}
+@media(max-width:680px){.oe-page .oe-study-guide{width:calc(100vw - 20px);height:90vh;border-radius:14px}.oe-page .oe-study-guide-header{height:auto;min-height:100px;padding:14px}.oe-page .oe-study-guide-layout{grid-template-columns:1fr;height:calc(100% - 100px)}.oe-page .oe-study-guide-sidebar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);grid-template-rows:1fr;max-height:74px;padding:8px;overflow:auto}.oe-page .oe-study-guide-country{min-height:48px}.oe-page .oe-study-guide-content{padding:15px}.oe-page .oe-career-step-item{grid-template-columns:30px minmax(0,1fr);gap:9px;padding:11px}.oe-page .oe-career-step-item>p{font-size:13px}}
