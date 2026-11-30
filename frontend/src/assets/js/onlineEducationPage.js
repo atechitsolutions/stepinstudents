@@ -2386,13 +2386,6 @@ export async function initOnlineEducationPage() {
         }
     });
 
-    root.querySelector(".oe-study-path-dropdown summary")?.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter" && event.key !== " ") return;
-        event.preventDefault();
-        event.currentTarget.closest("details")?.removeAttribute("open");
-        openStudyGuide(studyGuideCountry);
-    });
-
     root.addEventListener(
         "click",
         (event) => {

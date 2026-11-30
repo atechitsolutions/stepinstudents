@@ -39,6 +39,10 @@ export function initAuth() {
     setupProtectedLinks();
 
     updateAuthButtons();
+
+    const authRoute = window.location.pathname.replace(/\/+$/, "");
+    if (authRoute === "/login") openLoginModal();
+    if (authRoute === "/register") openRegisterModal();
 }
 
 function setupGoogleSignIn() {
@@ -368,6 +372,8 @@ function setupLoginForm() {
                     window.location.pathname.replace(/\/+$/, "") === "/online-education/admin"
                 ) {
                     window.location.reload();
+                } else if (["/login", "/register"].includes(window.location.pathname.replace(/\/+$/, ""))) {
+                    window.location.href = "/";
                 }
             }, 700);
         } catch (error) {

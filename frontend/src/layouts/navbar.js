@@ -158,7 +158,6 @@ export default function Navbar() {
             <a
                 href="/#top-companies"
                 class="navbar-link"
-                data-auth-required="true"
                 aria-label="Education Jobs and Career Opportunities"
             >
                 <span class="navbar-mobile-icon" aria-hidden="true">↗</span><span>Jobs</span>
@@ -173,7 +172,6 @@ export default function Navbar() {
             <a
                 href="/#news"
                 class="navbar-link"
-                data-auth-required="true"
                 aria-label="Latest Education News"
             >
                 <span class="navbar-mobile-icon" aria-hidden="true">▤</span><span>News</span>
@@ -184,7 +182,6 @@ export default function Navbar() {
             <a
                 href="/online-education"
                 class="navbar-link navbar-certificate-link"
-                data-auth-required="true"
                 aria-label="Education Certificates"
             >
                 <span class="navbar-mobile-icon" aria-hidden="true">✓</span><span>Certificates</span>
@@ -195,7 +192,6 @@ export default function Navbar() {
             <a
                 href="/online-education"
                 class="navbar-link navbar-onlinecourses-link"
-                data-auth-required="true"
                 aria-label="Online Courses and Education"
             >
                 <span class="navbar-mobile-icon" aria-hidden="true">▶</span><span>Online Courses</span>
@@ -207,7 +203,6 @@ export default function Navbar() {
             <a
                 href="/#scholarships"
                 class="navbar-link"
-                data-auth-required="true"
                 aria-label="Scholarships and Financial Aid"
             >
                 <span class="navbar-mobile-icon" aria-hidden="true">✦</span><span>Scholarships</span>

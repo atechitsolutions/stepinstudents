@@ -11,6 +11,7 @@ import { initHomeSectionBanners } from "./assets/js/homeSectionBanners.js";
 import initHomeSchoolCompare from "./assets/js/homeSchoolCompare.js";
 
 import initScrollPlane from "./assets/js/scrollPlane.js";
+import { initTimedPromoPopup } from "./components/TimedPromoPopup.js";
 
 /* Keep mobile footer accordions separate from desktop columns. */
 document.addEventListener("click", (event) => {
@@ -331,6 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initInstitutionCompareSection();
 
     initWebsiteAssistant();
+    initTimedPromoPopup();
 
     applyStudyAbroadSEO();
 

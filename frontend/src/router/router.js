@@ -63,6 +63,14 @@ export function Router() {
                 pageContent = MainLayout();
                 break;
 
+            case "/login":
+                pageContent = `<main class="sis-auth-route"><a href="/">← Back to StepInStudents</a><h1>Sign in to your account</h1><p>Use the secure sign-in form to continue.</p></main>`;
+                break;
+
+            case "/register":
+                pageContent = `<main class="sis-auth-route"><a href="/">← Back to StepInStudents</a><h1>Create your account</h1><p>Join StepInStudents to continue.</p></main>`;
+                break;
+
             case "/admission-partners":
                 pageContent = `${Header()}${Navbar()}${AdmissionPartnersPage()}${FooterSection()}`;
                 break;

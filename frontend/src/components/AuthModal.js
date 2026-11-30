@@ -15,7 +15,7 @@ export default function AuthModal() {
             <div
                 class="auth-modal-dialog"
                 role="dialog"
-                aria-modal="true"
+                aria-modal="false"
                 aria-labelledby="auth-modal-title"
             >
 
@@ -72,7 +72,7 @@ export default function AuthModal() {
                         </div>
 
                         <h2 id="auth-modal-title">
-                            Login
+                            Log In
                         </h2>
 
                         <p id="auth-modal-subtitle">

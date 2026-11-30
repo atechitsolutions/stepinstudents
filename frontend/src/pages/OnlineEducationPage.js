@@ -889,7 +889,7 @@ export default function OnlineEducationPage() {
               </details>
 
               <details class="oe-nav-dropdown oe-study-path-dropdown">
-                <summary data-open-study-guide role="button" tabindex="0" aria-label="Open study paths by country">
+                <summary data-open-study-guide aria-label="Open study paths by country">
                   Study paths <span aria-hidden="true">⌄</span>
                 </summary>
               </details>
@@ -1281,12 +1281,8 @@ export default function OnlineEducationPage() {
                     <div class="oe-section-head">
                       <div>
                         <p class="oe-eyebrow">INSTITUTION DISCOVERY</p>
-                        <h2>Explore universities and providers</h2>
-                        <p>
-                          Official institution links, checked 9 October 2026.
-                          Programme availability and recognition are programme-specific;
-                          verify directly.
-                        </p>
+                        <h2>Explore universities</h2>
+
                       </div>
                     </div>
 
