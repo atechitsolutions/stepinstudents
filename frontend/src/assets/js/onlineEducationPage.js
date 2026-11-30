@@ -551,6 +551,8 @@ export async function initOnlineEducationPage() {
     let favourites = storage("educonnect-online-favourites", []);
     let compared = storage("educonnect-online-compare", []);
     let institutionCompared = [];
+    let programmePickerDialog = null;
+    let studyGuideCountry = "";
 
     let institutionsExpanded = false;
     let cardObserver = null;
@@ -913,7 +915,7 @@ export async function initOnlineEducationPage() {
                 String(programme.studyMode || "")
                     .toLowerCase()
                     .includes(state.mode.toLowerCase())) &&
-            (!state.country || programme.country === state.country) &&
+            (!state.country || programme.country === state.country || String(programme.country || "").toLowerCase() === "not specified") &&
             (!state.type || programme.providerType === state.type) &&
             (!state.subject ||
                 programme.subject === state.subject ||
@@ -1472,6 +1474,17 @@ export async function initOnlineEducationPage() {
 
         results.innerHTML = filtered.slice(0, visibleLimit).map(renderProgrammeCard).join("");
 
+        const pathNote = root.querySelector(".oe-path-country-note");
+        if (pathNote) {
+            const country = byId("oe-filter-country")?.value || "";
+            const unspecified = country
+                ? programmes.filter((programme) => programme.country === "Not specified").length
+                : 0;
+            pathNote.textContent = country
+                ? `${country}: showing catalogue entries for this destination and entries with no verified country (${unspecified} not specified). Verify eligibility and delivery options with each institution.`
+                : "Choose a destination to see the programmes in this catalogue for that country. If a programme has no verified destination, it remains labelled as not specified.";
+        }
+
         observeCards();
 
         const loadMore = byId("oe-load-more");
@@ -1661,6 +1674,127 @@ export async function initOnlineEducationPage() {
         if (!dialog.open) dialog.showModal();
     };
 
+    const openProgrammePicker = () => {
+        if (!programmePickerDialog?.isConnected) {
+            programmePickerDialog = document.createElement("dialog");
+            programmePickerDialog.id = "oe-programme-picker";
+            programmePickerDialog.className = "oe-compare-dialog oe-programme-picker";
+            root.append(programmePickerDialog);
+        }
+
+        // Build combined list of programmes and institutions for comparison
+        const pickerItems = [
+            ...programmes.map((programme) => ({
+                id: String(programme.id),
+                type: "programme",
+                title: programme.title,
+                subtitle: programme.providerName,
+                meta: `${programme.country || "Destination not listed"} · ${programme.educationLevel || "Level not listed"}`,
+                searchText: `${programme.title} ${programme.providerName} ${programme.subject} ${programme.country} ${programme.qualificationType}`,
+            })),
+            ...ALL_DISCOVERY_INSTITUTIONS.map((institution) => ({
+                id: String(institution.id),
+                type: "institution",
+                title: institution.name,
+                subtitle: institution.type,
+                meta: `${institution.city || ""}${institution.city && institution.country ? " · " : ""}${institution.country || ""}`,
+                searchText: `${institution.name} ${institution.city || ""} ${institution.country || ""} ${(institution.subjects || []).join(" ")} ${(institution.levels || []).join(" ")}`,
+            })),
+        ];
+
+        programmePickerDialog.innerHTML = `
+          <div class="oe-dialog-head"><div><p class="oe-eyebrow">COMPARE PROGRAMMES & INSTITUTIONS</p><h2>Choose up to 4 options to compare</h2></div>
+            <button type="button" class="oe-icon-button" data-close-picker aria-label="Close">×</button></div>
+          <label class="oe-picker-search"><span class="oe-visually-hidden">Search programmes and institutions</span>
+            <input type="search" id="oe-picker-query" placeholder="Search by name, subject, or destination…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="oe-picker-results"></label>
+          <p class="oe-picker-count" aria-live="polite"></p>
+          <div class="oe-picker-results" id="oe-picker-results" role="listbox"></div>
+          <div class="oe-dialog-actions"><button type="button" class="oe-button oe-outline" data-clear-picker>Clear selections</button>
+            <button type="button" class="oe-button oe-primary" id="oe-picker-compare" ${compared.length < 2 ? "disabled" : ""}>Compare selected (${compared.length}/4)</button></div>`;
+
+        const query = programmePickerDialog.querySelector("#oe-picker-query");
+        const drawPicker = () => {
+            const term = query.value.trim().toLocaleLowerCase();
+            const available = pickerItems.filter((item) => !term || item.searchText.toLocaleLowerCase().includes(term));
+            programmePickerDialog.querySelector(".oe-picker-count").textContent = `${available.length} options${term ? " match your search" : " available"}.`;
+            programmePickerDialog.querySelector("#oe-picker-results").innerHTML = available.slice(0, 60).map((item) => {
+                const id = item.id;
+                const selected = compared.includes(id);
+                const isInstitution = item.type === "institution";
+                return `<label class="oe-picker-option"><input type="checkbox" data-picker-programme="${escapeHTML(id)}" data-picker-type="${item.type}" ${selected ? "checked" : ""} ${!selected && compared.length >= 4 ? "disabled" : ""}><span><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.subtitle)} · ${escapeHTML(item.meta || "Not specified")}</small></span></label>`;
+            }).join("") || `<p class="oe-picker-empty">No programmes or institutions match. Try a different name, subject, or destination.</p>`;
+            programmePickerDialog.querySelector("#oe-picker-compare").textContent = `Compare selected (${compared.length}/4)`;
+            programmePickerDialog.querySelector("#oe-picker-compare").disabled = compared.length < 2;
+        };
+        query.addEventListener("input", drawPicker);
+        drawPicker();
+        if (!programmePickerDialog.open) programmePickerDialog.showModal();
+        query.focus();
+    };
+
+    const renderStudyGuide = (country = studyGuideCountry) => {
+        const content = byId("oe-study-guide-content");
+        if (!content) return;
+        studyGuideCountry = country;
+        const countryButtons = [...new Set([
+            ...programmes.map((item) => item.country),
+            ...ALL_DISCOVERY_INSTITUTIONS.map((item) => item.country),
+        ])]
+            .map((item) => String(item || "").trim())
+            .filter((item) => item && !["not specified", "country not specified", "unknown", "n/a"].includes(item.toLowerCase()))
+            .sort((a, b) => a.localeCompare(b));
+        const selectedCountry = country && countryButtons.includes(country) ? country : countryButtons[0];
+        if (!selectedCountry) {
+            content.innerHTML = '<p class="oe-study-guide-empty">No destination data is currently available in the online programme and institution catalogues.</p>';
+            return;
+        }
+        studyGuideCountry = selectedCountry;
+        const matchedProgrammes = programmes.filter((item) => item.country === selectedCountry);
+        const matchedInstitutions = ALL_DISCOVERY_INSTITUTIONS.filter((item) => item.country === selectedCountry);
+        const programmeCards = matchedProgrammes.slice(0, 12).map((item) => `<article class="oe-study-path-card"><span class="oe-study-path-type">${escapeHTML(item.educationLevel || item.qualificationType || "Online programme")}</span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.providerName || "Institution not specified")}</p><small>${escapeHTML(item.subject || "Subject not specified")} · ${escapeHTML(item.studyMode || "Study mode not specified")}</small><a href="#oe-programmes" data-study-guide-open-programme="${escapeHTML(item.id)}">View programme <span aria-hidden="true">→</span></a></article>`).join("");
+        const institutionCards = matchedInstitutions.slice(0, 12).map((item) => `<article class="oe-study-path-card"><span class="oe-study-path-type">${escapeHTML(item.type || "Institution")}</span><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.city || selectedCountry)}</p><small>${escapeHTML((item.subjects || []).slice(0, 3).join(" · ") || "Programme subjects not specified")}</small><button type="button" data-study-guide-open-institution="${escapeHTML(item.id)}">View institution <span aria-hidden="true">→</span></button></article>`).join("");
+        const hasProgrammes = matchedProgrammes.length > 0;
+        const hasInstitutions = matchedInstitutions.length > 0;
+        content.innerHTML = `
+          <div class="oe-study-guide-title"><div><p class="oe-eyebrow">${escapeHTML(selectedCountry.toUpperCase())}</p><h2>Online study options in ${escapeHTML(selectedCountry)}</h2><p>${matchedProgrammes.length} programme${matchedProgrammes.length === 1 ? "" : "s"} · ${matchedInstitutions.length} institution${matchedInstitutions.length === 1 ? "" : "s"} in this catalogue</p></div><button type="button" class="oe-button oe-outline" data-study-guide-all>Browse full catalogue <span aria-hidden="true">→</span></button></div>
+          ${hasProgrammes ? `<section class="oe-study-path-section"><h3>Online programmes</h3><div class="oe-study-path-grid">${programmeCards}</div>${matchedProgrammes.length > 12 ? `<p class="oe-study-guide-more">Showing 12 of ${matchedProgrammes.length} programmes.</p>` : ""}</section>` : `<section class="oe-study-path-section"><h3>Online programmes</h3><p class="oe-study-guide-empty">No programmes in the current catalogue are verified for ${escapeHTML(selectedCountry)}.</p></section>`}
+          ${hasInstitutions ? `<section class="oe-study-path-section"><h3>Institutions</h3><div class="oe-study-path-grid">${institutionCards}</div>${matchedInstitutions.length > 12 ? `<p class="oe-study-guide-more">Showing 12 of ${matchedInstitutions.length} institutions.</p>` : ""}</section>` : `<section class="oe-study-path-section"><h3>Institutions</h3><p class="oe-study-guide-empty">No institutions in the current catalogue are listed for ${escapeHTML(selectedCountry)}.</p></section>`}`;
+        const sidebar = root.querySelector(".oe-study-guide-sidebar");
+        if (sidebar) sidebar.innerHTML = countryButtons.map((item) => `<button type="button" class="oe-study-guide-country${item === selectedCountry ? " is-active" : ""}" data-study-guide-select="${escapeHTML(item)}" aria-pressed="${item === selectedCountry}">${escapeHTML(item)}<span aria-hidden="true">→</span></button>`).join("");
+    };
+
+    const openStudyGuide = (country = studyGuideCountry) => {
+        const guide = byId("oe-study-guide");
+        if (!guide) return;
+        guide.hidden = false;
+        renderStudyGuide(country);
+        window.setTimeout(() => guide.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+    };
+
+    const populateUniversityMenu = () => {
+        const menu = byId("oe-university-menu");
+        if (!menu) return;
+        const results = byId("oe-university-menu-results");
+        const institutions = [...new Map(ALL_DISCOVERY_INSTITUTIONS
+            .filter((item) => item?.name)
+            .map((item) => [String(item.name).trim().toLocaleLowerCase(), item])).values()]
+            .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+        if (!results) return;
+        const draw = () => {
+            const query = byId("oe-university-search")?.value.trim().toLocaleLowerCase() || "";
+            const matches = institutions.filter((item) => `${item.name} ${item.country || ""} ${item.city || ""}`.toLocaleLowerCase().includes(query));
+            results.innerHTML = matches.length
+                ? matches.map((item) => `<button type="button" class="oe-university-menu-item" data-university-menu-id="${escapeHTML(item.id)}"><span>${escapeHTML(item.name)}</span><small>${escapeHTML(item.country || "Country not listed")}</small></button>`).join("")
+                : '<span class="oe-university-menu-empty">No universities match your search.</span>';
+        };
+        const search = byId("oe-university-search");
+        if (search && search.dataset.bound !== "true") {
+            search.dataset.bound = "true";
+            search.addEventListener("input", draw);
+        }
+        draw();
+    };
+
     const clearAll = () => {
         for (const key of filters) {
             const input = byId(`oe-filter-${key}`);
@@ -1765,6 +1899,76 @@ export async function initOnlineEducationPage() {
     updateInstitutionCompare();
 
     root.addEventListener("click", (event) => {
+        const universityMenuItem = event.target.closest("[data-university-menu-id]");
+        if (universityMenuItem) {
+            event.preventDefault();
+            const institution = ALL_DISCOVERY_INSTITUTIONS.find((item) => String(item.id) === universityMenuItem.dataset.universityMenuId);
+            if (institution) openInstitutionDetails(institution.id);
+            universityMenuItem.closest("details")?.removeAttribute("open");
+            byId("oe-nav-links")?.classList.remove("is-open");
+            byId("oe-menu-toggle")?.setAttribute("aria-expanded", "false");
+            return;
+        }
+        const openGuideLink = event.target.closest("[data-open-study-guide]");
+        if (openGuideLink) {
+            event.preventDefault();
+            if (programmes.length) openStudyGuide(studyGuideCountry);
+            else {
+                const studyGuide = byId("oe-study-guide");
+                if (studyGuide) studyGuide.hidden = false;
+                byId("oe-study-guide-content")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            byId("oe-nav-links")?.classList.remove("is-open");
+            byId("oe-menu-toggle")?.setAttribute("aria-expanded", "false");
+            return;
+        }
+        const guideCountryButton = event.target.closest("[data-study-guide-select]");
+        if (guideCountryButton) {
+            renderStudyGuide(guideCountryButton.dataset.studyGuideSelect);
+            return;
+        }
+        if (event.target.closest("[data-close-study-guide]")) {
+            const guide = byId("oe-study-guide");
+            if (guide) guide.hidden = true;
+            return;
+        }
+        const guideProgrammes = event.target.closest("[data-study-guide-open-programme]");
+        if (guideProgrammes) {
+            const programme = programmes.find((item) => String(item.id) === guideProgrammes.dataset.studyGuideOpenProgramme);
+            if (programme) openProgrammeDetails(programme.id);
+            return;
+        }
+        const guideInstitution = event.target.closest("[data-study-guide-open-institution]");
+        if (guideInstitution) {
+            const institution = ALL_DISCOVERY_INSTITUTIONS.find((item) => String(item.id) === guideInstitution.dataset.studyGuideOpenInstitution);
+            if (institution) openInstitutionDetails(institution.id);
+            return;
+        }
+        if (event.target.closest("[data-study-guide-all]")) {
+            byId("oe-programmes")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+        }
+        if (event.target.closest("[data-open-programme-picker]")) {
+            event.preventDefault();
+            openProgrammePicker();
+            return;
+        }
+        if (event.target.closest("[data-close-picker]")) {
+            programmePickerDialog?.close();
+            return;
+        }
+        if (event.target.closest("[data-clear-picker]")) {
+            compared = [];
+            syncStorage();
+            render();
+            openProgrammePicker();
+            return;
+        }
+        if (event.target.closest("#oe-picker-compare")) {
+            programmePickerDialog?.close();
+            compareView();
+            return;
+        }
         const menu = event.target.closest(".oe-menu-toggle");
 
         if (menu) {
@@ -2217,6 +2421,17 @@ export async function initOnlineEducationPage() {
     byId("oe-sort")?.addEventListener("change", render);
 
     root.addEventListener("change", (event) => {
+        const pickerCheckbox = event.target.closest("[data-picker-programme]");
+        if (pickerCheckbox) {
+            const id = pickerCheckbox.dataset.pickerProgramme;
+            compared = pickerCheckbox.checked
+                ? [...compared.filter((item) => String(item) !== id), id].slice(0, 4)
+                : compared.filter((item) => String(item) !== id);
+            syncStorage();
+            updateCompareBar();
+            openProgrammePicker();
+            return;
+        }
         const checkbox = event.target.closest("[data-institution-compare]");
 
         if (!checkbox) return;
@@ -2263,6 +2478,7 @@ export async function initOnlineEducationPage() {
     try {
         // Assign image URLs to every programme before filtering or rendering.
         programmes = addProgrammeImages(await getOnlineEducationProgrammes());
+        populateUniversityMenu();
 
         const populateProgrammeSelect = (selectId, values, label) => {
             const select = byId(selectId);

@@ -864,7 +864,7 @@ export default function OnlineEducationPage() {
 
         <nav class="oe-nav" aria-label="Online education sections">
           <div class="oe-nav-inner">
-            <a class="oe-brand" href="#oe-top">
+            <a class="oe-brand" href="/" aria-label="StepInStudents home">
               STEPINSTUDENTS
             </a>
 
@@ -886,15 +886,24 @@ export default function OnlineEducationPage() {
                   Study paths <span aria-hidden="true">⌄</span>
                 </summary>
                 <div class="oe-nav-dropdown-menu">
-                  <a href="#oe-levels">Diplomas &amp; certificates</a>
+                  <a href="#oe-study-guide" data-open-study-guide>Explore study paths by country</a>
                 </div>
               </details>
 
-              <a href="#oe-universities">Universities</a>
-              <a href="#oe-programmes">Compare</a>
+              <details class="oe-nav-dropdown oe-universities-dropdown">
+                <summary>Universities <span aria-hidden="true">⌄</span></summary>
+                <div class="oe-nav-dropdown-menu oe-university-menu" id="oe-university-menu" aria-label="Online education universities and institutions">
+                  <div class="oe-university-menu-heading"><p class="oe-eyebrow">ONLINE EDUCATION</p><h2>Choose a university</h2></div>
+                  <label class="oe-university-search"><span class="oe-visually-hidden">Search universities and institutions</span><input type="search" id="oe-university-search" placeholder="Search universities…" autocomplete="off"></label>
+                  <div class="oe-university-menu-results" id="oe-university-menu-results">
+                  <span class="oe-university-menu-loading">Loading institutions…</span>
+                  </div>
+                </div>
+              </details>
+              <a href="#oe-programmes" data-open-programme-picker>Compare</a>
 
 
-              <a class="oe-nav-cta" href="#oe-programmes">
+              <a class="oe-nav-cta" href="#oe-programmes" data-open-programme-picker>
                 Find a course <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -923,7 +932,7 @@ export default function OnlineEducationPage() {
 
                 <div class="oe-hero-actions">
                   <a class="oe-button oe-primary" href="#oe-programmes">Explore Programmes <span aria-hidden="true">→</span></a>
-                  <a class="oe-button oe-hero-compare" href="#oe-programmes"><span aria-hidden="true">⚖</span> Compare Courses</a>
+                  <a class="oe-button oe-hero-compare" href="#oe-programmes" data-open-programme-picker><span aria-hidden="true">⚖</span> Compare Courses</a>
                 </div>
 
                 <div class="oe-hero-trust" aria-label="Online education benefits">
@@ -983,6 +992,12 @@ export default function OnlineEducationPage() {
               </form>
             </div>
           </div>
+        </section>
+
+        <section class="oe-study-guide" id="oe-study-guide" aria-label="Online programme and institution paths by country" hidden>
+          <header class="oe-study-guide-header"><div><p class="oe-eyebrow">ONLINE EDUCATION</p><h2>Explore online study paths by country</h2><p>Choose a country to see matching online programmes and institutions from our catalogue.</p></div><button class="oe-study-guide-close" type="button" data-close-study-guide aria-label="Close study paths">×</button></header>
+          <div class="oe-study-guide-layout"><nav class="oe-study-guide-sidebar" aria-label="Choose a destination">
+          </nav><div class="oe-study-guide-content" id="oe-study-guide-content" aria-live="polite"><p class="oe-study-guide-empty">Loading countries from the online programme catalogue…</p></div></div>
         </section>
 
 
@@ -1883,6 +1898,7 @@ export default function OnlineEducationPage() {
             </div>
 
             <div class="oe-path-grid">
+              <p class="oe-path-country-note">Choose a destination in the Study paths menu to browse matching online programmes and institutions.</p>
               ${[
                   ["Beginner to software development", "Computer Science"],
                   ["Foundations to data analysis", "Data Science"],
