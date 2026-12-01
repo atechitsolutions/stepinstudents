@@ -546,6 +546,49 @@ export async function initOnlineEducationPage() {
     const filters = ["level", "mode", "country", "type", "subject", "difficulty", "budget"];
 
     let programmes = [];
+    const levelCardTerms = {
+        School: ["school"],
+        Diploma: ["diploma"],
+        "Bachelor's": ["bachelor", "undergraduate"],
+        "Master's": ["master", "postgraduate", "mba", "mca"],
+        MBA: ["mba"],
+        "PhD / Doctorate": ["phd", "doctoral", "doctorate", "doctor of"],
+        "Online Degree": ["online degree"],
+        "Professional Certificate": ["professional certificate"],
+        "Short Course": ["short course"],
+        Microcredential: ["microcredential", "microcertificate"],
+    };
+    const normalizeLevelText = (value) =>
+        String(value || "")
+            .toLocaleLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim()
+            .replace(/\s+/g, " ");
+    const hasProgrammeForLevel = (level) => {
+        const terms = levelCardTerms[level] || [level];
+        return programmes.some((programme) => {
+            const programmeText = normalizeLevelText(
+                [
+                    programme.educationLevel,
+                    programme.qualificationType,
+                    programme.title,
+                    ...(programme.categories || []),
+                ].join(" "),
+            );
+            return terms.some((term) =>
+                (` ${programmeText} `).includes(` ${normalizeLevelText(term)} `),
+            );
+        });
+    };
+    const removeEmptyLevelCards = () => {
+        root.querySelectorAll("#oe-levels .oe-level-card").forEach((card) => {
+            if (!hasProgrammeForLevel(card.dataset.level)) card.remove();
+        });
+        const levelSection = root.querySelector("#oe-levels");
+        if (levelSection && !levelSection.querySelector(".oe-level-card")) {
+            levelSection.hidden = true;
+        }
+    };
     let visibleLimit = 4;
     let activeDegree = "";
     const setActiveDegree = (degree) => {
@@ -2494,6 +2537,7 @@ export async function initOnlineEducationPage() {
     try {
         // Assign image URLs to every programme before filtering or rendering.
         programmes = addProgrammeImages(await getOnlineEducationProgrammes());
+        removeEmptyLevelCards();
         populateUniversityMenu();
         populateCourseMenu();
 
