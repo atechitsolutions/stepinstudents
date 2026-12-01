@@ -3,783 +3,2343 @@
     "code": "EC-IN-UG-DELHI",
     "name": "University of Delhi",
     "city": "New Delhi",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "Central/national institution created by Act of Parliament; UGC-funded. Degrees are fully valid; NAAC grade - verify on naac.gov.in.",
+      "placementRecord": "Varies a lot by college/department; strong for sciences/commerce/research pathways, not uniform campus placement. Verify department-level data.",
+      "courseQuality": "Academically strong, research-oriented syllabus; updates happen via academic councils.",
+      "faculty": "Large permanent faculty, mostly PhD-qualified; some departments have vacancies.",
+      "facilities": "Good central libraries and labs; hostel availability can be limited.",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-UG-IISC",
     "name": "Indian Institute of Science",
     "city": "Bengaluru",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "Central/national institution created by Act of Parliament; UGC-funded. Institute of Eminence; NIRF #1 overall among Indian institutions.",
+      "placementRecord": "Varies a lot by college/department; strong for sciences/commerce/research pathways, not uniform campus placement. Verify department-level data.",
+      "courseQuality": "Academically strong, research-oriented syllabus; updates happen via academic councils.",
+      "faculty": "Large permanent faculty, mostly PhD-qualified; some departments have vacancies.",
+      "facilities": "Good central libraries and labs; hostel availability can be limited.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-UG-JNU",
     "name": "Jawaharlal Nehru University",
     "city": "New Delhi",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "Central/national institution created by Act of Parliament; UGC-funded. Degrees are fully valid; NAAC grade - verify on naac.gov.in.",
+      "placementRecord": "Varies a lot by college/department; strong for sciences/commerce/research pathways, not uniform campus placement. Verify department-level data.",
+      "courseQuality": "Academically strong, research-oriented syllabus; updates happen via academic councils.",
+      "faculty": "Large permanent faculty, mostly PhD-qualified; some departments have vacancies.",
+      "facilities": "Good central libraries and labs; hostel availability can be limited.",
+      "locationSafety": "New Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-UG-BHU",
     "name": "Banaras Hindu University",
     "city": "Varanasi",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "Central/national institution created by Act of Parliament; UGC-funded. Degrees are fully valid; NAAC grade - verify on naac.gov.in.",
+      "placementRecord": "Varies a lot by college/department; strong for sciences/commerce/research pathways, not uniform campus placement. Verify department-level data.",
+      "courseQuality": "Academically strong, research-oriented syllabus; updates happen via academic councils.",
+      "faculty": "Large permanent faculty, mostly PhD-qualified; some departments have vacancies.",
+      "facilities": "Good central libraries and labs; hostel availability can be limited.",
+      "locationSafety": "Varanasi, UP.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UG-MUMBAI",
     "name": "University of Mumbai",
     "city": "Mumbai",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UG-CHRIST",
     "name": "Christ University",
     "city": "Bengaluru",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UG-MANIPAL",
     "name": "Manipal Academy of Higher Education",
     "city": "Manipal",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "UG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Manipal, Karnataka.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-PG-IIMA",
     "name": "IIM Ahmedabad",
     "city": "Ahmedabad",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Statutory autonomous institute (IIM Act 2017) awarding its own degrees; no AICTE/UGC dependency. Consistently NIRF top-3 in management; international accreditations (AACSB/EQUIS) held by the big three.",
+      "placementRecord": "Among the best in India: near-100% placement; average packages roughly in the high-20s to 30s lakh INR/yr (approximate - check latest placement report). Top recruiters: consulting, finance, tech, FMCG.",
+      "courseQuality": "Rigorous 2-year PGP, wide electives and specialisations, strong case/industry-linked pedagogy.",
+      "faculty": "Large, permanent, PhD-qualified faculty with strong research output.",
+      "facilities": "Excellent residential campus, large library, digital databases, strong classroom/tech infrastructure.",
+      "locationSafety": "Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Strong industry links and summer internships.",
+      "studentReviews": "Very positive; intense academics and workload.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-PG-IIMB",
     "name": "IIM Bangalore",
     "city": "Bengaluru",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Statutory autonomous institute (IIM Act 2017) awarding its own degrees; no AICTE/UGC dependency. Consistently NIRF top-3 in management; international accreditations (AACSB/EQUIS) held by the big three.",
+      "placementRecord": "Among the best in India: near-100% placement; average packages roughly in the high-20s to 30s lakh INR/yr (approximate - check latest placement report). Top recruiters: consulting, finance, tech, FMCG.",
+      "courseQuality": "Rigorous 2-year PGP, wide electives and specialisations, strong case/industry-linked pedagogy.",
+      "faculty": "Large, permanent, PhD-qualified faculty with strong research output.",
+      "facilities": "Excellent residential campus, large library, digital databases, strong classroom/tech infrastructure.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Strong industry links and summer internships.",
+      "studentReviews": "Very positive; intense academics and workload.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-PG-IIMC",
     "name": "IIM Calcutta",
     "city": "Kolkata",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Statutory autonomous institute (IIM Act 2017) awarding its own degrees; no AICTE/UGC dependency. Consistently NIRF top-3 in management; international accreditations (AACSB/EQUIS) held by the big three.",
+      "placementRecord": "Among the best in India: near-100% placement; average packages roughly in the high-20s to 30s lakh INR/yr (approximate - check latest placement report). Top recruiters: consulting, finance, tech, FMCG.",
+      "courseQuality": "Rigorous 2-year PGP, wide electives and specialisations, strong case/industry-linked pedagogy.",
+      "faculty": "Large, permanent, PhD-qualified faculty with strong research output.",
+      "facilities": "Excellent residential campus, large library, digital databases, strong classroom/tech infrastructure.",
+      "locationSafety": "Kolkata.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Strong industry links and summer internships.",
+      "studentReviews": "Very positive; intense academics and workload.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-PG-IITD",
     "name": "IIT Delhi",
     "city": "New Delhi",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institute of National Importance (IIT Act); degrees awarded by the IIT itself. Consistently NIRF top-5 in Engineering.",
+      "placementRecord": "Strong; high placement for M.Tech/MBA-type programs, average packages well above national norms (approximate - verify latest report). Recruiters include tech, consulting, core engineering.",
+      "courseQuality": "Research-oriented, updated curriculum with many electives; PG admission via GATE/CAT/JAM depending on program.",
+      "faculty": "Permanent, PhD-qualified faculty with strong research record.",
+      "facilities": "Top-tier research labs, central library, and residential campus.",
+      "locationSafety": "New Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Strong industry links and summer internships.",
+      "studentReviews": "Very positive; intense academics and workload.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-PG-IITB",
     "name": "IIT Bombay",
     "city": "Mumbai",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institute of National Importance (IIT Act); degrees awarded by the IIT itself. Consistently NIRF top-5 in Engineering.",
+      "placementRecord": "Strong; high placement for M.Tech/MBA-type programs, average packages well above national norms (approximate - verify latest report). Recruiters include tech, consulting, core engineering.",
+      "courseQuality": "Research-oriented, updated curriculum with many electives; PG admission via GATE/CAT/JAM depending on program.",
+      "faculty": "Permanent, PhD-qualified faculty with strong research record.",
+      "facilities": "Top-tier research labs, central library, and residential campus.",
+      "locationSafety": "Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Strong industry links and summer internships.",
+      "studentReviews": "Very positive; intense academics and workload.",
+      "dataConfidence": "High"
+    }
   },
   {
     "code": "EC-IN-UN-AMITY-NOIDA",
     "name": "Amity University",
     "city": "Noida",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Noida (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-AMITY-MAHARASHTRA",
     "name": "Amity University Mumbai",
     "city": "Mumbai",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-AMITY-RAJASTHAN",
     "name": "Amity University Jaipur",
     "city": "Jaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Jaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-AMITY-HARYANA",
     "name": "Amity University Gurugram",
     "city": "Gurugram",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-AMITY-TELANGANA",
     "name": "Amity University Hyderabad",
     "city": "Hyderabad",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Hyderabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-AMITY-PUNJAB",
     "name": "Amity University Mohali",
     "city": "Mohali",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mohali, Punjab.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-PARUL",
     "name": "Parul University",
     "city": "Vadodara",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Vadodara, Gujarat.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-BENNETT",
     "name": "Bennett University",
     "city": "Greater Noida",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Greater Noida (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-NIMS",
     "name": "NIMS University",
     "city": "Jaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Jaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-UPES",
     "name": "UPES",
     "city": "Dehradun",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Dehradun.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-VGU",
     "name": "Vivekananda Global University",
     "city": "Jaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Jaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-IILM",
     "name": "IILM University",
     "city": "Greater Noida",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Greater Noida/Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-DOON-BUSINESS",
     "name": "Doon Business School",
     "city": "Dehradun",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Dehradun. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-JECRC",
     "name": "JECRC University",
     "city": "Jaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Jaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PODDAR",
     "name": "Poddar Group of Institutions",
     "city": "Jaipur",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institution of general/vocational type - confirm UGC recognition and affiliated university before admission; AICTE/BCI/NMC apply to technical, law and medical programs. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; local and regional recruiters; check placement report. (General estimate - confirm with college.)",
+      "courseQuality": "Affiliated-university syllabus with some skill add-ons. (General estimate - confirm with college.)",
+      "faculty": "Largely permanent and visiting faculty; confirm count. (General estimate - confirm with college.)",
+      "facilities": "Basic classrooms, library and labs; check infrastructure on a campus visit. (General estimate - confirm with college.)",
+      "locationSafety": "Jaipur. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships or industrial visits as per program rules. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; check recent student feedback. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-FUTURE",
     "name": "Future University",
     "city": "Bareilly",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Check city/campus on official site. Verify hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-ALLIANCE",
     "name": "Alliance University",
     "city": "Bengaluru",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-LPU",
     "name": "Lovely Professional University",
     "city": "Phagwara",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Phagwara, Punjab.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-JKLU",
     "name": "JK Lakshmipat University",
     "city": "Jaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Jaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-LLOYD",
     "name": "Lloyd Business School",
     "city": "Greater Noida",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Greater Noida (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-SPSU",
     "name": "Sir Padampat Singhania University",
     "city": "Udaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Udaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-SAGE-INDORE",
     "name": "SAGE University, Indore",
     "city": "Indore",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-RENAISSANCE",
     "name": "Renaissance University",
     "city": "Indore",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-RCCM",
     "name": "Renaissance College of Commerce & Management",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-IIL",
     "name": "Indore Institute of Law",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Law programs must be BCI-approved (Bar Council of India) and affiliated to a UGC-recognised university - verify both. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; law firms, corporate legal teams and litigation chambers; many students go for judiciary/LLM. (General estimate - confirm with college.)",
+      "courseQuality": "BCI-prescribed law curriculum with moot court and clinical programs. (General estimate - confirm with college.)",
+      "faculty": "Mix of academics and practising lawyers. (General estimate - confirm with college.)",
+      "facilities": "Moot court room, law library, legal aid clinic. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships with courts, NGOs and law firms are compulsory under BCI rules. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; reputation depends on bar results and moot court record. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-IDYLLIC",
     "name": "Idyllic Institute of Management",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-IIST",
     "name": "Indore Institute of Science & Technology",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Technical institute - AICTE approval and affiliation to a UGC-recognised/state technical university are key; check NBA accreditation for individual branches. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; IT services and core firms through campus drives. Check branch-wise placement data. (General estimate - confirm with college.)",
+      "courseQuality": "AICTE/university-prescribed syllabus with electives; practical/lab components included. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check PhD/M.Tech share. (General estimate - confirm with college.)",
+      "facilities": "Engineering labs, library and workshops; hostel and transport available at most campuses. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Mandatory industrial training/internship as per university norms. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: teaching and placements vary by branch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PIMR-INDORE",
     "name": "Prestige Institute of Management & Research",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PIMR-DEWAS",
     "name": "Prestige Institute of Management & Research, Dewas",
     "city": "Dewas",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Dewas, MP.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ACROPOLIS",
     "name": "Acropolis Institute of Technology & Research",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Technical institute - AICTE approval and affiliation to a UGC-recognised/state technical university are key; check NBA accreditation for individual branches. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; IT services and core firms through campus drives. Check branch-wise placement data. (General estimate - confirm with college.)",
+      "courseQuality": "AICTE/university-prescribed syllabus with electives; practical/lab components included. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check PhD/M.Tech share. (General estimate - confirm with college.)",
+      "facilities": "Engineering labs, library and workshops; hostel and transport available at most campuses. (General estimate - confirm with college.)",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Mandatory industrial training/internship as per university norms. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: teaching and placements vary by branch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-KARNAVATI",
     "name": "Karnavati University",
     "city": "Gandhinagar",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Gandhinagar/Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-MARWADI",
     "name": "Marwadi University",
     "city": "Rajkot",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Rajkot, Gujarat.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-JAGSOM",
     "name": "Jagdish Sheth School of Management (JAGSoM)",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-AGBS",
     "name": "Amity Global Business School",
     "city": "Noida",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Multiple Amity campuses. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PEARL",
     "name": "Pearl Academy",
     "city": "Jaipur",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Multiple campuses (Delhi, Mumbai, Bengaluru, Jaipur).  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-GSB",
     "name": "Graduate School of Business",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Check city/campus on official site. Verify hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-SOFTVISION",
     "name": "Softvision College",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institution of general/vocational type - confirm UGC recognition and affiliated university before admission; AICTE/BCI/NMC apply to technical, law and medical programs. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; local and regional recruiters; check placement report. (General estimate - confirm with college.)",
+      "courseQuality": "Affiliated-university syllabus with some skill add-ons. (General estimate - confirm with college.)",
+      "faculty": "Largely permanent and visiting faculty; confirm count. (General estimate - confirm with college.)",
+      "facilities": "Basic classrooms, library and labs; check infrastructure on a campus visit. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships or industrial visits as per program rules. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; check recent student feedback. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-RADIANT",
     "name": "Radiant Institute of Management & Science",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Check city/campus on official site. Verify hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-UAIU",
     "name": "Universal AI University",
     "city": "Karjat",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Karjat, Maharashtra.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-PPSU",
     "name": "P P Savani University",
     "city": "Surat",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Surat.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-RVU",
     "name": "RV University",
     "city": "Bengaluru",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-JLU",
     "name": "Jagran Lakecity University",
     "city": "Bhopal",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bhopal.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-ORIENTAL",
     "name": "Oriental University",
     "city": "Indore",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ASM-IBMR",
     "name": "ASM Institute of Business Management & Research",
     "city": "Pune",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Pune. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PIBM",
     "name": "Pune Institute of Business Management",
     "city": "Pune",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Pune.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-PCU",
     "name": "Pimpri Chinchwad University",
     "city": "Pune",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Pune.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-VISHISHT",
     "name": "Vishisht College",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institution of general/vocational type - confirm UGC recognition and affiliated university before admission; AICTE/BCI/NMC apply to technical, law and medical programs. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; local and regional recruiters; check placement report. (General estimate - confirm with college.)",
+      "courseQuality": "Affiliated-university syllabus with some skill add-ons. (General estimate - confirm with college.)",
+      "faculty": "Largely permanent and visiting faculty; confirm count. (General estimate - confirm with college.)",
+      "facilities": "Basic classrooms, library and labs; check infrastructure on a campus visit. (General estimate - confirm with college.)",
+      "locationSafety": "Check city/campus on official site. Verify hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships or industrial visits as per program rules. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; check recent student feedback. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PIMR-BHOPAL",
     "name": "Prestige Institute of Management & Research, Bhopal",
     "city": "Bhopal",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bhopal.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-SAGE-BHOPAL",
     "name": "SAGE University Bhopal",
     "city": "Bhopal",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Bhopal.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-ATLAS",
     "name": "ATLAS SkillTech University",
     "city": "Mumbai",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Mumbai. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ISME",
     "name": "International School of Management Excellence",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-RIIM",
     "name": "RIIM Pune",
     "city": "Pune",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Pune. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-JAIPURIA",
     "name": "Jaipuria Institute of Management",
     "city": "Noida",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Noida/Lucknow/Jaipur/Indore (multiple).  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-WOXSEN",
     "name": "Woxsen University",
     "city": "Hyderabad",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Hyderabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-FOSTIIMA",
     "name": "FOSTIIMA Business School",
     "city": "New Delhi",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-NDIM",
     "name": "New Delhi Institute of Management",
     "city": "New Delhi",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-IBA-BENGALURU",
     "name": "Indus Business Academy",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru/Greater Noida.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-IIBS",
     "name": "International Institute of Business Studies",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-GIMS",
     "name": "GNIOT Institute of Management Studies",
     "city": "Greater Noida",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Greater Noida (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-SBS",
     "name": "Shanti Business School",
     "city": "Ahmedabad",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ISBR",
     "name": "ISBR Business School",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-MEDICAPS",
     "name": "Medi-Caps University",
     "city": "Indore",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-DCBS",
     "name": "Daly College Business School",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ITM-NAVI-MUMBAI",
     "name": "ITM Business School",
     "city": "Navi Mumbai",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Mumbai/Navi Mumbai (multiple). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-MET",
     "name": "MET Institute of Management",
     "city": "Mumbai",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Mumbai. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-JKBS",
     "name": "JK Business School",
     "city": "Gurugram",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ISMS",
     "name": "International School of Management Studies",
     "city": "Pune",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Pune. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-GANPAT",
     "name": "Ganpat University",
     "city": "Mehsana",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mehsana, Gujarat.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-DY-PATIL-NAVI-MUMBAI",
     "name": "Dr. D. Y. Patil University",
     "city": "Navi Mumbai",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Pune/Navi Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-AVANTIKA",
     "name": "Avantika University",
     "city": "Ujjain",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Ujjain.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-SILVER-OAK",
     "name": "Silver Oak University",
     "city": "Ahmedabad",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-BML-MUNJAL",
     "name": "BML Munjal University",
     "city": "Gurugram",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-ASIAN-BUSINESS",
     "name": "Asian Business School",
     "city": "Noida",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Noida (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-LEXICON-MILE",
     "name": "Lexicon MILE",
     "city": "Pune",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Pune. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-INTEGRAL",
     "name": "Integral University",
     "city": "Lucknow",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Lucknow.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-BBDU",
     "name": "Babu Banarasi Das University",
     "city": "Lucknow",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Lucknow.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-RAMA",
     "name": "Rama University",
     "city": "Kanpur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Kanpur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-KRMU",
     "name": "K. R. Mangalam University",
     "city": "Gurugram",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-SGT",
     "name": "SGT University",
     "city": "Gurugram",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-SHARDA",
     "name": "Sharda University",
     "city": "Greater Noida",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Greater Noida (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-OP-JINDAL",
     "name": "O. P. Jindal Global University",
     "city": "Sonipat",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Sonipat, Haryana (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-CHANDIGARH",
     "name": "Chandigarh University",
     "city": "Mohali",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mohali, Punjab.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-GLA",
     "name": "GLA University",
     "city": "Mathura",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mathura, UP.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-MANGALAYATAN",
     "name": "Mangalayatan University",
     "city": "Aligarh",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Aligarh, UP.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-IIMT",
     "name": "IIMT University",
     "city": "Meerut",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Meerut, UP.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-GLS",
     "name": "GLS University",
     "city": "Ahmedabad",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-INDUS",
     "name": "Indus University",
     "city": "Ahmedabad",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-SIGMA",
     "name": "Sigma University",
     "city": "Vadodara",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Vadodara.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-SOMAIYA",
     "name": "Somaiya Vidyavihar University",
     "city": "Mumbai",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-MIT-ADT",
     "name": "MIT Art, Design and Technology University",
     "city": "Pune",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Pune.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-CMR",
     "name": "CMR University",
     "city": "Bengaluru",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-PRESIDENCY",
     "name": "Presidency University",
     "city": "Bengaluru",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-ACHARYA",
     "name": "Acharya Institute of Technology",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Technical institute - AICTE approval and affiliation to a UGC-recognised/state technical university are key; check NBA accreditation for individual branches. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; IT services and core firms through campus drives. Check branch-wise placement data. (General estimate - confirm with college.)",
+      "courseQuality": "AICTE/university-prescribed syllabus with electives; practical/lab components included. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check PhD/M.Tech share. (General estimate - confirm with college.)",
+      "facilities": "Engineering labs, library and workshops; hostel and transport available at most campuses. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Mandatory industrial training/internship as per university norms. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: teaching and placements vary by branch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-JAIN",
     "name": "JAIN (Deemed-to-be University)",
     "city": "Bengaluru",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-SGVU",
     "name": "Suresh Gyan Vihar University",
     "city": "Jaipur",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Jaipur.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-APEJAY-STYA",
     "name": "Apeejay Stya University",
     "city": "Gurugram",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Gurugram (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-GEETA",
     "name": "Geeta University",
     "city": "Panipat",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Panipat, Haryana.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-SAMSKRUTI",
     "name": "Samskruti University",
     "city": "Hyderabad",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Check city/campus on official site. Verify hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-GIBS",
     "name": "GIBS Business School",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-APBS",
     "name": "Asia-Pacific Institute of Management",
     "city": "New Delhi",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "New Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-SVVV",
     "name": "Shri Vaishnav Vidyapeeth Vishwavidyalaya",
     "city": "Indore",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "UGC-recognised university; AICTE approval applies to management/engineering programs, BCI to law, NMC to medical where offered. NAAC/NBA grade - verify on naac.gov.in / nbaind.org.",
+      "placementRecord": "Moderate to good, varies by program/campus; headline 'highest package' claims are often outliers - check average package and % placed in the official placement report or NIRF data.",
+      "courseQuality": "Industry-aligned, with specialisation options in most PG programs; quality varies by department.",
+      "faculty": "Mix of permanent and visiting faculty; qualifications generally UGC-compliant. Verify permanent-faculty ratio.",
+      "facilities": "Generally well-equipped campus, library and labs; hostel facilities available.",
+      "locationSafety": "Indore.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-DBS",
     "name": "DBS Global University",
     "city": "Dehradun",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Dehradun.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ALLIANCE-ASCENT",
     "name": "Alliance Ascent College",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institution of general/vocational type - confirm UGC recognition and affiliated university before admission; AICTE/BCI/NMC apply to technical, law and medical programs. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; local and regional recruiters; check placement report. (General estimate - confirm with college.)",
+      "courseQuality": "Affiliated-university syllabus with some skill add-ons. (General estimate - confirm with college.)",
+      "faculty": "Largely permanent and visiting faculty; confirm count. (General estimate - confirm with college.)",
+      "facilities": "Basic classrooms, library and labs; check infrastructure on a campus visit. (General estimate - confirm with college.)",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships or industrial visits as per program rules. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; check recent student feedback. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PEARL-MUMBAI",
     "name": "Pearl Academy Mumbai",
     "city": "Mumbai",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-PEARL-BENGALURU",
     "name": "Pearl Academy Bengaluru",
     "city": "Bengaluru",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Bengaluru.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-PEARL-DELHI-WEST",
     "name": "Pearl Academy Delhi West",
     "city": "New Delhi",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-PEARL-DELHI-SOUTH",
     "name": "Pearl Academy Delhi South",
     "city": "New Delhi",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-MARANGONI",
     "name": "Istituto Marangoni Mumbai",
     "city": "Mumbai",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Mumbai.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-COL-SGC-MOHALI",
     "name": "Saraswati Group of Colleges (SGC)",
     "city": "Mohali",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Institution of general/vocational type - confirm UGC recognition and affiliated university before admission; AICTE/BCI/NMC apply to technical, law and medical programs. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; local and regional recruiters; check placement report. (General estimate - confirm with college.)",
+      "courseQuality": "Affiliated-university syllabus with some skill add-ons. (General estimate - confirm with college.)",
+      "faculty": "Largely permanent and visiting faculty; confirm count. (General estimate - confirm with college.)",
+      "facilities": "Basic classrooms, library and labs; check infrastructure on a campus visit. (General estimate - confirm with college.)",
+      "locationSafety": "Mohali, Punjab. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships or industrial visits as per program rules. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; check recent student feedback. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-ISDC",
     "name": "ISDC (International Skill Development Corporation)",
     "city": "Bengaluru",
     "type": "INSTITUTION",
-    "directoryCategory": "SERVICE"
+    "directoryCategory": "SERVICE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Check city/campus on official site. Verify hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-SUNSTONE",
     "name": "Sunstone",
     "city": "Gurugram",
     "type": "INSTITUTION",
-    "directoryCategory": "SERVICE"
+    "directoryCategory": "SERVICE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Multiple cities (education-services partner). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-UN-INVERTIS",
     "name": "Invertis University",
     "city": "Bareilly",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Bareilly, UP.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-UID",
     "name": "Unitedworld Institute of Design (UID), Karnavati University",
     "city": "Gandhinagar",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Design/fashion-focused institution; check which university or body awards the degree (UGC-recognised/affiliated) before admission.",
+      "placementRecord": "Placements depend on portfolio; design/retail/fashion recruiters. Verify placement report.",
+      "courseQuality": "Practical, studio-based, industry-driven curriculum with specialisations.",
+      "faculty": "Industry practitioners alongside academic faculty.",
+      "facilities": "Studios, workshops and design labs; limited traditional library.",
+      "locationSafety": "Gandhinagar/Ahmedabad.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships typically part of the program; verify actual company tie-ups.",
+      "studentReviews": "Generally positive on academics/brand; verify recent student reviews (Shiksha, Collegedunia, Glassdoor) for teaching and placements.",
+      "dataConfidence": "Medium"
+    }
   },
   {
     "code": "EC-IN-UN-GANPAT-GOA",
     "name": "Ganpat University Goa",
     "city": "Verna, Goa",
-    "type": "UNIVERSITY"
+    "type": "UNIVERSITY",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Goa.  Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-PIGM",
     "name": "Prestige Institute of Global Management (PIGM)",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Management institute - PGDM courses need AICTE approval; MBA courses are awarded by an affiliated UGC-recognised university. Check approval and NBA/NAAC status. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; sales, marketing, BFSI and operations roles are most common. Average packages are usually modest - verify the last 2-3 years' report. (General estimate - confirm with college.)",
+      "courseQuality": "2-year PGDM/MBA with functional specialisations (Marketing, Finance, HR, Business Analytics) and case-based learning. (General estimate - confirm with college.)",
+      "faculty": "Mix of full-time faculty and industry visiting faculty. (General estimate - confirm with college.)",
+      "facilities": "Smaller campus with classrooms, computer lab and library; usually limited research facilities. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Summer internship (6-8 weeks) is standard; live projects and some corporate tie-ups. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: small batch size and personal attention are common positives; placements depend on batch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-IIC-DELHI",
     "name": "Institute of Informatics & Communication (IIC), University of Delhi",
     "city": "New Delhi",
-    "type": "INSTITUTION"
+    "type": "INSTITUTION",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Private/state university established by state Act and UGC-recognised (typical); management/engineering programs need AICTE approval, law needs BCI. Confirm NAAC grade at naac.gov.in. (General estimate - confirm with college.)",
+      "placementRecord": "Typically moderate; mass-recruiter IT/BFSI/sales roles with a few higher packages. Expect average packages in the lower-mid range - ask for the official placement report. (General estimate - confirm with college.)",
+      "courseQuality": "UG/PG programs with some specialisation choices; syllabus is usually updated every 2-3 years. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check the permanent-faculty ratio. (General estimate - confirm with college.)",
+      "facilities": "Standard labs, central library, Wi-Fi campus and hostels; quality varies by program. (General estimate - confirm with college.)",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Internships are usually built into the program; industry MoUs are common but vary in depth. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: usually praised for campus and facilities, with placement outcomes varying by branch/program. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-SKITM",
     "name": "Shivajirao Kadam Institute of Technology & Management (SKITM)",
     "city": "Indore",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Technical institute - AICTE approval and affiliation to a UGC-recognised/state technical university are key; check NBA accreditation for individual branches. (General estimate - confirm with college.)",
+      "placementRecord": "Moderate; IT services and core firms through campus drives. Check branch-wise placement data. (General estimate - confirm with college.)",
+      "courseQuality": "AICTE/university-prescribed syllabus with electives; practical/lab components included. (General estimate - confirm with college.)",
+      "faculty": "Mix of permanent and contract faculty; check PhD/M.Tech share. (General estimate - confirm with college.)",
+      "facilities": "Engineering labs, library and workshops; hostel and transport available at most campuses. (General estimate - confirm with college.)",
+      "locationSafety": "Indore. Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "Mandatory industrial training/internship as per university norms. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed: teaching and placements vary by branch. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-COL-DSHM",
     "name": "Delhi School of Hospitality Management (DSHM)",
     "city": "New Delhi",
-    "type": "COLLEGE"
+    "type": "COLLEGE",
+    "level": "PG",
+    "assessment": {
+      "recognitionAccreditation": "Hospitality institute - check affiliation/approval (e.g., UGC-recognised university or NCHMCT-affiliated) before admission. (General estimate - confirm with college.)",
+      "placementRecord": "Hotels, restaurants, airlines and cruise lines are typical recruiters; placement is training-linked. (General estimate - confirm with college.)",
+      "courseQuality": "Practical-heavy curriculum covering food production, F&B service, front office and housekeeping. (General estimate - confirm with college.)",
+      "faculty": "Industry-experienced chefs and hospitality professionals. (General estimate - confirm with college.)",
+      "facilities": "Training kitchens, restaurant lab and housekeeping lab. (General estimate - confirm with college.)",
+      "locationSafety": "Delhi (NCR). Close to Ghaziabad (NCR). Check hostel conditions and anti-ragging cell (UGC mandate).",
+      "internships": "6-month industrial training in hotels is typical. (General estimate - confirm with college.)",
+      "studentReviews": "Mixed; outcomes depend on the training hotel network. (General estimate - confirm with college.)",
+      "dataConfidence": "Low (general estimate)"
+    }
   },
   {
     "code": "EC-IN-SERVICE-VGU-DISTANCE",

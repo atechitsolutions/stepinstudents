@@ -548,6 +548,11 @@ export async function initOnlineEducationPage() {
     let programmes = [];
     let visibleLimit = 4;
     let activeDegree = "";
+    const setActiveDegree = (degree) => {
+        activeDegree = degree;
+        const degreeFilter = byId("oe-filter-degree");
+        if (degreeFilter) degreeFilter.value = degree;
+    };
 
     let favourites = storage("educonnect-online-favourites", []);
     let compared = storage("educonnect-online-compare", []);
@@ -817,39 +822,19 @@ export async function initOnlineEducationPage() {
             switch (degree) {
                 case "MBA":
                     return /\bmba\b|master of business administration/i.test(text);
+                case "MCA":
+                    return /\bmca\b|master(?:'s)? of computer applications/i.test(text);
                 case "BBA":
-                    return (
-                        /\bbba\b|bachelor(?:'s)? of business administration/i.test(text) ||
-                        (isBachelor &&
-                            /business/i.test(text) &&
-                            /administration|management/i.test(text))
-                    );
+                    return /\bbba\b|bachelor(?:'s)? of business administration/i.test(text);
                 case "BCA":
-                    return (
-                        /\bbca\b|bachelor(?:'s)? of computer applications/i.test(text) ||
-                        (isBachelor &&
-                            /computer applications|computer information systems|information technology|software engineering/i.test(
-                                text,
-                            ))
-                    );
+                    return /\bbca\b|bachelor(?:'s)? of computer applications/i.test(text);
                 case "B.Sc":
                     return (
                         /\bb\.?sc\b|bachelor(?:'s)? of science/i.test(text) ||
-                        (isBachelor && /\(bs\)|science/i.test(title + " " + programme.subject))
+                        (isBachelor && /\((?:b\.?sc|bs)\)/i.test(title))
                     );
                 case "B.Com":
-                    return (
-                        /\bb\.?com\b|bachelor(?:'s)? of commerce/i.test(text) ||
-                        (isBachelor && /commerce|accountancy|accounting/i.test(text))
-                    );
-                case "MA":
-                    return (
-                        /master of arts|\bma\b/i.test(text) ||
-                        (/master|postgraduate/.test(level) &&
-                            /arts|humanities|history|literature|communication|psychology/i.test(
-                                text,
-                            ))
-                    );
+                    return /\bb\.?com\b|bachelor(?:'s)? of commerce/i.test(text);
                 default:
                     return true;
             }
@@ -946,6 +931,14 @@ export async function initOnlineEducationPage() {
 
         if (!programme) return;
 
+        let officialProgramUrl = "";
+        try {
+            const url = new URL(programme.officialProgramUrl);
+            if (["http:", "https:"].includes(url.protocol)) officialProgramUrl = url.href;
+        } catch {
+            // Some custom programme listings do not include an official URL.
+        }
+
         const dialog = ensureDetailsDialog();
         dialog.classList.remove("oe-institution-details-dialog");
         const overview = getProgrammeOverview(programme);
@@ -982,6 +975,11 @@ export async function initOnlineEducationPage() {
         </p>
 
         <div class="oe-dialog-actions">
+            ${
+                officialProgramUrl
+                    ? `<a class="oe-button oe-primary" href="${escapeHTML(officialProgramUrl)}" target="_blank" rel="noopener noreferrer">Visit official programme page ↗</a>`
+                    : ""
+            }
             <button
                 type="button"
                 class="oe-button oe-primary"
@@ -1806,7 +1804,7 @@ export async function initOnlineEducationPage() {
         if (query) query.value = "";
 
         visibleLimit = 6;
-        activeDegree = "";
+        setActiveDegree("");
         const heroLevel = byId("oe-hero-level");
         const heroDestination = byId("oe-hero-destination");
         if (heroLevel) heroLevel.value = "";
@@ -2003,7 +2001,7 @@ export async function initOnlineEducationPage() {
         const degreeCard = event.target.closest("[data-degree-filter]");
 
         if (degreeCard) {
-            activeDegree = degreeCard.dataset.degreeFilter || "";
+            setActiveDegree(degreeCard.dataset.degreeFilter || "");
             const queryInput = byId("oe-hero-query");
             if (queryInput) queryInput.value = "";
             for (const key of filters) {
@@ -2023,7 +2021,7 @@ export async function initOnlineEducationPage() {
         const subject = event.target.closest("[data-subject]");
 
         if (subject) {
-            activeDegree = "";
+            setActiveDegree("");
             const aliases = {
                 "Computer Science": "Computer Science & IT",
                 "AI & Machine Learning": "Artificial Intelligence",
@@ -2056,7 +2054,7 @@ export async function initOnlineEducationPage() {
         const level = event.target.closest("[data-level]");
 
         if (level) {
-            activeDegree = "";
+            setActiveDegree("");
             const levelFilter = byId("oe-filter-level");
 
             if (levelFilter) {
@@ -2094,7 +2092,7 @@ export async function initOnlineEducationPage() {
         const queryLink = event.target.closest("[data-query]");
 
         if (queryLink) {
-            activeDegree = "";
+            setActiveDegree("");
             const queryInput = byId("oe-hero-query");
 
             if (queryInput) {
@@ -2177,7 +2175,7 @@ export async function initOnlineEducationPage() {
         }
 
         if (event.target.closest("[data-clear-degree]")) {
-            activeDegree = "";
+            setActiveDegree("");
             render();
             return;
         }
@@ -2431,6 +2429,11 @@ export async function initOnlineEducationPage() {
         byId(`oe-filter-${key}`)?.addEventListener("change", render);
     }
 
+    byId("oe-filter-degree")?.addEventListener("change", (event) => {
+        setActiveDegree(event.currentTarget.value);
+        render();
+    });
+
     byId("oe-sort")?.addEventListener("change", render);
 
     root.addEventListener("change", (event) => {
@@ -2476,7 +2479,7 @@ export async function initOnlineEducationPage() {
         if (levelFilter) levelFilter.value = byId("oe-hero-level")?.value || "";
         if (countryFilter) countryFilter.value = byId("oe-hero-destination")?.value || "";
 
-        activeDegree = "";
+        setActiveDegree("");
         visibleLimit = 6;
         render();
 

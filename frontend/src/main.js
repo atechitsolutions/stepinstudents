@@ -13,6 +13,24 @@ import initHomeSchoolCompare from "./assets/js/homeSchoolCompare.js";
 import initScrollPlane from "./assets/js/scrollPlane.js";
 import { initTimedPromoPopup } from "./components/TimedPromoPopup.js";
 
+function renderHomeProfileDetails(dialog, encodedDetails) {
+    const details = encodedDetails ? JSON.parse(encodedDetails) : [];
+    const list = dialog.querySelector("[data-college-modal-extra]");
+    const note = dialog.querySelector("[data-college-modal-profile-note]");
+    const entries = details.map(([label, value]) => {
+        const item = document.createElement("div");
+        const term = document.createElement("dt");
+        const description = document.createElement("dd");
+        term.textContent = label;
+        description.textContent = value;
+        item.append(term, description);
+        return item;
+    });
+    list.replaceChildren(...entries);
+    list.hidden = entries.length === 0;
+    note.hidden = entries.length === 0;
+}
+
 /* Keep mobile footer accordions separate from desktop columns. */
 document.addEventListener("click", (event) => {
     const button = event.target.closest(".footer-mobile-column .footer-accordion-toggle");
@@ -136,6 +154,7 @@ document.addEventListener(
         set("[data-college-modal-category]", button.dataset.collegeCategory);
         set("[data-college-modal-program]", button.dataset.collegeProgram);
         set("[data-college-modal-overview]", button.dataset.collegeOverview);
+        renderHomeProfileDetails(dialog, button.dataset.collegeProfileDetails);
         const image = dialog.querySelector("[data-college-modal-image]");
         image.src = button.dataset.collegeImage || "";
         image.alt = button.dataset.collegeImageLabel

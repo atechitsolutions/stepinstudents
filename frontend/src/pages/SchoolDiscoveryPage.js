@@ -5,6 +5,7 @@ import {
 import { getBoardingSchoolListings } from "../components/home/boardingSchoolDirectory.js";
 import { preSchoolListings } from "../components/home/PreSchoolSection.js";
 import { playSchoolListings } from "../components/home/PlaySchoolSection.js";
+import suppliedSchoolDetails from "../data/school-directory-details.json";
 import { submitSchoolEnquiry } from "../services/schoolService.js";
 
 const escapeHtml = (value) =>
@@ -16,6 +17,9 @@ const representativeSchoolBuildingImage =
     "https://images.unsplash.com/photo-156277" +
     "4053-701939374585?auto=format&fit=crop&w" +
     "=1200&q=85";
+const suppliedSchoolDetailsByName = new Map(
+    suppliedSchoolDetails.map((record) => [record.schoolName, record]),
+);
 const coreSchoolListings = getRegionalSchoolListings().map((record) => ({
     ...record,
     isCoreSchool: true,
@@ -229,6 +233,10 @@ const earlySchoolListings = [
     };
 });
 listings.push(...earlySchoolListings);
+listings.forEach((record) => {
+    const suppliedDetails = suppliedSchoolDetailsByName.get(record.name);
+    if (suppliedDetails) record.providedDetails = suppliedDetails;
+});
 const firstImageLessSchoolId = listings.find((record) => !record.imageAvailable)?.id;
 listings.forEach((record) => {
     record.imageFallback = representativeSchoolBuildingImage;
@@ -328,6 +336,10 @@ function matchesSchoolGroup(record, group) {
     return true;
 }
 
+function schoolSearchText(record) {
+    return `${record.name} ${record.city} ${record.state} ${Object.values(record.providedDetails || {}).join(" ")}`.toLocaleLowerCase();
+}
+
 function schoolCard(record) {
     return `<article class="sd-school-card" data-school-id="${escapeHtml(record.id)}">
         <div class="sd-card-image-wrap">
@@ -337,6 +349,7 @@ function schoolCard(record) {
         </div>
         <div class="sd-card-content">
             <div class="sd-fact-row"><span class="sd-fact-label">Board</span><strong>${escapeHtml(record.board === "Not verified" ? "Not verified" : record.board)}</strong></div>
+            ${record.providedDetails ? `<div class="sd-fact-row"><span class="sd-fact-label">Category</span><strong>${escapeHtml(record.providedDetails.providedCategory)}</strong></div><div class="sd-fact-row"><span class="sd-fact-label">Tuition</span><strong>${escapeHtml(record.providedDetails.tuitionCost)}</strong></div>` : ""}
             <p class="sd-card-description">${escapeHtml(record.description)}</p>
             <div class="sd-card-actions">
                 <button class="sd-button sd-button-primary" type="button" data-school-action="details">Explore School</button>
@@ -347,12 +360,36 @@ function schoolCard(record) {
     </article>`;
 }
 
+function suppliedSchoolDetailsMarkup(details) {
+    if (!details) return "";
+    const fields = [
+        ["Approx. category", details.providedCategory],
+        ["Program & admission", details.programAdmission],
+        ["Peer reputation", details.peerReputation],
+        ["Academic outcomes", details.academicOutcomes],
+        ["Scholarships & aid", details.scholarshipsAndAid],
+        ["Tuition & cost", details.tuitionCost],
+    ];
+    return fields
+        .map(
+            ([label, value]) =>
+                `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
+        )
+        .join("");
+}
+
 function renderSchoolComparison(root, schools) {
     const rows = [
         ["Location", (item) => `${item.city}, ${item.state}`],
         ["Board", (item) => item.board],
         ["Day / boarding", (item) => item.status],
         ["Category", (item) => item.schoolType],
+        ["Provided category (approx.)", (item) => item.providedDetails?.providedCategory || "Not provided"],
+        ["Program & admission", (item) => item.providedDetails?.programAdmission || "Not provided"],
+        ["Peer reputation", (item) => item.providedDetails?.peerReputation || "Not provided"],
+        ["Academic & career outcomes", (item) => item.providedDetails?.academicOutcomes || "Not provided"],
+        ["Scholarships & financial aid", (item) => item.providedDetails?.scholarshipsAndAid || "Not provided"],
+        ["Tuition & total cost", (item) => item.providedDetails?.tuitionCost || "Not provided"],
         ["Overview", (item) => item.description],
     ];
     const headings = `<tr><th scope="row">School</th>${schools.map((item) => `<th scope="col"><strong>${escapeHtml(item.name)}</strong><button type="button" class="sd-compare-remove" data-remove-school="${escapeHtml(item.id)}" aria-label="Remove ${escapeHtml(item.name)} from comparison">Remove</button></th>`).join("")}</tr>`;
@@ -424,7 +461,7 @@ export function initSchoolDiscoveryPage() {
     let activeSchoolGroup = "all";
     const searchParams = new URLSearchParams(location.search);
     const requestedCategory = searchParams.get("category");
-    if (["all", "regular", "boarding", "preschool", "playschool"].includes(requestedCategory)) {
+    if (schoolGroups.some(([value]) => value === requestedCategory)) {
         activeSchoolGroup = requestedCategory;
         schoolGroupSelect.value = requestedCategory;
     }
@@ -453,7 +490,7 @@ export function initSchoolDiscoveryPage() {
             (record) =>
                 matchesSchoolGroup(record, activeSchoolGroup) &&
                 matches(record, activeFilter) &&
-                `${record.name} ${record.city} ${record.state}`.toLocaleLowerCase().includes(query),
+                schoolSearchText(record).includes(query),
         );
         grid.innerHTML = matching
             .map((record, index) => schoolCard(record, index, activeRegion))
@@ -495,7 +532,7 @@ export function initSchoolDiscoveryPage() {
         const regionRecords = activeRegion ? listings.filter((record) => record.regions?.includes(activeRegion)) : listings;
         const matches = regionRecords
             .filter((record) => matchesSchoolGroup(record, activeSchoolGroup))
-            .filter((record) => `${record.name} ${record.city} ${record.state}`.toLocaleLowerCase().includes(query))
+            .filter((record) => schoolSearchText(record).includes(query))
             .slice(0, 6);
         if (!matches.length) return hideSuggestions();
         suggestions.innerHTML = matches.map((record, index) =>
@@ -610,8 +647,12 @@ export function initSchoolDiscoveryPage() {
             openSchoolEnquiry(school);
         }
         if (button.dataset.schoolAction === "details") {
+            const additionalDetails = suppliedSchoolDetailsMarkup(school.providedDetails);
+            const suppliedDetailsNote = school.providedDetails
+                ? ``
+                : "";
             root.querySelector("#sd-details-content").innerHTML =
-                `<img class="sd-details-image" src="${escapeHtml(school.image)}" alt="${escapeHtml(school.imageAvailable ? `${school.name} campus` : "School-matched campus photo unavailable")}" onerror="this.onerror=null;this.src='${escapeHtml(school.imageFallback)}'"><h2 id="sd-details-title">${escapeHtml(school.name)}</h2><p class="sd-details-location">${escapeHtml(school.city)}, ${escapeHtml(school.state)}</p><dl class="sd-detail-facts"><div><dt>Board</dt><dd>${escapeHtml(school.board)}</dd></div><div><dt>Day / boarding</dt><dd>${escapeHtml(school.status)}</dd></div><div><dt>School category</dt><dd>${escapeHtml(school.schoolType)}</dd></div></dl><p>${escapeHtml(school.description)}</p>${school.photoSource ? `<p></p>` : `>`}${school.detailsSource ? `<p><a class="sd-photo-source" href="${escapeHtml(school.detailsSource)}" target="_blank" rel="noopener noreferrer">View school details source</a></p>` : `<p class="sd-photo-source sd-photo-missing">School details have not been independently verified.</p>`}<p class="sd-editorial-note">Approximate editorial listing; not an official ranking. Unverified information is labelled and should be confirmed with the school.</p><div class="sd-card-actions"><button type="button" class="sd-button sd-button-primary" id="sd-details-enquire">Enquire with this school</button></div>`;
+                `<img class="sd-details-image" src="${escapeHtml(school.image)}" alt="${escapeHtml(school.imageAvailable ? `${school.name} campus` : "School-matched campus photo unavailable")}" onerror="this.onerror=null;this.src='${escapeHtml(school.imageFallback)}'"><h2 id="sd-details-title">${escapeHtml(school.name)}</h2><p class="sd-details-location">${escapeHtml(school.city)}, ${escapeHtml(school.state)}</p><h3 class="sd-details-overview-heading">Overview</h3><p class="sd-details-overview">${escapeHtml(school.description)}</p><dl class="sd-detail-facts"><div><dt>Board</dt><dd>${escapeHtml(school.board)}</dd></div><div><dt>Day / boarding</dt><dd>${escapeHtml(school.status)}</dd></div><div><dt>School category</dt><dd>${escapeHtml(school.schoolType)}</dd></div>${additionalDetails}</dl>${suppliedDetailsNote}${!school.detailsSource ? `<p class="sd-photo-source sd-photo-missing">School details have not been independently verified.</p>` : ""}<div class="sd-card-actions"><button type="button" class="sd-button sd-button-primary" id="sd-details-enquire">Enquire with this school</button></div>`;
             const detailsImage = root.querySelector("#sd-details-content .sd-details-image");
             if (!school.image) detailsImage.remove();
             else
@@ -635,8 +676,6 @@ export function initSchoolDiscoveryPage() {
                     .join(" · ");
                 detailsImage.after(credit);
             }
-            if (school.photoSource)
-                root.querySelector("#sd-details-content a").textContent = "View photo source";
             root.querySelector("#sd-details-enquire").addEventListener("click", () => {
                 detailsDialog.close();
                 openSchoolEnquiry(school);
@@ -709,7 +748,7 @@ export function initSchoolDiscoveryPage() {
     const requestedSchoolName = normalizeName(
         searchParams.get("institution") || initialSchoolQuery,
     );
-    if (requestedEnquiry && requestedSchoolName) {
+    if (requestedSchoolName) {
         const requestedLocation = normalizeName((searchParams.get("location") || "").split(",")[0]);
         const candidates = listings.filter((record) =>
             [record.name, record.sourceName].some((name) => {
@@ -733,6 +772,24 @@ export function initSchoolDiscoveryPage() {
                 normalizeName(`${record.city} ${record.state}`).includes(requestedLocation),
             ) ||
             candidates[0];
-        if (requestedSchool) openSchoolEnquiry(requestedSchool);
+        if (requestedSchool) {
+            if (requestedEnquiry) {
+                openSchoolEnquiry(requestedSchool);
+            } else if (searchParams.has("institution")) {
+                let detailsButton = grid.querySelector(
+                    `[data-school-id="${CSS.escape(requestedSchool.id)}"] [data-school-action="details"]`,
+                );
+                if (!detailsButton) {
+                    activeSchoolGroup = "all";
+                    schoolGroupSelect.value = "all";
+                    queryInput.value = requestedSchool.name;
+                    render();
+                    detailsButton = grid.querySelector(
+                        `[data-school-id="${CSS.escape(requestedSchool.id)}"] [data-school-action="details"]`,
+                    );
+                }
+                detailsButton?.click();
+            }
+        }
     }
 }

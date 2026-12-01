@@ -808,6 +808,15 @@ const degreeCards = [
             '2.7 8.3 2.7 12 0v-5M22 8v6"/></svg>',
     },
     {
+        degree: "MCA",
+        title: "Master of Computer Applications",
+        icon:
+            '<svg viewBox="0 0 24 24" ' +
+            'aria-hidden="true"><path d="m2 8 10-5 ' +
+            '10 5-10 5L2 8Z"/><path d="M6 10v5c3.7 ' +
+            '2.7 8.3 2.7 12 0v-5M22 8v6"/></svg>',
+    },
+    {
         degree: "BBA",
         title: "Bachelor of Business Administration",
         icon:
@@ -845,17 +854,6 @@ const degreeCards = [
             "1.7 3.6 3 8 3 1.4 0 2.7-.2 3.8-.5M4 " +
             "11v5c0 1.7 3.6 3 8 3M20 6v5M16 " +
             '16h6m-3-3v6"/></svg>',
-    },
-    {
-        degree: "MA",
-        title: "Master of Arts",
-        icon:
-            '<svg viewBox="0 0 24 24" ' +
-            'aria-hidden="true"><path d="M3 ' +
-            "5.5c3.5-1 6.5-.5 9 " +
-            "1.5v14c-2.5-2-5.5-2.5-9-1.5v-14ZM21 " +
-            "5.5c-3.5-1-6.5-.5-9 1.5v14c2.5-2 " +
-            '5.5-2.5 9-1.5v-14Z"/></svg>',
     },
 ];
 
@@ -929,8 +927,8 @@ export default function OnlineEducationPage() {
                 <p class="oe-hero-label"><span class="oe-hero-label-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10v5c3.7 2.7 8.3 2.7 12 0v-5M22 8v6"/></svg></span> Online Education</p>
                 <h1>Compare &amp; Choose<br>Your <span>Online Degree</span></h1>
                 <p class="oe-hero-description">
-                  Explore top online programmes like MBA, BBA, BCA and more from
-                  trusted universities, all in one place.
+                  Explore online MBA, MCA, BBA, BCA, B.Sc and B.Com programmes
+                  from trusted universities, all in one place.
                 </p>
 
                 <div class="oe-hero-actions">
@@ -970,7 +968,7 @@ export default function OnlineEducationPage() {
                 <label class="oe-hero-query-field">
                   <span class="oe-visually-hidden">Search programmes, courses or universities</span>
                   <i aria-hidden="true">⌕</i>
-                  <input id="oe-hero-query" type="search" list="oe-programme-suggestions" placeholder="Try MBA, BBA, BCA or any programme..." autocomplete="off">
+                  <input id="oe-hero-query" type="search" list="oe-programme-suggestions" placeholder="Try MBA, MCA, BBA, BCA, B.Sc or B.Com..." autocomplete="off">
                   <datalist id="oe-programme-suggestions">
                     ${onlineEducationProgrammes
                         .map(
@@ -1670,8 +1668,8 @@ export default function OnlineEducationPage() {
                 <p class="oe-eyebrow">FIND YOUR NEXT STEP</p>
                 <h2>Explore online education programmes</h2>
                 <p>
-                  Filter by qualification, subject, study mode, provider and
-                  budget. Verify details with the institution before applying.
+                  Filter by degree, qualification, subject, study mode, provider
+                  and budget. Verify details with the institution before applying.
                 </p>
               </div>
             </div>
@@ -1708,6 +1706,19 @@ export default function OnlineEducationPage() {
                     Clear all
                   </button>
                 </div>
+
+                <label class="oe-field">
+                  <span>Degree programme</span>
+                  <select id="oe-filter-degree">
+                    <option value="">All degree programmes</option>
+                    <option value="MBA">MBA</option>
+                    <option value="MCA">MCA</option>
+                    <option value="BBA">BBA</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B.Sc">B.Sc</option>
+                    <option value="B.Com">B.Com</option>
+                  </select>
+                </label>
 
                 <label class="oe-field">
                   <span>Education level</span>

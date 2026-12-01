@@ -1,9 +1,39 @@
+import schoolDirectoryDetails from "../../data/school-directory-details.json";
+
 const escapeAttribute = (value) =>
     String(value ?? "").replace(
         /[&<>"']/g,
         (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
     );
 const escapeHtml = (value) => escapeAttribute(value);
+const schoolDetailsByName = new Map(
+    schoolDirectoryDetails.map((record) => [
+        record.schoolName.trim().toLocaleLowerCase(),
+        record,
+    ]),
+);
+const schoolDetailsAliases = new Map([
+    ["modern school", "modern school, barakhamba road"],
+    ["little angels pre school", "little angels school"],
+    ["sunshine pre school", "ark's sunshine preschool and daycare"],
+    ["smart kids pre school", "smart kids day care and play school"],
+]);
+
+function homeSchoolProfileDetails(name) {
+    const key = name.trim().toLocaleLowerCase();
+    const details =
+        schoolDetailsByName.get(key) ||
+        schoolDetailsByName.get(schoolDetailsAliases.get(key));
+    if (!details) return [];
+    return [
+        ["Approx. category", details.providedCategory],
+        ["Program & admission", details.programAdmission],
+        ["Peer reputation", details.peerReputation],
+        ["Academic outcomes", details.academicOutcomes],
+        ["Scholarships & aid", details.scholarshipsAndAid],
+        ["Tuition & cost", details.tuitionCost],
+    ];
+}
 
 export default function InstitutionCard({ item, type = "college" }) {
     const {
@@ -39,12 +69,19 @@ export default function InstitutionCard({ item, type = "college" }) {
         actionLayout = "",
         actionMode = "details",
         overview = "",
+        profileDetails = [],
         detailsOnCard = true,
         rankingCategory = "",
         showCompare = true,
     } = item;
 
     const isStudyAbroadSearch = type === "study-abroad-search-result";
+    const homeProfileDetails =
+        profileDetails.length > 0
+            ? profileDetails
+            : ["school", "pre-school", "play-school"].includes(type)
+              ? homeSchoolProfileDetails(name)
+              : [];
     const showPhotoLabelOnCard = !["pre-school", "play-school"].includes(type);
     const logoInitials = String(name)
         .split(/\s+/)
@@ -236,7 +273,7 @@ export default function InstitutionCard({ item, type = "college" }) {
                             ? `<span class="institution-card-action is-disabled" aria-disabled="true">${actionLabel}</span>`
                             : actionHref
                               ? `<a class="institution-card-action" href="${actionHref}"${/^https?:\/\//i.test(actionHref) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${actionLabel}<span>${/^https?:\/\//i.test(actionHref) ? "↗" : "›"}</span></a>`
-                              : `<button type="button" class="institution-card-action" data-action="${actionMode}" data-college-name="${escapeAttribute(name)}" data-college-location="${escapeAttribute(location)}" data-college-category="${escapeAttribute(category)}" data-college-program="${escapeAttribute(program)}" data-college-overview="${escapeAttribute(overview)}" data-college-website="${escapeAttribute(secondaryActionHref)}" data-college-image="${escapeAttribute(image)}" data-college-image-label="${escapeAttribute(imageLabel)}" data-college-photo-source="${escapeAttribute(imageSource)}" data-college-enquiry="${escapeAttribute(enquiryHref)}">${actionLabel}<span>›</span></button>`
+                              : `<button type="button" class="institution-card-action" data-action="${actionMode}" data-college-name="${escapeAttribute(name)}" data-college-location="${escapeAttribute(location)}" data-college-category="${escapeAttribute(category)}" data-college-program="${escapeAttribute(program)}" data-college-overview="${escapeAttribute(overview)}" data-college-profile-details="${escapeAttribute(JSON.stringify(homeProfileDetails))}" data-college-website="${escapeAttribute(secondaryActionHref)}" data-college-image="${escapeAttribute(image)}" data-college-image-label="${escapeAttribute(imageLabel)}" data-college-photo-source="${escapeAttribute(imageSource)}" data-college-enquiry="${escapeAttribute(enquiryHref)}">${actionLabel}<span>›</span></button>`
                     }
 
                     ${secondaryActionLabel ? (secondaryActionHref ? `<a class="institution-card-action" href="${secondaryActionHref}" target="_blank" rel="noopener noreferrer">${secondaryActionLabel}<span>↗</span></a>` : `<span class="institution-card-action is-disabled" aria-disabled="true">${secondaryActionLabel}</span>`) : ""}

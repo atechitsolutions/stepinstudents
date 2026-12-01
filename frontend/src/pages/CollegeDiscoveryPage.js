@@ -1,10 +1,19 @@
 import { API_BASE_URL } from "../config/api.js";
+import domesticCollegeDirectory from "../data/domestic-college-directory.json";
 import siteData from "../data/domestic-institution-site-data.json";
 import photoData from "../data/domestic-college-campus-photos.json";
 import photoSourceData from "../data/domestic-college-photo-sources.json";
 import { submitCollegeEnquiry } from "../services/collegePartnerService.js";
 
 const api = `${API_BASE_URL}/api/institution/domestic`;
+const collegeDirectoryByName = new Map(
+    domesticCollegeDirectory.map((college) => [college.name, college]),
+);
+const collegeLevelByName = new Map(
+    domesticCollegeDirectory
+        .filter((college) => college.level === "UG" || college.level === "PG")
+        .map((college) => [college.name, college.level]),
+);
 const indianStatesAndTerritories = [
     "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
     "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh",
@@ -31,6 +40,12 @@ const collegeState = (college) => {
     const suffixState = city.match(/,\s*([^,]+)$/)?.[1];
     if (suffixState && indianStatesAndTerritories.includes(suffixState)) return suffixState;
     return stateByCollegeCity[city] || "";
+};
+const collegeLevel = (college) => {
+    const level = collegeLevelByName.get(college.name);
+    if (level) return level;
+    const code = String(college.directoryCode || "").toUpperCase();
+    return code.includes("-PG-") || !code.includes("-UG-") ? "PG" : "UG";
 };
 const esc = (v = "") =>
     String(v).replace(
@@ -180,8 +195,7 @@ function bindDirectory(root) {
         if (query.length < 2 || !colleges.length) return hideSuggestions();
         const matches = colleges.filter((item) => {
             if (!isPhysicalInstitution(item)) return false;
-            const code = String(item.directoryCode || "").toUpperCase();
-            const matchesLevel = level === "PG" ? code.includes("-PG-") || !code.includes("-UG-") : !code.includes("-PG-");
+            const matchesLevel = collegeLevel(item) === level;
             const searchable = `${item.name || ""} ${item.city || ""} ${item.state || ""} ${item.popularCourses || ""}`.toLocaleLowerCase();
             return matchesLevel && searchable.includes(query);
         }).slice(0, 8);
@@ -225,11 +239,7 @@ function bindDirectory(root) {
             ]
                 .join(" ")
                 .toLowerCase();
-            const code = String(c.directoryCode || "").toUpperCase();
-            const matchesLevel =
-                level === "PG"
-                    ? code.includes("-PG-") || !code.includes("-UG-")
-                    : !code.includes("-PG-");
+            const matchesLevel = collegeLevel(c) === level;
             const ownerText =
                 `${c.type || ""} ${c.description || ""} ${c.dataNote || ""}`.toLowerCase();
             return (
@@ -368,11 +378,85 @@ function bindDirectory(root) {
 function showCompare(items) {
     const modal = document.createElement("div");
     modal.className = "college-compare-modal";
-    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="Compare colleges"><button class="college-modal-close" aria-label="Close">×</button><span class="college-eyebrow">SIDE BY SIDE</span><h2>Compare institutions</h2><div class="college-compare-columns">${items.map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc([c.city, c.state].filter(Boolean).join(", ") || "Location not listed")}</p><p>${esc(c.type || "Institution type not listed")}</p><p>${esc(c.popularCourses || "Courses not listed")}</p></article>`).join("")}</div></section>`;
+    const assessmentCell = (college, key, label) => {
+        const value = collegeDirectoryByName.get(college.name)?.assessment?.[key];
+        return value
+            ? `<span title="${esc(value)}">${esc(shortAssessmentText(value, label))}</span>`
+            : "Not listed";
+    };
+    const rows = [
+        ["Location", (college) => esc([college.city, college.state].filter(Boolean).join(", ") || "Not listed")],
+        ["Institution type", (college) => esc(college.type || "Not listed")],
+        ["Study level", (college) => esc(collegeLevel(college))],
+        ["Accreditation", (college) => assessmentCell(college, "recognitionAccreditation", "Accreditation")],
+        ["Placements", (college) => assessmentCell(college, "placementRecord", "Placements")],
+        ["Course & syllabus", (college) => assessmentCell(college, "courseQuality", "Course & syllabus")],
+        ["Faculty", (college) => assessmentCell(college, "faculty", "Faculty")],
+        ["Facilities", (college) => assessmentCell(college, "facilities", "Facilities")],
+        ["Location & safety", (college) => assessmentCell(college, "locationSafety", "Location & safety")],
+        ["Internships", (college) => assessmentCell(college, "internships", "Internships")],
+        ["Reviews", (college) => assessmentCell(college, "studentReviews", "Reviews")],
+        ["Confidence", (college) => assessmentCell(college, "dataConfidence", "Confidence")],
+    ];
+    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="Compare colleges"><button class="college-modal-close" aria-label="Close">×</button><span class="college-eyebrow">SIDE BY SIDE</span><h2>Compare institutions</h2><p class="college-compare-note">Short summaries from the supplied data; open a college profile for full notes.</p><div class="college-comparison-table-wrap"><table class="college-comparison-table"><thead><tr><th scope="col">Compare by</th>${items.map((college) => `<th scope="col">${esc(college.name)}</th>`).join("")}</tr></thead><tbody>${rows
+        .map(
+            ([label, getValue]) =>
+                `<tr><th scope="row">${esc(label)}</th>${items.map((college) => `<td>${getValue(college)}</td>`).join("")}</tr>`,
+        )
+        .join("")}</tbody></table></div></section>`;
     modal.addEventListener("click", (e) => {
         if (e.target === modal || e.target.closest(".college-modal-close")) modal.remove();
     });
     document.body.append(modal);
+}
+
+function shortAssessmentText(value, label = "") {
+    const text = String(value || "")
+        .replace(/\s*\(General estimate - confirm with college\.\)\s*/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    const summaries = {
+        Accreditation: [
+            [/^Technical institute/i, "AICTE approval; verify affiliation & branch-wise NBA status."],
+            [/general\/vocational type/i, "Verify UGC recognition and university affiliation."],
+            [/Central\/national institution created by Act/i, "National institution; UGC-funded. Check NAAC grade."],
+            [/Statutory autonomous institute/i, "Autonomous institute awarding its own degrees."],
+            [/Institute of National Importance/i, "Institute of National Importance; IIT-awarded degrees."],
+            [/Management institute - PGDM/i, "Verify AICTE approval for PGDM and MBA affiliation."],
+            [/UGC-recognised university/i, "UGC-recognised; verify programme-specific approvals."],
+            [/Private\/state university/i, "Verify UGC recognition and programme approvals."],
+        ],
+        Placements: [
+            [/Varies a lot by college/i, "Varies by department; check placement data."],
+            [/Moderate to good, varies by program/i, "Moderate–good; varies by programme and campus."],
+            [/Among the best in India/i, "Top-tier; near-100% placement (verify latest data)."],
+            [/Strong; high placement for M\.Tech/i, "Strong for M.Tech/MBA; check the latest report."],
+            [/Moderate; IT services and core firms/i, "Moderate; IT and core recruiters."],
+            [/Moderate; local and regional recruiters/i, "Moderate; local and regional recruiters."],
+            [/Moderate; law firms, corporate legal teams/i, "Moderate; law firms and corporate legal teams."],
+            [/mass-recruiter IT\/BFSI\/sales roles/i, "Moderate; IT, BFSI and sales roles."],
+            [/sales, marketing, BFSI and operations/i, "Moderate; sales, marketing, BFSI and operations."],
+        ],
+        "Course & syllabus": [
+            [/AICTE\/university-prescribed syllabus/i, "AICTE/university syllabus; electives and practical labs."],
+            [/Affiliated-university syllabus with some skill add-ons/i, "Affiliated syllabus with skill add-ons."],
+            [/Academically strong, research-oriented syllabus/i, "Strong research focus; reviewed by academic councils."],
+            [/Industry-aligned, with specialisation options/i, "Industry-aligned; PG specialisations vary by department."],
+            [/Rigorous 2-year PGP/i, "2-year PGP; broad electives and case-based learning."],
+            [/Research-oriented, updated curriculum with many electives/i, "Research-focused curriculum with broad electives."],
+            [/UG\/PG programs with some specialisation choices/i, "UG/PG specialisations; updated every 2–3 years."],
+            [/2-year PGDM\/MBA with functional specialisations/i, "PGDM/MBA specialisations with case-based learning."],
+            [/BCI-prescribed law curriculum/i, "BCI law curriculum; moot court and clinical learning."],
+        ],
+    };
+    const summary = summaries[label]?.find(([pattern]) => pattern.test(text))?.[1];
+    if (summary) return summary;
+    if (text.length <= 64) return text;
+    const sentenceEnd = text.search(/[.!?]\s/);
+    const firstSentence = sentenceEnd >= 0 ? text.slice(0, sentenceEnd + 1) : text;
+    if (firstSentence.length <= 64) return firstSentence;
+    const cutAt = firstSentence.lastIndexOf(" ", 61);
+    return `${firstSentence.slice(0, cutAt > 0 ? cutAt : 61).trimEnd()}…`;
 }
 
 function openCollegeDetails(cardElement) {
@@ -381,7 +465,32 @@ function openCollegeDetails(cardElement) {
     const name = cardElement.dataset.collegeName;
     const image = cardElement.querySelector(".college-card-media img")?.src;
     const website = cardElement.dataset.collegeWebsite;
-    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(name)} details"><button class="college-modal-close" type="button" aria-label="Close details">×</button>${image ? `<img class="college-profile-modal-image" src="${esc(image)}" alt="${esc(name)} campus">` : ""}<span class="college-eyebrow">COLLEGE PROFILE</span><h2>${esc(name)}</h2><p class="college-profile-location">${esc(cardElement.dataset.collegeLocation)}</p><dl class="college-profile-facts"><div><dt>Institution</dt><dd>${esc(cardElement.dataset.collegeType)}</dd></div><div><dt>Study level</dt><dd>${esc(cardElement.dataset.collegeLevel)}</dd></div><div><dt>Programmes</dt><dd>${esc(cardElement.dataset.collegePrograms)}</dd></div></dl><section class="college-profile-overview"><h3>Overview</h3><p>${esc(cardElement.dataset.collegeOverview)}</p></section><div class="college-profile-actions"><button class="college-button college-button-primary" type="button" data-profile-enquiry>Enquiry →</button></div></section>`;
+    const assessment = collegeDirectoryByName.get(name)?.assessment;
+    const assessmentFields = [
+        ["Accreditation", assessment?.recognitionAccreditation],
+        ["Placements", assessment?.placementRecord],
+        ["Course & syllabus", assessment?.courseQuality],
+        ["Faculty", assessment?.faculty],
+        ["Labs & facilities", assessment?.facilities],
+        ["Location & safety", assessment?.locationSafety],
+        ["Internships", assessment?.internships],
+        ["Reviews", assessment?.studentReviews],
+        ["Confidence", assessment?.dataConfidence],
+    ].filter(([, value]) => value);
+    const assessmentMarkup = assessmentFields.length
+        ? `<section class="college-profile-assessment"><div class="college-profile-assessment-heading"><h3>College assessment</h3><p>General estimates; confirm details with each college.</p></div><div class="college-profile-assessment-grid">${assessmentFields
+              .map(
+                  ([label, value]) =>
+                      `<details class="college-profile-assessment-card"><summary><span class="college-profile-assessment-label">${esc(label)}</span><span class="college-profile-assessment-preview">${esc(shortAssessmentText(value, label))}</span></summary><p>${esc(value)}</p></details>`,
+              )
+              .join("")}</div></section>`
+        : "";
+    const programmeDetails =
+        cardElement.dataset.collegePrograms === "Programme details not listed" &&
+        assessment?.courseQuality
+            ? "Course and syllabus notes below"
+            : cardElement.dataset.collegePrograms;
+    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(name)} details"><button class="college-modal-close" type="button" aria-label="Close details">×</button>${image ? `<img class="college-profile-modal-image" src="${esc(image)}" alt="${esc(name)} campus">` : ""}<span class="college-eyebrow">COLLEGE PROFILE</span><h2>${esc(name)}</h2><p class="college-profile-location">${esc(cardElement.dataset.collegeLocation)}</p><dl class="college-profile-facts"><div><dt>Institution</dt><dd>${esc(cardElement.dataset.collegeType)}</dd></div><div><dt>Study level</dt><dd>${esc(cardElement.dataset.collegeLevel)}</dd></div><div><dt>Programmes</dt><dd>${esc(programmeDetails)}</dd></div></dl><section class="college-profile-overview"><h3>Overview</h3><p>${esc(cardElement.dataset.collegeOverview)}</p></section>${assessmentMarkup}<div class="college-profile-actions"><button class="college-button college-button-primary" type="button" data-profile-enquiry>Enquiry →</button></div></section>`;
     modal.addEventListener("click", (event) => {
         if (event.target === modal || event.target.closest(".college-modal-close")) modal.remove();
     });
@@ -527,12 +636,9 @@ export function initCollegeDiscoveryPage() {
                 const draw = (container, level) => {
                     if (!container) return;
                     const matches = colleges.filter((c) => {
-                        const code = String(c.directoryCode || "").toUpperCase();
                         return (
                             isPhysicalInstitution(c) &&
-                            (level === "PG"
-                                ? code.includes("-PG-") || !code.includes("-UG-")
-                                : !code.includes("-PG-"))
+                            collegeLevel(c) === level
                         );
                     });
                     homeLists[level] = { container, matches, visible: 6 };

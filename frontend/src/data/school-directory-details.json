@@ -1,0 +1,1942 @@
+[
+  {
+    "sourceNumber": 1,
+    "schoolName": "Ahmedabad International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 2,
+    "schoolName": "Amity International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 3,
+    "schoolName": "Amity's Caring Preschool",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 4,
+    "schoolName": "Anand Niketan School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 5,
+    "schoolName": "ARK's Sunshine Preschool and Daycare",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 6,
+    "schoolName": "Army Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 7,
+    "schoolName": "Army Public School, Dagshai",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 8,
+    "schoolName": "Auckland House School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 9,
+    "schoolName": "Bachpan Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 10,
+    "schoolName": "Besant Montessori School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 11,
+    "schoolName": "Bharatiya Vidya Bhavan's Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 12,
+    "schoolName": "Bharatiya Vidya Bhavan's Vidyashram",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 13,
+    "schoolName": "Bhashyam Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 14,
+    "schoolName": "Birla Balika Vidyapeeth",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 15,
+    "schoolName": "Birla Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 16,
+    "schoolName": "Birla Vidya Mandir",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 17,
+    "schoolName": "Bishop Cotton School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boys boarding; ICSE/IGCSE",
+    "peerReputation": "Historic Shimla boarding",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹5–8L/year"
+  },
+  {
+    "sourceNumber": 18,
+    "schoolName": "Boys' High School and College",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 19,
+    "schoolName": "Bright Day School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 20,
+    "schoolName": "Bright Kids Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 21,
+    "schoolName": "Calorx Olive International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 22,
+    "schoolName": "Campion School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 23,
+    "schoolName": "Carmel Convent Senior Secondary School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 24,
+    "schoolName": "Chinmaya Vidyalaya",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 25,
+    "schoolName": "CHIREC (Jubilee Hills)",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 26,
+    "schoolName": "Chirec International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 27,
+    "schoolName": "Choithram School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 28,
+    "schoolName": "City Montessori School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 29,
+    "schoolName": "CRPF Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 30,
+    "schoolName": "Dalhousie Public School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 31,
+    "schoolName": "DAV Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 32,
+    "schoolName": "Deep Memorial Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 33,
+    "schoolName": "Delhi Public School",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 34,
+    "schoolName": "Delhi Public School (DPS)",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 35,
+    "schoolName": "Delhi Public School Uttar Pradesh",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 36,
+    "schoolName": "Delhi Public School, Bopal",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 37,
+    "schoolName": "Delhi Public School, Hyderabad",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 38,
+    "schoolName": "Delhi Public School, Indore",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 39,
+    "schoolName": "Delhi Public School, Noida",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 40,
+    "schoolName": "Delhi Public School, R.K. Puram",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 41,
+    "schoolName": "Delhi Public School, Vijayawada",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 42,
+    "schoolName": "Discovery International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 43,
+    "schoolName": "DLF Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 44,
+    "schoolName": "DPS Kidzone",
+    "providedCategory": "Delhi Public School network",
+    "programAdmission": "CBSE; age-based admission",
+    "peerReputation": "Strong national brand",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹1–3L/year"
+  },
+  {
+    "sourceNumber": 45,
+    "schoolName": "Dr. KKR's Gowtham School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 46,
+    "schoolName": "DRS International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 47,
+    "schoolName": "Ecole Globale International Girls' School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "Girls boarding; IB/IGCSE",
+    "peerReputation": "Top girls' boarding (EWISR)",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹8–10L/year"
+  },
+  {
+    "sourceNumber": 48,
+    "schoolName": "Emerald Heights International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 49,
+    "schoolName": "EuroKids",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 50,
+    "schoolName": "EuroKids Preschool, Palava City",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 51,
+    "schoolName": "EuroKids Preschool, Satellite",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 52,
+    "schoolName": "Fountainhead School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 53,
+    "schoolName": "G D Goenka Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 54,
+    "schoolName": "G D Goenka World School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; day, boarding",
+    "peerReputation": "Well-known IB campus",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹5–10L/year"
+  },
+  {
+    "sourceNumber": 55,
+    "schoolName": "Ganga International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 56,
+    "schoolName": "Gangotri International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 57,
+    "schoolName": "Glendale Academy",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 58,
+    "schoolName": "Growing Minds Pre School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 59,
+    "schoolName": "Growing Stars Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 60,
+    "schoolName": "Gyan Deep Vidya Mandir Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 61,
+    "schoolName": "Happy Hearts Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 62,
+    "schoolName": "Happy Kids Pre School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 63,
+    "schoolName": "Healthy Planet TGA Early Years",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 64,
+    "schoolName": "Hello Kids",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 65,
+    "schoolName": "Heritage Girls' School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 66,
+    "schoolName": "Him Academy Public School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 67,
+    "schoolName": "iDiscoveri XSEED Preschool",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 68,
+    "schoolName": "India International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 69,
+    "schoolName": "Ivy League Academy",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 70,
+    "schoolName": "Jamia Millia Islamia Schools",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "University-run; CBSE",
+    "peerReputation": "Reputable university schools",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Govt fee concessions",
+    "tuitionCost": "~Low, subsidised fees"
+  },
+  {
+    "sourceNumber": 71,
+    "schoolName": "Jayshree Periwal High School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 72,
+    "schoolName": "Jayshree Periwal International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 73,
+    "schoolName": "JG International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 74,
+    "schoolName": "Jubilee Hills Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 75,
+    "schoolName": "Kai Early Years",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 76,
+    "schoolName": "Kara4Kids",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 77,
+    "schoolName": "KC High",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 78,
+    "schoolName": "Kendriya Vidyalaya No. 1",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Central govt; CBSE",
+    "peerReputation": "Trusted government network",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Govt fee concessions",
+    "tuitionCost": "~₹1–5k/month"
+  },
+  {
+    "sourceNumber": 79,
+    "schoolName": "Kido Amelio International Preschool & Daycare",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 80,
+    "schoolName": "Kidzee",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 81,
+    "schoolName": "KLAY Centre for Child Development & Care",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 82,
+    "schoolName": "L K Singhania Education Centre",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 83,
+    "schoolName": "La Martiniere College",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 84,
+    "schoolName": "Laureate Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 85,
+    "schoolName": "Little Angels Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 86,
+    "schoolName": "Little Angels School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 87,
+    "schoolName": "Little Stars Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 88,
+    "schoolName": "Loreto Convent School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 89,
+    "schoolName": "Maharaja Sawai Man Singh Vidyalaya",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 90,
+    "schoolName": "Maharani Gayatri Devi Girls' School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 91,
+    "schoolName": "Mahatma Gandhi International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 92,
+    "schoolName": "Makoons Preschool, Kolshet",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 93,
+    "schoolName": "Manav Kendra Gyan Mandir School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 94,
+    "schoolName": "Mayo College",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boys, Class 4–12",
+    "peerReputation": "Elite heritage boarding",
+    "academicOutcomes": "Ivy League EducationWorld rank",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹6.5–9L/year"
+  },
+  {
+    "sourceNumber": 95,
+    "schoolName": "Mayo College Girls' School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 96,
+    "schoolName": "Mayoor School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 97,
+    "schoolName": "Medhaam Preschool & Daycare",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 98,
+    "schoolName": "Meridian School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 99,
+    "schoolName": "Modern School, Barakhamba Road",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Day school; CBSE",
+    "peerReputation": "Historic Delhi school",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "EWS quota seats",
+    "tuitionCost": "~₹1.5–3L/year"
+  },
+  {
+    "sourceNumber": 100,
+    "schoolName": "Modi World School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 101,
+    "schoolName": "Mount Shivalik Public School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 102,
+    "schoolName": "Mount St. Mary's School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 103,
+    "schoolName": "Mussoorie International School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Fully residential; CBSE/IGCSE",
+    "peerReputation": "#1 international residential (EWISR)",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹8–10L/year"
+  },
+  {
+    "sourceNumber": 104,
+    "schoolName": "Mātrikā School of Earth",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 105,
+    "schoolName": "Nalanda Vidya Niketan",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 106,
+    "schoolName": "Nasr School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 107,
+    "schoolName": "Navrachana International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 108,
+    "schoolName": "Neerja Modi School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 109,
+    "schoolName": "Nita Mukesh Ambani Junior School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "Junior KG–Class 4",
+    "peerReputation": "Premium Mumbai junior school",
+    "academicOutcomes": "Strong foundation years",
+    "scholarshipsAndAid": "Limited scholarships",
+    "tuitionCost": "~₹2–4L/year"
+  },
+  {
+    "sourceNumber": 110,
+    "schoolName": "Oakridge International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; day school",
+    "peerReputation": "Established IB network",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–7L/year"
+  },
+  {
+    "sourceNumber": 111,
+    "schoolName": "Olympia International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 112,
+    "schoolName": "Om Landmark School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 113,
+    "schoolName": "Orchids The International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 114,
+    "schoolName": "Pathways World School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB, day and boarding",
+    "peerReputation": "Leading IB school",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹6–10L/year"
+  },
+  {
+    "sourceNumber": 115,
+    "schoolName": "Petals Preschool",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 116,
+    "schoolName": "Pinegrove School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 117,
+    "schoolName": "Pinegrove School Dharampur",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 118,
+    "schoolName": "Pinegrove School Subathu",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 119,
+    "schoolName": "Podar Jumbo Kids",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 120,
+    "schoolName": "Podar Jumbo Kids Plus",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 121,
+    "schoolName": "Podar Prep",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 122,
+    "schoolName": "Rainbow Kids School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 123,
+    "schoolName": "Ravindra Bharathi School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 124,
+    "schoolName": "Rishi Valley School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Co-ed boarding; ISC/IGCSE",
+    "peerReputation": "Progressive, Krishnamurti-inspired",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Need-based aid",
+    "tuitionCost": "~₹4–7L/year"
+  },
+  {
+    "sourceNumber": 125,
+    "schoolName": "Roots Country School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 126,
+    "schoolName": "Sacred Heart Senior Secondary School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 127,
+    "schoolName": "Sagar Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 128,
+    "schoolName": "Sanskriti School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Day school; CBSE",
+    "peerReputation": "Top civil-services-linked school",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "EWS quota seats",
+    "tuitionCost": "~₹1–2L/year"
+  },
+  {
+    "sourceNumber": 129,
+    "schoolName": "Sardar Patel Vidyalaya",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 130,
+    "schoolName": "Scindia Kanya Vidyalaya",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 131,
+    "schoolName": "Seedling Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 132,
+    "schoolName": "Seth Anandram Jaipuria School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 133,
+    "schoolName": "Seth M.R. Jaipuria School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 134,
+    "schoolName": "Shanti Juniors",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 135,
+    "schoolName": "Shantiniketan Vidyalaya",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 136,
+    "schoolName": "Sherwood College",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 137,
+    "schoolName": "Shri Ram Centennial School Dehradun",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 138,
+    "schoolName": "Shri Ram Centennial School Indore",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 139,
+    "schoolName": "Silver Oaks International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 140,
+    "schoolName": "Smart Kids Day Care And Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 141,
+    "schoolName": "Springdales School, Pusa Road",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Day school; CBSE",
+    "peerReputation": "Well-regarded Delhi school",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "EWS quota seats",
+    "tuitionCost": "~₹1.5–3L/year"
+  },
+  {
+    "sourceNumber": 142,
+    "schoolName": "Sreenidhi International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 143,
+    "schoolName": "Sri Prakash Synergy School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 144,
+    "schoolName": "Sri Sathya Sai Higher Secondary School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 145,
+    "schoolName": "Sri Viswasanthi Educational Institutions",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 146,
+    "schoolName": "SRN International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 147,
+    "schoolName": "St. Edward's School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 148,
+    "schoolName": "St. George's College",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 149,
+    "schoolName": "St. John's Senior Secondary School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 150,
+    "schoolName": "St. Mary's Convent Inter College",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 151,
+    "schoolName": "St. Peter's International Residential School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 152,
+    "schoolName": "St. Xavier's Senior Secondary School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 153,
+    "schoolName": "Stani Memorial Public School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 154,
+    "schoolName": "Subodh Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 155,
+    "schoolName": "Sunbeam School, Lahartara",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 156,
+    "schoolName": "Swarnim International Preschool",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 157,
+    "schoolName": "Tagore Public School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 158,
+    "schoolName": "Teeny Boppers Playschool",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 159,
+    "schoolName": "The Aga Khan Academy",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB residential; Hyderabad",
+    "peerReputation": "Global network school",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Need-based aid",
+    "tuitionCost": "~₹8–10L/year"
+  },
+  {
+    "sourceNumber": 160,
+    "schoolName": "The Asian School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 161,
+    "schoolName": "The Daly College",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Day-cum-boarding; ISC",
+    "peerReputation": "Ivy League day-cum-boarding",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–8L/year"
+  },
+  {
+    "sourceNumber": 162,
+    "schoolName": "The Doon School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Class 7 entrance; IB/ISC",
+    "peerReputation": "India's premier boys' boarding",
+    "academicOutcomes": "Top Indian/overseas universities",
+    "scholarshipsAndAid": "Foundation merit-cum-means",
+    "tuitionCost": "~₹12.5–14L/year"
+  },
+  {
+    "sourceNumber": 163,
+    "schoolName": "The Galaxy School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 164,
+    "schoolName": "The Gaudium School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 165,
+    "schoolName": "The Hyderabad Public School, Begumpet",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 166,
+    "schoolName": "The Hyderabad Public School, Ramanthapur",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 167,
+    "schoolName": "The International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 168,
+    "schoolName": "The Lawrence School, Sanawar",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Co-ed boarding; CBSE",
+    "peerReputation": "Historic co-ed boarding",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–7L/year"
+  },
+  {
+    "sourceNumber": 169,
+    "schoolName": "The Magic Years",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 170,
+    "schoolName": "The Mann School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 171,
+    "schoolName": "The Mother's International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 172,
+    "schoolName": "The Palace School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 173,
+    "schoolName": "The Riverside School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Day; design-led learning",
+    "peerReputation": "Innovative Ahmedabad school",
+    "academicOutcomes": "Strong creative outcomes",
+    "scholarshipsAndAid": "Limited scholarships",
+    "tuitionCost": "~₹2–4L/year"
+  },
+  {
+    "sourceNumber": 174,
+    "schoolName": "The Sagar School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 175,
+    "schoolName": "The Sanskaar Valley School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 176,
+    "schoolName": "The Scindia School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boys boarding; CBSE",
+    "peerReputation": "Historic elite boarding",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹8–12L/year"
+  },
+  {
+    "sourceNumber": 177,
+    "schoolName": "The Shri Ram School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Day school; IB/ICSE",
+    "peerReputation": "Top Delhi-NCR day school",
+    "academicOutcomes": "Strong university placements",
+    "scholarshipsAndAid": "Sibling and EWS seats",
+    "tuitionCost": "~₹2–4L/year"
+  },
+  {
+    "sourceNumber": 178,
+    "schoolName": "The Shri Ram School, Aravali",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 179,
+    "schoolName": "The Shri Ram Wonder Years",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 180,
+    "schoolName": "Tiny Tots Play School",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 181,
+    "schoolName": "Touch Sky - The International Preschool",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  },
+  {
+    "sourceNumber": 182,
+    "schoolName": "Tula's International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 183,
+    "schoolName": "Udgam School for Children",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 184,
+    "schoolName": "Vaels International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 185,
+    "schoolName": "Vasant Valley School",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "Day school; CBSE",
+    "peerReputation": "Top Delhi day school",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "EWS quota seats",
+    "tuitionCost": "~₹1.5–3L/year"
+  },
+  {
+    "sourceNumber": 186,
+    "schoolName": "Vindhyachal Academy",
+    "providedCategory": "Other private / public / convent",
+    "programAdmission": "CBSE/ICSE; age-based admission",
+    "peerReputation": "Solid local reputation",
+    "academicOutcomes": "Good board results",
+    "scholarshipsAndAid": "Merit/sibling concessions",
+    "tuitionCost": "~₹0.5–3L/year"
+  },
+  {
+    "sourceNumber": 187,
+    "schoolName": "Viswabharathi Wisewoods International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 188,
+    "schoolName": "Vrajbhoomi International School",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 189,
+    "schoolName": "Welham Boys' School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boys boarding; CBSE",
+    "peerReputation": "#1 boys' boarding (EWISR)",
+    "academicOutcomes": "Strong board results",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹7–9L/year"
+  },
+  {
+    "sourceNumber": 190,
+    "schoolName": "Welham Girls' School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Girls boarding; ICSE/ISC",
+    "peerReputation": "Leading girls' boarding",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹7–10L/year"
+  },
+  {
+    "sourceNumber": 191,
+    "schoolName": "Woodstock School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "IB/US-style co-ed boarding",
+    "peerReputation": "Top international boarding",
+    "academicOutcomes": "Strong overseas placements",
+    "scholarshipsAndAid": "Need-based aid",
+    "tuitionCost": "~₹17L+/year"
+  },
+  {
+    "sourceNumber": 192,
+    "schoolName": "Wynberg Allen School",
+    "providedCategory": "Boarding / heritage",
+    "programAdmission": "Boarding; entrance test",
+    "peerReputation": "Respected residential school",
+    "academicOutcomes": "Strong college placements",
+    "scholarshipsAndAid": "Merit-cum-means aid",
+    "tuitionCost": "~₹4–10L/year"
+  },
+  {
+    "sourceNumber": 193,
+    "schoolName": "Zaytun International Academy",
+    "providedCategory": "International / IB / Cambridge",
+    "programAdmission": "IB/IGCSE; interview-based",
+    "peerReputation": "Modern, global exposure",
+    "academicOutcomes": "Overseas university placements",
+    "scholarshipsAndAid": "Merit scholarships offered",
+    "tuitionCost": "~₹3–10L/year"
+  },
+  {
+    "sourceNumber": 194,
+    "schoolName": "Zebar School for Children",
+    "providedCategory": "Preschool / play school",
+    "programAdmission": "Playgroup–KG; direct admission",
+    "peerReputation": "Franchise-dependent, mixed",
+    "academicOutcomes": "Foundational school readiness",
+    "scholarshipsAndAid": "Sibling discounts",
+    "tuitionCost": "~₹40k–1.5L/year"
+  }
+]

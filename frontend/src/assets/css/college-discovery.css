@@ -493,7 +493,9 @@
 }
 .college-compare-modal > section {
     position: relative;
-    width: min(850px, 100%);
+    width: min(1040px, 100%);
+    max-height: min(88vh, 820px);
+    overflow: auto;
     padding: 30px;
     background: #fff;
     border-radius: 22px;
@@ -508,22 +510,65 @@
     font-size: 2rem;
     cursor: pointer;
 }
-.college-compare-columns {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+.college-compare-note {
+    margin: 0 0 14px;
+    color: #738398;
+    font-size: 12px;
 }
-.college-compare-columns article {
-    padding: 18px;
-    border: 1px solid var(--cd-line);
-    border-radius: 14px;
-    color: #61768a;
+.college-comparison-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2eaf2;
+    border-radius: 12px;
 }
-.college-compare-columns h3 {
+.college-comparison-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+.college-comparison-table th,
+.college-comparison-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2eaf2;
+    text-align: left;
+    vertical-align: top;
+}
+.college-comparison-table thead th {
     color: #193b5d;
+    background: #eef4fa;
+    font-size: 13px;
 }
-.college-compare-columns a {
-    color: #1769bd;
+.college-comparison-table thead th:first-child,
+.college-comparison-table tbody th {
+    position: sticky;
+    left: 0;
+    width: 150px;
+    z-index: 1;
+    background: #f7fafe;
+}
+.college-comparison-table thead th:first-child {
+    z-index: 2;
+}
+.college-comparison-table tbody th {
+    color: #526a82;
+    font-size: 12px;
+    font-weight: 750;
+}
+.college-comparison-table td {
+    color: #2b4058;
+    font-size: 12px;
+    line-height: 1.45;
+}
+.college-comparison-table td span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+.college-comparison-table tbody tr:last-child th,
+.college-comparison-table tbody tr:last-child td {
+    border-bottom: 0;
 }
 .college-detail-page {
     min-height: 65vh;
@@ -900,6 +945,18 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin: 0 0 18px;
+}
+.home-college-details dl.home-college-details-extra {
+    margin-top: -8px;
+}
+.home-college-details dl.home-college-details-extra[hidden] {
+    display: none;
+}
+.home-college-details-data-note {
+    margin: -8px 0 14px;
+    color: #738398;
+    font-size: 11px;
+    line-height: 1.5;
 }
 .home-college-details dl div {
     padding: 12px;
@@ -1353,6 +1410,83 @@
     font-size: 13px;
     line-height: 1.6;
 }
+.college-profile-assessment {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #e2eaf2;
+    border-radius: 12px;
+    background: #f7fafe;
+}
+.college-profile-assessment-heading {
+    margin-bottom: 10px;
+}
+.college-profile-assessment-heading h3 {
+    margin: 0 0 3px;
+    color: #183b5b;
+    font-size: 15px;
+}
+.college-profile-assessment-heading p {
+    margin: 0;
+    color: #738398;
+    font-size: 11px;
+}
+.college-profile-assessment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.college-profile-assessment-card {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #e2eaf2;
+    border-radius: 10px;
+    background: #fff;
+}
+.college-profile-assessment-card > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14px;
+    gap: 4px 8px;
+    align-items: start;
+    cursor: pointer;
+    list-style: none;
+}
+.college-profile-assessment-card > summary::-webkit-details-marker {
+    display: none;
+}
+.college-profile-assessment-label {
+    color: #2b4058;
+    font-size: 11px;
+    font-weight: 750;
+}
+.college-profile-assessment-preview {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #5d7187;
+    font-size: 12px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.college-profile-assessment-card > summary::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: #3174b8;
+    content: "+";
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+}
+.college-profile-assessment-card[open] > summary::after {
+    content: "−";
+}
+.college-profile-assessment-card > p {
+    margin: 8px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #e8eef5;
+    color: #5d7187;
+    font-size: 12px;
+    line-height: 1.5;
+}
 .college-profile-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1419,11 +1553,17 @@
     cursor: wait;
 }
 @media (max-width: 520px) {
+    .college-compare-modal > section {
+        padding: 20px;
+    }
     .college-profile-modal > section {
         padding: 18px;
     }
     .college-profile-facts {
         grid-template-columns: 1fr 1fr;
+    }
+    .college-profile-assessment-grid {
+        grid-template-columns: 1fr;
     }
     .college-lead-form-row {
         grid-template-columns: 1fr;

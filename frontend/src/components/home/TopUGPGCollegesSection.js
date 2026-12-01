@@ -549,6 +549,21 @@ export function TopUGPGCollegesSection() {
                 institution.name.trim().toLocaleLowerCase() ===
                 college.name.trim().toLocaleLowerCase(),
         );
+    const profileDetailsFor = (college) => {
+        const assessment = directoryRecordFor(college)?.assessment;
+        if (!assessment) return [];
+        return [
+            ["Recognition & accreditation", assessment.recognitionAccreditation],
+            ["Placement record", assessment.placementRecord],
+            ["Course quality", assessment.courseQuality],
+            ["Faculty", assessment.faculty],
+            ["Facilities", assessment.facilities],
+            ["Location & safety", assessment.locationSafety],
+            ["Internships", assessment.internships],
+            ["Student reviews", assessment.studentReviews],
+            ["Data confidence", assessment.dataConfidence],
+        ].filter(([, value]) => value);
+    };
     const enrichFeaturedCollege = (college) => {
         const record = directoryRecordFor(college);
         const site = record ? institutionSiteData[record.code] : null;
@@ -618,6 +633,7 @@ export function TopUGPGCollegesSection() {
 
                 actionMode: "college-details",
                 overview: college.description || directoryOverviewFor(college, null),
+                profileDetails: profileDetailsFor(college),
                 actionLayout: "home-directory-actions",
                 enquiryHref: `${level === "PG" ? "/colleges/pg" : "/colleges/ug"}?q=${encodeURIComponent(college.name)}&enquire=1`,
                 image: college.image,
@@ -859,8 +875,10 @@ export function TopUGPGCollegesSection() {
             <img class="home-college-details-image" data-college-modal-image alt="" hidden>
             <h2 id="home-college-details-title" data-college-modal-name></h2>
             <p class="home-college-details-location" data-college-modal-location></p>
-            <dl><div><dt>Category</dt><dd data-college-modal-category></dd></div><div><dt>Programmes</dt><dd data-college-modal-program></dd></div></dl>
             <section><h3>Overview</h3><p data-college-modal-overview></p></section>
+            <dl><div><dt>Category</dt><dd data-college-modal-category></dd></div><div><dt>Programmes</dt><dd data-college-modal-program></dd></div></dl>
+            <dl class="home-college-details-extra" data-college-modal-extra hidden></dl>
+            <p class="home-college-details-data-note" data-college-modal-profile-note hidden>Additional directory data; confirm current details directly with the institution.</p>
             <a class="home-college-details-enquire" data-college-modal-enquire href="#">Enquire →</a>
         </div>
 
