@@ -69,7 +69,7 @@ export default function Header() {
                   <button
                        type="button"
                        class="header-login-button"
-                       data-open-login
+                       data-login-page
                    >
                        Login
                    </button>

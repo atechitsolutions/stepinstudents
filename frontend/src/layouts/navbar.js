@@ -32,7 +32,7 @@ export default function Navbar() {
             <div class="navbar-dropdown">
 
                 <a
-                    href="#"
+                    href="/schools"
                     class="navbar-link navbar-dropdown-link"
                     data-school-root
                     aria-expanded="false"

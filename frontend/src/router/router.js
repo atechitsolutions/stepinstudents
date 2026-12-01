@@ -64,7 +64,7 @@ export function Router() {
                 break;
 
             case "/login":
-                pageContent = `<main class="sis-auth-route"><a href="/">← Back to StepInStudents</a><h1>Sign in to your account</h1><p>Use the secure sign-in form to continue.</p></main>`;
+                pageContent = "";
                 break;
 
             case "/register":
@@ -174,7 +174,7 @@ export function Router() {
 
     return `
         ${pageContent}
-        ${AuthModal()}
+        ${AuthModal({ isPage: path === "/login" })}
     `;
 }
 

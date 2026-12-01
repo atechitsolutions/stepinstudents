@@ -1,21 +1,18 @@
-export default function AuthModal() {
+export default function AuthModal({ isPage = false } = {}) {
     return `
         <div
             id="auth-modal"
-            class="auth-modal"
+            class="auth-modal${isPage ? " auth-page" : ""}"
             aria-hidden="true"
         >
 
-            <div
-                class="auth-modal-backdrop"
-                data-auth-close="true"
-            ></div>
+            ${isPage ? "" : `<div class="auth-modal-backdrop" data-auth-close="true"></div>`}
 
 
             <div
                 class="auth-modal-dialog"
                 role="dialog"
-                aria-modal="false"
+                aria-modal="${isPage ? "true" : "false"}"
                 aria-labelledby="auth-modal-title"
             >
 
@@ -51,14 +48,11 @@ export default function AuthModal() {
                 <div class="auth-modal-content">
 
 
-                    <button
-                        type="button"
-                        id="auth-modal-close"
-                        class="auth-modal-close"
-                        aria-label="Close"
-                    >
-                        ×
-                    </button>
+                    ${
+                        isPage
+                            ? `<a class="auth-page-back" href="/">← Back to StepInStudents</a>`
+                            : `<button type="button" id="auth-modal-close" class="auth-modal-close" aria-label="Close">×</button>`
+                    }
 
 
 

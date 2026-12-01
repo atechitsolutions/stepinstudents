@@ -110,6 +110,12 @@ function setupGoogleSignIn() {
 }
 
 function setupHeaderButtons() {
+    document.querySelectorAll("[data-login-page]").forEach((button) => {
+        button.addEventListener("click", () => {
+            window.location.href = "/login";
+        });
+    });
+
     document.querySelectorAll("[data-open-login]").forEach((button) => {
         button.addEventListener("click", (event) => {
             event.preventDefault();
@@ -597,7 +603,7 @@ function setLoading(form, loading) {
 function updateAuthButtons() {
     const authenticated = isAuthenticated();
 
-    document.querySelectorAll("[data-open-login]").forEach((button) => {
+    document.querySelectorAll("[data-open-login], [data-login-page]").forEach((button) => {
         button.style.display = authenticated ? "none" : "";
     });
 

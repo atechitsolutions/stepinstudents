@@ -284,6 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 const isDesktop = !window.matchMedia("(max-width: 768px)").matches;
 
                 if (isDesktop) {
+                    if (dropdownLink.matches("[data-school-root], [data-colleges-root]")) return;
+
                     event.preventDefault();
                     const isOpen = dropdown.classList.contains("is-open");
                     primaryNavigation
