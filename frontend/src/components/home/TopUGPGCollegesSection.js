@@ -878,7 +878,7 @@ export function TopUGPGCollegesSection() {
             <section><h3>Overview</h3><p data-college-modal-overview></p></section>
             <dl><div><dt>Category</dt><dd data-college-modal-category></dd></div><div><dt>Programmes</dt><dd data-college-modal-program></dd></div></dl>
             <dl class="home-college-details-extra" data-college-modal-extra hidden></dl>
-            <p class="home-college-details-data-note" data-college-modal-profile-note hidden>Additional directory data; confirm current details directly with the institution.</p>
+
             <a class="home-college-details-enquire" data-college-modal-enquire href="#">Enquire →</a>
         </div>
 
