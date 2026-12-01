@@ -41,7 +41,7 @@ export function Router() {
     if (path === "/latest-news" || latestNewsMatch) {
         pageContent = `${Header()}${Navbar()}${LatestNewsPage(latestNewsMatch?.[1] || "")}${FooterSection()}`;
     } else if (path === "/schools") {
-        pageContent = `${Header()}${Navbar()}${SchoolDiscoveryPage()}${FooterSection()}`;
+        pageContent = `${SchoolDiscoveryPage()}${FooterSection()}`;
     } else if (path === "/admin/school-enquiries") {
         pageContent = AdminSchoolEnquiriesPage();
     } else if (
@@ -55,7 +55,7 @@ export function Router() {
             : path === "/colleges"
               ? CollegesPage()
               : CollegeDirectoryPage(path.endsWith("/pg") ? "PG" : "UG");
-        pageContent = `${Header()}${Navbar()}${collegePage}${FooterSection()}`;
+        pageContent = `${collegePage}${FooterSection()}`;
     } else
         switch (path) {
             case "/":

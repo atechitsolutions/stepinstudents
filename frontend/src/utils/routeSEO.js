@@ -50,6 +50,11 @@ const ROUTE_SEO = {
             "study abroad",
         ],
     },
+    "/login": {
+        title: "Sign In | StepInStudents",
+        description: "Sign in or create your StepInStudents account.",
+        indexable: false,
+    },
     "/study-abroad": {
         title: "Study Abroad from India: Courses & Universities | StepInStudents",
         description:

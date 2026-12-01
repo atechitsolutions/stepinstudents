@@ -18,6 +18,22 @@
 /* Admin lead distribution */
 .cp-lead-kpis{grid-template-columns:repeat(6,minmax(0,1fr));margin:18px 0}
 .cp-lead-filter{display:grid;gap:7px;max-width:420px;margin:14px 0;color:var(--cp-ink,#17213a);font-weight:650}
+
+.cp-auth-password-field{display:grid;gap:7px;margin:14px 0;font-size:12px;font-weight:700}
+.cp-auth-password-field>label{margin:0}
+.cp-password-input{display:flex;align-items:center;width:100%;border:1px solid var(--cp-border);border-radius:7px;background:#fffefa}
+.cp-auth-card .cp-password-input input{flex:1;min-width:0;width:100%;border:0;border-radius:7px;background:transparent;box-shadow:none;padding:11px 12px}
+.cp-auth-card .cp-password-input input:focus{border-color:transparent;box-shadow:none}
+.cp-password-input:focus-within{border-color:var(--cp-gold);box-shadow:0 0 0 3px #c5a66a22}
+.cp-password-toggle{display:grid;flex:0 0 34px;place-items:center;width:34px;height:34px;margin-right:4px;padding:0;transform:none;transition:none;border:0;border-radius:6px;background:transparent;color:#667085;box-shadow:none;cursor:pointer}
+.cp-password-toggle:hover{background:#e8ebf0;color:#26344a}
+.cp-password-toggle:active{transform:none;box-shadow:none}
+.cp-password-toggle:focus-visible{outline:2px solid var(--cp-gold);outline-offset:2px}
+.cp-password-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cp-password-toggle .cp-password-eye-slash{display:none}
+.cp-password-toggle.is-visible .cp-password-eye-slash{display:block}
+:root body .cp-auth .cp-auth-card .cp-password-toggle:not(:disabled):hover,
+:root body .cp-auth .cp-auth-card .cp-password-toggle:not(:disabled):active{transform:none!important;filter:none!important;box-shadow:none!important}
 .cp-lead-filter input,.cp-lead-form-grid input,.cp-lead-form-grid select,.cp-lead-form-grid textarea,.cp-lead-toolbar input,.cp-lead-toolbar select,.cp-import-table-wrap input{width:100%;min-width:0;padding:11px 12px;border:1px solid #d7dfec;border-radius:10px;background:#fff;color:#17213a;font:inherit}
 .cp-lead-dialog{width:min(900px,calc(100vw - 32px));max-height:min(92vh,900px);overflow:auto}
 .cp-lead-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}

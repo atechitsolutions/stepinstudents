@@ -50,10 +50,13 @@ function setupGoogleSignIn() {
     const fallbackButton = document.querySelector("#auth-google-signin");
     if (!container || !fallbackButton) return;
 
-    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
-    if (!clientId) {
+    const clientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
+    if (!/^[\d-]+[A-Za-z0-9._-]*\.apps\.googleusercontent\.com$/i.test(clientId)) {
         fallbackButton.addEventListener("click", () => {
-            showMessage("Google sign-in needs a Google OAuth Web Client ID before it can be used.", "error");
+            showMessage(
+                "Google sign-in needs a valid Google OAuth Web Client ID before it can be used.",
+                "error",
+            );
         });
         return;
     }

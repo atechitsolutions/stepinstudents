@@ -83,7 +83,12 @@ export default function MainLayout() {
                 ${CurrentAffairs()}
             </section>
 
-
+            <section
+                id="news"
+                aria-label="Latest education news"
+            >
+                ${NewsSection()}
+            </section>
 
             <section
                 id="education-categories"
@@ -144,15 +149,6 @@ export default function MainLayout() {
                 aria-label="Online and distance education"
             >
                 ${OnlineEducationSection()}
-            </section>
-
-
-
-            <section
-                id="news"
-                aria-label="Latest education news"
-            >
-                ${NewsSection()}
             </section>
 
 

@@ -82,7 +82,6 @@ function createModalMarkup(institution) {
         .filter((value, index, values) => values.indexOf(value) === index)
         .join(", ");
     const image = displayValue(institution.coverImageUrl);
-    const website = displayValue(institution.website);
     const imageSource = displayValue(institution.imageSourceUrl);
     const licenseUrl = displayValue(institution.imageLicenseUrl);
     const imageName = `${slug(institution.name)}-campus${image.match(/\.(jpg|jpeg|png|webp)(?:$|\?)/i)?.[0]?.replace(/\?.*$/, "") || ".jpg"}`;
@@ -148,7 +147,6 @@ function createModalMarkup(institution) {
                     <div class="study-abroad-details-actions">
                         <a class="study-abroad-details-button" href="#study-abroad-counselling" data-study-abroad-consultation>Free consulting ↗</a>
                         ${Number.isInteger(partnerRecordId) && partnerRecordId > 0 ? `<a class="study-abroad-details-button secondary" href="/college/enquire?institutionId=${partnerRecordId}" data-college-enquiry-link>Enquire with this college</a>` : ""}
-                        ${website ? `<a class="study-abroad-details-button secondary" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>` : ""}
                         <button type="button" class="study-abroad-details-button secondary" data-study-abroad-details-close>Close</button>
                     </div>
                 </div>
