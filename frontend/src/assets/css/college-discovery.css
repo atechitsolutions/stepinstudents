@@ -822,6 +822,11 @@
     font-size: clamp(1.55rem, 2.5vw, 2.1rem);
     letter-spacing: -0.03em;
 }
+.college-home-count {
+    margin: 6px 0 0;
+    color: #718198;
+    font-size: 0.82rem;
+}
 .college-home-listing-heading > a {
     padding: 10px 14px;
     border: 1px solid #cfdeec;

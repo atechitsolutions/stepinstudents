@@ -194,8 +194,8 @@ export function PlaySchoolSection() {
                 imageLicense: school.imageLicense || "",
                 imageFallback: school.imageFallback || "",
                 detailsOnCard: false,
-                actionMode: "school-details",
                 actionLayout: "home-directory-actions",
+                actionHref: `/schools?category=playschool&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}`,
                 enquiryHref: `/schools?category=playschool&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}&enquire=1`,
                 overview: school.highlight || school.ranking || school.program || "",
 

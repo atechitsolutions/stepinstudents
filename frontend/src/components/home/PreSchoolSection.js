@@ -193,8 +193,8 @@ export function PreSchoolSection() {
                 imageLicense: school.imageLicense || "",
                 imageFallback: school.imageFallback || "",
                 detailsOnCard: false,
-                actionMode: "school-details",
                 actionLayout: "home-directory-actions",
+                actionHref: `/schools?category=preschool&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}`,
                 enquiryHref: `/schools?category=preschool&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}&enquire=1`,
                 overview: school.highlight || school.ranking || school.program || "",
 

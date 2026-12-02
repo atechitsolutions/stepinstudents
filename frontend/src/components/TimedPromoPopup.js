@@ -1,3 +1,4 @@
+import { isAuthenticated } from "../services/authService.js";
 import { openLoginModal } from "../assets/js/auth.js";
 
 const STORAGE_KEY = "sis-auth-prompt-session-v1";
@@ -38,20 +39,43 @@ function saveSession(session) {
 }
 
 export function initTimedPromoPopup() {
-    if (!isEligiblePage()) return;
+    if (!isEligiblePage() || isAuthenticated()) return;
 
     const modal = document.querySelector("#auth-modal");
     if (!modal) return;
 
     const session = readSession();
     saveSession(session);
-    const timers = [];
+    const timers = new Set();
+    let completed = false;
+
+    const completePromptSequence = () => {
+        completed = true;
+        timers.forEach(window.clearTimeout);
+        timers.clear();
+        session.nextIndex = SHOW_AT_SECONDS.length;
+        saveSession(session);
+    };
 
     const showLogin = (index) => {
+        if (completed) return;
+        if (isAuthenticated()) {
+            completePromptSequence();
+            return;
+        }
         session.nextIndex = Math.max(session.nextIndex, index + 1);
         saveSession(session);
         if (!modal.classList.contains("is-open")) openLoginModal();
     };
+
+    const handleAuthChange = () => {
+        if (isAuthenticated()) completePromptSequence();
+    };
+    window.addEventListener("storage", handleAuthChange);
+    window.addEventListener("pagehide", () => {
+        timers.forEach(window.clearTimeout);
+        window.removeEventListener("storage", handleAuthChange);
+    }, { once: true });
 
     const elapsed = Date.now() - session.startedAt;
     const dueIndex = SHOW_AT_SECONDS.reduce(
@@ -62,9 +86,13 @@ export function initTimedPromoPopup() {
 
     for (let index = session.nextIndex; index < SHOW_AT_SECONDS.length; index += 1) {
         const delay = session.startedAt + SHOW_AT_SECONDS[index] * 1000 - Date.now();
-        if (delay > 0) timers.push(window.setTimeout(() => showLogin(index), delay));
+        if (delay > 0) {
+            const timer = window.setTimeout(() => {
+                timers.delete(timer);
+                showLogin(index);
+            }, delay);
+            timers.add(timer);
+        }
     }
-
-    window.addEventListener("pagehide", () => timers.forEach(window.clearTimeout), { once: true });
 }
 

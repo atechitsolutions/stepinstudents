@@ -117,12 +117,12 @@ export function CollegesPage() {
             <div class="college-hero-image" role="img" aria-label="University campus" style="background-image:linear-gradient(180deg,rgba(7,28,56,.04),rgba(7,28,56,.68)),url('${esc(photoData["EC-IN-PG-IIMB"] || "")}')"><span>Find a campus that moves you forward</span></div>
         </section>
         <section class="college-home-listing" aria-labelledby="college-home-ug-title">
-            <div class="college-home-listing-heading"><div><span class="college-eyebrow">01 · UNDERGRADUATE</span><h2 id="college-home-ug-title">Explore UG Colleges</h2></div><a href="/colleges/ug">Open UG directory <span>→</span></a></div>
+            <div class="college-home-listing-heading"><div><span class="college-eyebrow">01 · UNDERGRADUATE</span><h2 id="college-home-ug-title">Explore UG Colleges</h2><p class="college-home-count" data-college-home-count="ug" aria-live="polite">Loading listings…</p></div><a href="/colleges/ug">Open UG directory <span>→</span></a></div>
             <div class="college-results-grid college-home-card-grid" data-college-home-ug><p class="college-directory-loading">Loading UG colleges…</p></div>
             <button class="college-home-show-more" type="button" data-show-more="ug" hidden>Show more UG colleges <span>↓</span></button>
         </section>
         <section class="college-home-listing college-home-pg-listing" aria-labelledby="college-home-pg-title">
-            <div class="college-home-listing-heading"><div><span class="college-eyebrow">02 · POSTGRADUATE</span><h2 id="college-home-pg-title">Explore PG Colleges</h2></div><a href="/colleges/pg">Open PG directory <span>→</span></a></div>
+            <div class="college-home-listing-heading"><div><span class="college-eyebrow">02 · POSTGRADUATE</span><h2 id="college-home-pg-title">Explore PG Colleges</h2><p class="college-home-count" data-college-home-count="pg" aria-live="polite">Loading listings…</p></div><a href="/colleges/pg">Open PG directory <span>→</span></a></div>
             <div class="college-results-grid college-home-card-grid" data-college-home-pg><p class="college-directory-loading">Loading PG colleges…</p></div>
             <button class="college-home-show-more" type="button" data-show-more="pg" hidden>Show more PG colleges <span>↓</span></button>
         </section>
@@ -641,9 +641,13 @@ export function initCollegeDiscoveryPage() {
                             collegeLevel(c) === level
                         );
                     });
-                    homeLists[level] = { container, matches, visible: 6 };
+                    const initialVisible = Math.min(matches.length, level === "UG" ? 8 : 6);
+                    homeLists[level] = { container, matches, initialVisible, visible: initialVisible };
                     const more = document.querySelector(
                         `[data-show-more="${level.toLowerCase()}"]`,
+                    );
+                    const count = document.querySelector(
+                        `[data-college-home-count="${level.toLowerCase()}"]`,
                     );
                     const render = () => {
                         container.innerHTML = matches.length
@@ -652,18 +656,23 @@ export function initCollegeDiscoveryPage() {
                                   .map((c) => card(c, 0, level))
                                   .join("")
                             : `<div class="college-empty-state"><h3>No ${level} college listings are available</h3><p>Institution records will appear here when available.</p></div>`;
+                        if (count) {
+                            count.textContent = matches.length
+                                ? `${matches.length} ${level} colleges · showing ${Math.min(homeLists[level].visible, matches.length)}`
+                                : `No ${level} college listings available`;
+                        }
                         if (more) {
                             more.hidden = matches.length <= homeLists[level].visible;
                             more.innerHTML =
                                 homeLists[level].visible >= matches.length
                                     ? `Show fewer ${level} colleges <span>↑</span>`
-                                    : `Show more ${level} colleges <span>↓</span>`;
+                                    : `Show more ${level} colleges (${matches.length - homeLists[level].visible} remaining) <span>↓</span>`;
                         }
                     };
                     more?.addEventListener("click", () => {
                         homeLists[level].visible =
                             homeLists[level].visible >= matches.length
-                                ? 6
+                                ? homeLists[level].initialVisible
                                 : Math.min(matches.length, homeLists[level].visible + 8);
                         render();
                     });

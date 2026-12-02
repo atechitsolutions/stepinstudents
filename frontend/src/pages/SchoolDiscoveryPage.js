@@ -193,10 +193,10 @@ const earlySchoolListings = [
     const image = verifiedEarlyDetails.image || record.image || fallback;
     const imageLabel = verifiedEarlyDetails.image
         ? verifiedEarlyDetails.photoSource
-            ? "Photo from linked school listing"
-            : "Representative photo - not verified as this school's campus"
+            ? ""
+            : ""
         : record.imageLabel ||
-          (record.image ? "Representative photo - not this institution's campus" : "");
+          (record.image ? "" : "");
     return {
         id: `early|${record.schoolTypeGroup}|${index}|${normalizeName(record.name)}`,
         name: verifiedEarlyDetails.name || record.name,
@@ -648,11 +648,8 @@ export function initSchoolDiscoveryPage() {
         }
         if (button.dataset.schoolAction === "details") {
             const additionalDetails = suppliedSchoolDetailsMarkup(school.providedDetails);
-            const suppliedDetailsNote = school.providedDetails
-                ? ``
-                : "";
             root.querySelector("#sd-details-content").innerHTML =
-                `<img class="sd-details-image" src="${escapeHtml(school.image)}" alt="${escapeHtml(school.imageAvailable ? `${school.name} campus` : "School-matched campus photo unavailable")}" onerror="this.onerror=null;this.src='${escapeHtml(school.imageFallback)}'"><h2 id="sd-details-title">${escapeHtml(school.name)}</h2><p class="sd-details-location">${escapeHtml(school.city)}, ${escapeHtml(school.state)}</p><h3 class="sd-details-overview-heading">Overview</h3><p class="sd-details-overview">${escapeHtml(school.description)}</p><dl class="sd-detail-facts"><div><dt>Board</dt><dd>${escapeHtml(school.board)}</dd></div><div><dt>Day / boarding</dt><dd>${escapeHtml(school.status)}</dd></div><div><dt>School category</dt><dd>${escapeHtml(school.schoolType)}</dd></div>${additionalDetails}</dl>${suppliedDetailsNote}${!school.detailsSource ? `<p class="sd-photo-source sd-photo-missing">School details have not been independently verified.</p>` : ""}<div class="sd-card-actions"><button type="button" class="sd-button sd-button-primary" id="sd-details-enquire">Enquire with this school</button></div>`;
+                `<img class="sd-details-image" src="${escapeHtml(school.image)}" alt="${escapeHtml(school.imageAvailable ? `${school.name} campus` : "School-matched campus photo unavailable")}" onerror="this.onerror=null;this.src='${escapeHtml(school.imageFallback)}'"><h2 id="sd-details-title">${escapeHtml(school.name)}</h2><p class="sd-details-location">${escapeHtml(school.city)}, ${escapeHtml(school.state)}</p><h3 class="sd-details-overview-heading">Overview</h3><p class="sd-details-overview">${escapeHtml(school.description)}</p><dl class="sd-detail-facts"><div><dt>Board</dt><dd>${escapeHtml(school.board)}</dd></div><div><dt>Day / boarding</dt><dd>${escapeHtml(school.status)}</dd></div><div><dt>School category</dt><dd>${escapeHtml(school.schoolType)}</dd></div>${additionalDetails}</dl><div class="sd-card-actions"><button type="button" class="sd-button sd-button-primary" id="sd-details-enquire">Enquire with this school</button></div>`;
             const detailsImage = root.querySelector("#sd-details-content .sd-details-image");
             if (!school.image) detailsImage.remove();
             else
@@ -661,21 +658,6 @@ export function initSchoolDiscoveryPage() {
                     (school.imageAvailable
                         ? `${school.name} photo`
                         : "School-matched campus photo unavailable");
-            if (
-                school.image &&
-                (school.imageLabel || school.imageAttribution || school.imageLicense)
-            ) {
-                const credit = document.createElement("p");
-                credit.className = "sd-photo-source";
-                credit.textContent = [
-                    school.imageLabel,
-                    school.imageAttribution && `Photo: ${school.imageAttribution}`,
-                    school.imageLicense,
-                ]
-                    .filter(Boolean)
-                    .join(" · ");
-                detailsImage.after(credit);
-            }
             root.querySelector("#sd-details-enquire").addEventListener("click", () => {
                 detailsDialog.close();
                 openSchoolEnquiry(school);
