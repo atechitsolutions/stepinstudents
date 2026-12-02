@@ -60,6 +60,8 @@
 .ap-table-action{border-color:rgba(167,122,34,.3);background:rgba(167,122,34,.06);color:#715616}
 .ap-danger-action{border-color:rgba(174,54,47,.24);background:rgba(174,54,47,.045);color:#9e312b}
 .ap-workspace .ap-form input,.ap-workspace .ap-form select{border-color:rgba(34,39,49,.19);background:#fff;color:#20242b}
+.ap-workspace .ap-form input:not([type=checkbox]),.ap-workspace .ap-form select{color:#20242b;-webkit-text-fill-color:#20242b;opacity:1}
+.ap-workspace .ap-form input::placeholder{color:#646a74;-webkit-text-fill-color:#646a74;opacity:1}
 .ap-workspace .ap-is-error,.ap-workspace .is-error{color:#aa312b}
 .ap-workspace.ap-workspace{min-height:calc(100vh - 180px);background:#fff!important;color:#20242b!important}
 .ap-workspace-locked .ap-workspace-panel{opacity:.72}
