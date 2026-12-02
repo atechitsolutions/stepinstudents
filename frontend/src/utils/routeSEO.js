@@ -23,6 +23,16 @@ const ROUTE_SEO = {
         description: "View your referred student leads and recorded commission ledger.",
         indexable: false,
     },
+    "/partner-login": {
+        title: "Partner Login | StepInStudents",
+        description: "Sign in to the StepInStudents admission partner workspace.",
+        indexable: false,
+    },
+    "/partner-dashboard": {
+        title: "Admission Partner Dashboard | StepInStudents",
+        description: "View your student referrals and partner activity.",
+        indexable: false,
+    },
     "/admin/admission-partners": {
         title: "Admission Partner Review | StepInStudents",
         description:

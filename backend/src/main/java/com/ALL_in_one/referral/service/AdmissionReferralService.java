@@ -1,5 +1,7 @@
 package com.ALL_in_one.referral.service;
 
+import com.ALL_in_one.collegecatalog.entity.College;
+import com.ALL_in_one.collegecatalog.repository.CollegeRepository;
 import com.ALL_in_one.entity.User;
 import com.ALL_in_one.referral.dto.*;
 import com.ALL_in_one.referral.entity.*;
@@ -26,6 +28,7 @@ public class AdmissionReferralService {
   private final ReferralCommissionRepository commissions;
   private final ReferralAuditLogRepository auditLogs;
   private final UserRepository users;
+  private final CollegeRepository colleges;
   private final PasswordEncoder passwordEncoder;
   private final EmailNotificationService emailNotifications;
 
@@ -58,12 +61,16 @@ public class AdmissionReferralService {
         throw new ResponseStatusException(
             HttpStatus.CONFLICT, "This referral code cannot accept subpartner requests.");
     }
+    String collegeName = clean(request.collegeName());
+    if (parent == null && collegeName == null)
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Enter the college or university you work with.");
     AdmissionPartner partner = new AdmissionPartner();
     partner.setFullName(request.fullName().trim());
     partner.setEmail(email);
     partner.setPhone(clean(request.phone()));
     partner.setExperience(subpartnerRequest ? "Subpartner" : experience);
-    partner.setCollegeName(parent == null ? clean(request.collegeName()) : parent.getCollegeName());
+    partner.setCollegeName(parent == null ? collegeName : parent.getCollegeName());
     partner.setParent(parent);
     partner.setConsentAt(LocalDateTime.now());
     partners.save(partner);
@@ -113,7 +120,6 @@ public class AdmissionReferralService {
         user = new User();
         user.setFullName(partner.getFullName());
         user.setEmail(accountEmail);
-        user.setPassword(passwordEncoder.encode(initialPassword));
         user.setRole(expectedRole);
         user.setCreatedAt(LocalDateTime.now());
         user = users.save(user);
@@ -129,9 +135,9 @@ public class AdmissionReferralService {
             HttpStatus.CONFLICT,
             "The direct partner is not authorised to manage this subpartner relationship.");
       if (user.getRole().equals("STUDENT")) {
-        user.setPassword(passwordEncoder.encode(initialPassword));
         user.setRole(expectedRole);
       }
+      user.setPassword(passwordEncoder.encode(initialPassword));
       partner.setUser(user);
       partner.setReferralCode(
           partner.getReferralCode() == null ? newCode() : partner.getReferralCode());
@@ -387,6 +393,61 @@ public class AdmissionReferralService {
         "Student referral recorded with consent.");
   }
 
+  @Transactional
+  public Map<String, Object> submitAuthenticatedLead(
+      String username, PartnerReferralRequest request) {
+    AdmissionPartner partner = approvedByEmail(username);
+    String email = request.studentEmail().trim().toLowerCase(Locale.ROOT);
+    if (leads.existsByStudentEmailIgnoreCaseAndPartner_Id(email, partner.getId()))
+      throw new ResponseStatusException(
+          HttpStatus.CONFLICT, "This student is already attributed to this partner.");
+    College college =
+        colleges
+            .findById(request.collegeId())
+            .orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "College not found."));
+    ReferralLead lead = new ReferralLead();
+    lead.setPartner(partner);
+    lead.setCollege(college);
+    lead.setStudentName(request.studentName().trim());
+    lead.setStudentEmail(email);
+    lead.setStudentPhone(request.studentPhone().trim());
+    lead.setInstitutionInterest(college.getName());
+    lead.setCourseInterest(request.course().trim());
+    lead.setConsentGiven(true);
+    lead.setConsentAt(LocalDateTime.now());
+    lead.setAttributionKey(UUID.randomUUID().toString());
+    lead.setStatus("SUBMITTED");
+    leads.save(lead);
+    emailNotifications.enqueue(
+        "Admission student referral",
+        "Partner dashboard",
+        Map.of(
+            "Submission ID",
+            lead.getId(),
+            "Student name",
+            lead.getStudentName(),
+            "Student email",
+            lead.getStudentEmail(),
+            "Phone",
+            lead.getStudentPhone(),
+            "College",
+            college.getName(),
+            "Course",
+            lead.getCourseInterest(),
+            "Partner",
+            partner.getFullName()));
+    audit(
+        "REFERRAL_SUBMITTED",
+        "LEAD",
+        lead.getId(),
+        partner.getEmail(),
+        "Student consent recorded; partner dashboard referral.");
+    Map<String, Object> response = leadView(lead);
+    response.put("message", "Student referral submitted successfully.");
+    return response;
+  }
+
   @Transactional(readOnly = true)
   public Map<String, Object> validateCode(String code) {
     AdmissionPartner partner =
@@ -407,7 +468,8 @@ public class AdmissionReferralService {
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Referral lead not found."));
     String current = lead.getStatus(), next = request.status();
     boolean allowed =
-        "REFERRED".equals(current) && Set.of("IN_REVIEW", "WITHDRAWN").contains(next)
+        Set.of("REFERRED", "SUBMITTED").contains(current)
+                && Set.of("IN_REVIEW", "WITHDRAWN").contains(next)
             || "IN_REVIEW".equals(current)
                 && Set.of("ADMISSION_CONFIRMED", "WITHDRAWN").contains(next);
     if (!allowed)
@@ -636,6 +698,11 @@ public class AdmissionReferralService {
     row.put("studentEmail", l.getStudentEmail());
     row.put("studentPhone", l.getStudentPhone());
     row.put("institutionInterest", l.getInstitutionInterest());
+    row.put("collegeId", l.getCollege() == null ? null : l.getCollege().getId());
+    row.put(
+        "collegeName",
+        l.getCollege() == null ? l.getInstitutionInterest() : l.getCollege().getName());
+    row.put("collegeCity", l.getCollege() == null ? null : l.getCollege().getCity());
     row.put("courseInterest", l.getCourseInterest());
     row.put("status", l.getStatus());
     row.put("createdAt", l.getCreatedAt());

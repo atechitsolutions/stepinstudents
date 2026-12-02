@@ -1,5 +1,6 @@
 package com.ALL_in_one.referral.entity;
 
+import com.ALL_in_one.collegecatalog.entity.College;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -26,6 +27,10 @@ public class ReferralLead {
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "partner_id", nullable = false)
   private AdmissionPartner partner;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "college_id")
+  private College college;
 
   @Column(name = "student_name", nullable = false, length = 120)
   private String studentName;

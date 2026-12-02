@@ -2,16 +2,18 @@ import { API_BASE_URL } from "../config/api.js";
 import { getToken } from "./authService.js";
 
 async function request(path, options = {}) {
-    const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-    const token = getToken();
+    const { partnerSession = false, ...fetchOptions } = options;
+    const headers = { "Content-Type": "application/json", ...(fetchOptions.headers || {}) };
+    const token = partnerSession ? null : getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     let response;
     try {
         response = await fetch(`${API_BASE_URL}/api${path}`, {
-            ...options,
+            ...fetchOptions,
             headers,
+            credentials: "include",
             signal: controller.signal,
         });
     } catch (cause) {
@@ -42,7 +44,26 @@ async function request(path, options = {}) {
 
 export const submitPartnerInterest = (data) =>
     request("/admission-partners/register", { method: "POST", body: JSON.stringify(data) });
-export const getAdmissionPartnerDashboard = () => request("/admission-partners/me");
+export const registerPartner = (data) =>
+    request("/partners/register", { method: "POST", body: JSON.stringify(data) });
+export const loginPartner = (data) =>
+    request("/partners/login", {
+        method: "POST",
+        body: JSON.stringify(data),
+        partnerSession: true,
+    });
+export const logoutPartner = () => request("/partners/logout", { method: "POST", partnerSession: true });
+export const getAdmissionPartnerDashboard = () =>
+    request("/admission-partners/me", { partnerSession: true });
+export const submitAuthenticatedPartnerReferral = (data) =>
+    request("/referrals", {
+        method: "POST",
+        body: JSON.stringify(data),
+        partnerSession: true,
+    });
+export const getRecommendedColleges = () => request("/colleges/recommended");
+export const searchColleges = (query = "", page = 0, size = 12) =>
+    request(`/colleges?query=${encodeURIComponent(query)}&page=${page}&size=${size}`);
 export const submitPartnerReferral = (code, data) =>
     request(`/admission-partners/referrals?code=${encodeURIComponent(code)}`, {
         method: "POST",

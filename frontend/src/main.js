@@ -109,6 +109,7 @@ import { initCollegeDiscoveryPage } from "./pages/CollegeDiscoveryPage.js";
 import { initHomeCollegeDetails } from "./components/home/TopUGPGCollegesSection.js";
 import { initAdmissionPartnersPage } from "./pages/AdmissionPartnersPage.js";
 import { initAdmissionPartnerDashboardPage } from "./pages/AdmissionPartnerDashboardPage.js";
+import { initPartnerLoginPage } from "./pages/PartnerLoginPage.js";
 import { initAdmissionPartnerAdminPage } from "./pages/AdmissionPartnerAdminPage.js";
 
 // Bind at document level so Explore actions still work when the college carousel
@@ -379,6 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCollegeEnquiryPage();
     initAdmissionPartnersPage();
     initAdmissionPartnerDashboardPage();
+    initPartnerLoginPage();
     initAdmissionPartnerAdminPage();
 
     if (document.querySelector("#community-page")) {

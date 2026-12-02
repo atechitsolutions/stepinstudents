@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class AdmissionReferralController {
   private final AdmissionReferralService service;
 
-  @PostMapping("/api/admission-partners/register")
+  @PostMapping({"/api/admission-partners/register", "/api/partners/register"})
   @ResponseStatus(HttpStatus.CREATED)
   public Map<String, Object> register(@Valid @RequestBody PartnerInterestRequest request) {
     return service.register(request);
@@ -32,6 +32,14 @@ public class AdmissionReferralController {
   public Map<String, Object> referral(
       @RequestParam String code, @Valid @RequestBody ReferralLeadRequest request) {
     return service.submitLead(code, request);
+  }
+
+  @PostMapping("/api/referrals")
+  @PreAuthorize("hasAnyRole('DIRECT_PARTNER','SUBPARTNER')")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Map<String, Object> authenticatedReferral(
+      @Valid @RequestBody PartnerReferralRequest request, Authentication auth) {
+    return service.submitAuthenticatedLead(auth.getName(), request);
   }
 
   @GetMapping("/api/admission-partners/me")

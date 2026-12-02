@@ -1,10 +1,11 @@
 import "../assets/css/admission-partners.css";
 import "../assets/css/admission-partner-light.css";
 import {
-    submitPartnerInterest,
+    registerPartner,
     submitPartnerReferral,
     validatePartnerReferralCode,
 } from "../services/admissionPartnerService.js";
+import { CollegeSearch, initCollegeSearch } from "../components/CollegeSearch.js";
 
 const escapeHtml = (value) =>
     String(value ?? "").replace(
@@ -29,9 +30,13 @@ export default function AdmissionPartnersPage() {
                     <p class="ap-eyebrow">StepInStudents · ADMISSION REFERRAL NETWORK</p>
                     <h1 id="ap-title">Connect ambition<br><em>with opportunity.</em></h1>
                     <p class="ap-lede">Help prospective students discover education pathways that fit their goals. Make introductions with care, with clear attribution and transparent terms.</p>
+                    <div class="ap-hero-search">
+                        <p class="ap-eyebrow">FIND A COLLEGE TO WORK WITH</p>
+                        ${CollegeSearch({ name: "heroCollegeSearch", label: "Search colleges and universities" })}
+                    </div>
                     <div class="ap-actions">
                         <a class="ap-button ap-button-primary" href="#partner-interest">Register as a partner <span aria-hidden="true">↗</span></a>
-                        <button class="ap-button ap-button-secondary" type="button" data-open-login>Partner login </button>
+                        <a class="ap-button ap-button-secondary" href="/partner-login">Login</a>
                         <a class="ap-button ap-button-secondary" href="#how-it-works">How it works</a>
                     </div>
                     <p class="ap-note">Applications are reviewed individually. Registration does not guarantee approval or earnings.</p>
@@ -59,13 +64,13 @@ export default function AdmissionPartnersPage() {
             <section class="ap-interest" id="partner-interest" aria-labelledby="ap-interest-title">
                 <div class="ap-interest-copy"><p class="ap-eyebrow">SIMPLE PARTNER REGISTRATION</p><h2 id="ap-interest-title">Know a college? Join as a partner.</h2><p>Tell us who you are and which college you work with. If you are applying as a subpartner, select Subpartner and enter your super partner’s referral code. Subpartner requests may take 24 to 48 hours to review. Once approved, sign in with your registered email and the first 4 digits of your phone number as the password.</p><div class="ap-interest-aside"><span aria-hidden="true">✦</span><p>Partners work independently or manage an approved partner team. Subpartners join through an approved super partner.</p></div></div>
                 <form class="ap-form" id="ap-interest-form">
-                    <label>Full name<input name="name" autocomplete="name" maxlength="120" required></label>
-                    <label>Email address<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
-                    <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" minlength="4" required></label>
-                    <label id="ap-college-field">College you work with<input name="collegeName" maxlength="180" required placeholder="College or institution name"></label>
-                    <label>How would you describe your work?<select name="experience" required><option value="" selected disabled>Select one</option><option>Education consultant</option><option>Community or local representative</option><option>Freelancer</option><option>Student or alumni network</option><option>Other</option><option value="Subpartner">Subpartner</option></select></label>
-                    <label id="ap-parent-referral-field" class="ap-full-field" hidden>Your super partner’s referral code<input name="parentReferralCode" maxlength="32" autocomplete="off" placeholder="Enter your super partner’s referral code"></label>
-                    <label class="ap-consent"><input type="checkbox" name="consent" required><span>I agree that StepInStudents may contact me about this partner enquiry. I have read the <a href="/privacy-policy">privacy information</a>.</span></label>
+                    <label>Full name<input name="name" autocomplete="name" maxlength="120" required><small class="ap-inline-error" data-error-for="name"></small></label>
+                    <label>Email address<input name="email" type="email" autocomplete="email" maxlength="180" required><small class="ap-inline-error" data-error-for="email"></small></label>
+                    <label>Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" minlength="10" pattern="[0-9]{10}" required aria-describedby="ap-phone-help"><small id="ap-phone-help" class="ap-field-help">Enter your 10-digit phone number.</small><small class="ap-inline-error" data-error-for="phone"></small></label>
+                    <div id="ap-college-field" class="ap-field-group"><span class="ap-field-label">Institution Name</span>${CollegeSearch({ name: "collegeName", label: "Institution Name", placeholder: "Search by institution name, city, or state", required: true, allowCustom: true })}<small class="ap-field-help">Focus the search to see recommendations, or choose View all colleges to browse the full list.</small><small class="ap-inline-error" data-error-for="collegeName"></small></div>
+                    <label>How would you describe your work?<select name="experience" required><option value="" selected disabled>Select one</option><option>Education consultant</option><option>Community or local representative</option><option>Freelancer</option><option>Student or alumni network</option><option>Other</option><option value="Subpartner">Subpartner</option></select><small class="ap-inline-error" data-error-for="experience"></small></label>
+                    <label id="ap-parent-referral-field" class="ap-full-field" hidden>Your super partner’s referral code<input name="parentReferralCode" maxlength="32" autocomplete="off" placeholder="Enter your super partner’s referral code"><small class="ap-inline-error" data-error-for="parentReferralCode"></small></label>
+                    <label class="ap-consent"><input type="checkbox" name="consent" required><span>I agree that StepInStudents may contact me about this partner enquiry. I have read the <a href="/privacy-policy">privacy information</a>.</span><small class="ap-inline-error" data-error-for="consent"></small></label>
                     <button class="ap-button ap-button-primary" type="submit">Send registration <span aria-hidden="true">↗</span></button>
                     <p class="ap-form-status" id="ap-form-status" role="status" aria-live="polite"></p>
                 </form>
@@ -75,6 +80,7 @@ export default function AdmissionPartnersPage() {
 }
 
 export function initAdmissionPartnersPage() {
+    initCollegeSearch();
     const studentForm = document.querySelector("#ap-student-referral-form");
     if (studentForm) {
         const code = new URLSearchParams(window.location.search).get("ref") || "";
@@ -122,9 +128,40 @@ export function initAdmissionPartnersPage() {
     };
     experience.addEventListener("change", syncExperienceFields);
     syncExperienceFields();
+    form.addEventListener("input", (event) => {
+        const error = form.querySelector(`[data-error-for="${event.target.name}"]`);
+        if (error) error.textContent = "";
+    });
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (!form.reportValidity()) return;
+        const errors = {
+            name: form.elements.name.value.trim() ? "" : "Enter your full name.",
+            email: !form.elements.email.value.trim()
+                ? "Enter your email address."
+                : form.elements.email.validity.typeMismatch
+                  ? "Enter a valid email address."
+                  : "",
+            phone: /^\d{10}$/.test(form.elements.phone.value.trim())
+                ? ""
+                : "Enter a valid 10-digit phone number.",
+            collegeName:
+                !experience.value || experience.value !== "Subpartner"
+                    ? form.elements.collegeName.value.trim()
+                        ? ""
+                        : "Choose a college or enter its name."
+                    : "",
+            parentReferralCode:
+                experience.value === "Subpartner" && !parentReferralInput.value.trim()
+                    ? "Enter your super partner referral code."
+                    : "",
+            experience: experience.value ? "" : "Choose how you describe your work.",
+            consent: form.elements.consent.checked ? "" : "Please agree before sending your request.",
+        };
+        Object.entries(errors).forEach(([name, message]) => {
+            const error = form.querySelector(`[data-error-for="${name}"]`);
+            if (error) error.textContent = message;
+        });
+        if (Object.values(errors).some(Boolean) || !form.reportValidity()) return;
         const values = Object.fromEntries(new FormData(form));
         const status = document.querySelector("#ap-form-status");
         const button = form.querySelector("button[type=submit]");
@@ -133,7 +170,7 @@ export function initAdmissionPartnersPage() {
         status.classList.remove("is-error");
         try {
             const isSubpartner = values.experience === "Subpartner";
-            const result = await submitPartnerInterest({
+            const result = await registerPartner({
                 fullName: values.name,
                 email: values.email,
                 phone: values.phone,
@@ -144,7 +181,8 @@ export function initAdmissionPartnersPage() {
             });
             form.reset();
             syncExperienceFields();
-            status.textContent = result.message || "Your enquiry has been submitted for review.";
+            form.querySelectorAll(".ap-inline-error").forEach((error) => (error.textContent = ""));
+            status.innerHTML = `${escapeHtml(result.message || "Your enquiry has been submitted for review.")} <a href="/partner-login">Login</a>`;
         } catch (error) {
             status.textContent =
                 error.message || "We could not submit the enquiry. Please try again.";

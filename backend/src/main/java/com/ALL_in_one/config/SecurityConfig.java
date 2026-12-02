@@ -45,6 +45,11 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**")
                 .permitAll()
                 .requestMatchers(
+                    "/api/partners/login", "/api/partners/register", "/api/partners/logout")
+                .permitAll()
+                .requestMatchers("/api/partners/**", "/api/referrals", "/api/referrals/**")
+                .hasAnyRole("DIRECT_PARTNER", "SUBPARTNER")
+                .requestMatchers(
                     "/api/admission-partners/register", "/api/admission-partners/referrals/**")
                 .permitAll()
                 .requestMatchers("/api/admin/admission-partners/**")

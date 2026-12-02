@@ -1,8 +1,9 @@
-import { getCurrentUser, getToken } from "../services/authService.js";
 import {
     getAdmissionPartnerDashboard,
-    submitPartnerReferral,
+    submitAuthenticatedPartnerReferral,
+    logoutPartner,
 } from "../services/admissionPartnerService.js";
+import { CollegeSearch, getCollegeSelection, initCollegeSearch } from "../components/CollegeSearch.js";
 import "../assets/css/admission-partners.css";
 import "../assets/css/admission-partner-workspace.css";
 import "../assets/css/admission-partner-light.css";
@@ -15,13 +16,11 @@ const money = (v) =>
     new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(v || 0));
 
 export default function AdmissionPartnerDashboardPage() {
-    const user = getCurrentUser() || { fullName: "Partner", email: "" };
-    if (!getToken())
-        return `<main class="ap-workspace"><section class="ap-workspace-panel ap-access-panel"><p class="ap-eyebrow">STEPINSTUDENTS · PARTNER WORKSPACE</p><h1>Sign in to your partner account</h1><p>Use the StepInStudents account linked to your approved partner application.</p><div class="ap-actions"><button class="ap-button ap-button-primary" type="button" data-open-login>Sign in <span aria-hidden="true">↗</span></button><a class="ap-button ap-button-secondary" href="/admission-partners">Partner information</a></div></section></main>`;
-    return `<main class="ap-workspace" id="ap-partner-workspace"><header class="ap-workspace-head"><div><p class="ap-eyebrow">StepInStudents · PARTNER WORKSPACE</p><h1>Good to see you, ${safe(user.fullName || user.email)}</h1><p>Your referrals and recorded commission activity.</p></div><div class="ap-code-card"><span>Your referral code</span><strong id="ap-referral-code">Loading…</strong><button type="button" id="ap-copy-link">Copy referral link</button></div></header><nav class="ap-dashboard-nav" aria-label="Partner dashboard sections"><a href="#ap-overview">Overview</a><a href="#ap-wallet">Wallet</a><a href="#ap-network-chart">Admission chart</a><a href="#ap-referral-form">Submit a referral</a><a href="#ap-leads-body">Referral activity</a><a href="#ap-ledger-body">Commission ledger</a><a href="#ap-subpartners-body">Subpartners</a></nav><p id="ap-dashboard-status" class="ap-form-status" role="status"></p><section id="ap-overview" class="ap-kpi-grid" aria-label="Partner overview"><article><span>Total referrals (you)</span><strong id="ap-kpi-referrals">—</strong></article><article><span>In review (you)</span><strong id="ap-kpi-review">—</strong></article><article><span>Confirmed admissions (you)</span><strong id="ap-kpi-admissions">—</strong></article><article><span>Network admissions</span><strong id="ap-kpi-network-admissions">—</strong></article><article><span>Approved subpartners</span><strong id="ap-kpi-subpartners">—</strong></article></section><section id="ap-wallet" class="ap-workspace-panel ap-wallet-panel"><div><p class="ap-eyebrow">PARTNER WALLET</p><h2>Your earnings</h2><p class="ap-workspace-muted">Wallet amounts update when admissions are confirmed and commission records are reconciled by StepInStudents.</p></div><div class="ap-wallet-balances"><article><span>Available to pay</span><strong id="ap-wallet-payable">—</strong></article><article><span>Pending remittance</span><strong id="ap-wallet-pending">—</strong></article><article><span>Total recorded earnings</span><strong id="ap-wallet-total">—</strong></article></div><p class="ap-wallet-note">Commission shares are set by your partner agreement. Confirmed admission counts do not create a wallet credit until an eligible institutional commission is recorded.</p></section><section id="ap-network-chart" class="ap-workspace-panel"><div class="ap-chart-heading"><div><p class="ap-eyebrow">ADMISSIONS AT A GLANCE</p><h2>Your network activity</h2></div><span id="ap-live-indicator" class="ap-live-indicator">● Live updates every 20 seconds</span></div><div id="ap-admission-chart" class="ap-admission-chart" role="img" aria-label="Confirmed admissions by partner"><p>Loading admission activity…</p></div></section><section class="ap-workspace-grid"><article class="ap-workspace-panel"><div class="ap-panel-title"><div><p class="ap-eyebrow">Student referrals</p><h2>Refer a student</h2></div></div><p class="ap-workspace-muted">Get the student's permission first. Schools decide who gets admitted.</p><form id="ap-referral-form" class="ap-form"><label>Student's name<input name="studentName" maxlength="120" required></label><label>Student's email<input name="studentEmail" type="email" maxlength="180" required></label><label>Phone number<input name="studentPhone" type="tel" maxlength="40"></label><label class="ap-full-field">Course they want to study<input name="courseInterest" maxlength="160"></label><label class="ap-consent ap-full-field"><input type="checkbox" name="consent" required><span>I have the student's permission to share their details and contact them about courses.</span></label><button class="ap-button ap-button-primary" type="submit">Submit referral <span aria-hidden="true">↗</span></button><p class="ap-form-status ap-full-field" id="ap-referral-status" role="status"></p></form></article></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">ATTRIBUTED REFERRALS</p><h2>Referral activity</h2><div class="ap-table-wrap"><table><thead><tr><th>Student</th><th>Institution / course</th><th>Status</th><th>Received</th></tr></thead><tbody id="ap-leads-body"><tr><td colspan="4">Loading referrals…</td></tr></tbody></table></div></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">FINANCIAL RECORD</p><h2>Commission ledger</h2><p class="ap-workspace-muted">Amounts are recorded only after an administrator documents an eligible institutional commission. Payable balances require remittance reconciliation.</p><div id="ap-payable" class="ap-ledger-total">Recorded payable: —</div><div class="ap-table-wrap"><table><thead><tr><th>Reference</th><th>Your share</th><th>Status</th></tr></thead><tbody id="ap-ledger-body"><tr><td colspan="3">Loading ledger…</td></tr></tbody></table></div></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">APPROVAL STATUS</p><h2>Subpartners</h2><div class="ap-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th></tr></thead><tbody id="ap-subpartners-body"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section></main>`;
+    return `<main class="ap-workspace" id="ap-partner-workspace"><header class="ap-workspace-head"><div><p class="ap-eyebrow">StepInStudents · PARTNER WORKSPACE</p><h1 id="ap-welcome">Good to see you, Partner</h1><p>Your referrals and recorded commission activity.</p></div><div class="ap-code-card"><span>Your referral code</span><strong id="ap-referral-code">Loading…</strong><button type="button" id="ap-copy-link">Copy referral link</button></div><button type="button" id="ap-partner-logout" class="ap-button ap-button-secondary">Logout</button></header><nav class="ap-dashboard-nav" aria-label="Partner dashboard sections"><a href="#ap-overview">Overview</a><a href="#ap-wallet">Wallet</a><a href="#ap-network-chart">Admission chart</a><a href="#ap-referral-form">Submit a referral</a><a href="#ap-leads-body">My referrals</a><a href="#ap-ledger-body">Commission ledger</a><a href="#ap-subpartners-body">Subpartners</a></nav><p id="ap-dashboard-status" class="ap-form-status" role="status"></p><section id="ap-overview" class="ap-kpi-grid" aria-label="Partner overview"><article><span>Total referrals (you)</span><strong id="ap-kpi-referrals">—</strong></article><article><span>In review (you)</span><strong id="ap-kpi-review">—</strong></article><article><span>Confirmed admissions (you)</span><strong id="ap-kpi-admissions">—</strong></article><article><span>Network admissions</span><strong id="ap-kpi-network-admissions">—</strong></article><article><span>Approved subpartners</span><strong id="ap-kpi-subpartners">—</strong></article></section><section id="ap-wallet" class="ap-workspace-panel ap-wallet-panel"><div><p class="ap-eyebrow">PARTNER WALLET</p><h2>Your earnings</h2><p class="ap-workspace-muted">Wallet amounts update when admissions are confirmed and commission records are reconciled by StepInStudents.</p></div><div class="ap-wallet-balances"><article><span>Available to pay</span><strong id="ap-wallet-payable">—</strong></article><article><span>Pending remittance</span><strong id="ap-wallet-pending">—</strong></article><article><span>Total recorded earnings</span><strong id="ap-wallet-total">—</strong></article></div><p class="ap-wallet-note">Commission shares are set by your partner agreement. Confirmed admission counts do not create a wallet credit until an eligible institutional commission is recorded.</p></section><section id="ap-network-chart" class="ap-workspace-panel"><div class="ap-chart-heading"><div><p class="ap-eyebrow">ADMISSIONS AT A GLANCE</p><h2>Your network activity</h2></div><span id="ap-live-indicator" class="ap-live-indicator">● Live updates every 20 seconds</span></div><div id="ap-admission-chart" class="ap-admission-chart" role="img" aria-label="Confirmed admissions by partner"><p>Loading admission activity…</p></div></section><section class="ap-workspace-grid"><article class="ap-workspace-panel"><div class="ap-panel-title"><div><p class="ap-eyebrow">Student referrals</p><h2>Refer a student</h2></div></div><p class="ap-workspace-muted">Get the student's permission first. Schools decide who gets admitted.</p><form id="ap-referral-form" class="ap-form"><label>Student's name<input name="studentName" maxlength="120" required><small class="ap-inline-error" data-error-for="studentName"></small></label><label>Student's email<input name="studentEmail" type="email" maxlength="180" required><small class="ap-inline-error" data-error-for="studentEmail"></small></label><label>Phone number<input name="studentPhone" type="tel" inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}" required><small class="ap-inline-error" data-error-for="studentPhone"></small></label><label>Course they want to study<input name="courseInterest" list="ap-course-suggestions" maxlength="160" required><datalist id="ap-course-suggestions"><option value="Bachelor of Business Administration (BBA)"><option value="Bachelor of Technology (B.Tech)"><option value="Bachelor of Computer Applications (BCA)"><option value="Bachelor of Commerce (B.Com)"><option value="Master of Business Administration (MBA)"><option value="Master of Computer Applications (MCA)"><option value="Master of Technology (M.Tech)"><option value="Bachelor of Arts (BA)"></datalist><small class="ap-inline-error" data-error-for="courseInterest"></small></label><div class="ap-field-group"><span class="ap-field-label">College / University</span>${CollegeSearch({ name: "collegeSearch", label: "College or university", placeholder: "Search colleges and universities", required: true })}<small class="ap-inline-error" data-college-error></small></div><label class="ap-consent ap-full-field"><input type="checkbox" name="consent" required><span>I have the student's permission to share their details and contact them about courses.</span></label><button class="ap-button ap-button-primary" type="submit" disabled>Submit referral <span aria-hidden="true">↗</span></button><p class="ap-form-status ap-full-field" id="ap-referral-status" role="status" aria-live="polite"></p></form></article></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">ATTRIBUTED REFERRALS</p><h2>My referrals</h2><div class="ap-table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>College</th><th>Date</th><th>Status</th></tr></thead><tbody id="ap-leads-body"><tr><td colspan="5">Loading referrals…</td></tr></tbody></table></div></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">FINANCIAL RECORD</p><h2>Commission ledger</h2><p class="ap-workspace-muted">Amounts are recorded only after an administrator documents an eligible institutional commission. Payable balances require remittance reconciliation.</p><div id="ap-payable" class="ap-ledger-total">Recorded payable: —</div><div class="ap-table-wrap"><table><thead><tr><th>Reference</th><th>Your share</th><th>Status</th></tr></thead><tbody id="ap-ledger-body"><tr><td colspan="3">Loading ledger…</td></tr></tbody></table></div></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">APPROVAL STATUS</p><h2>Subpartners</h2><div class="ap-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th></tr></thead><tbody id="ap-subpartners-body"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section></main>`;
 }
 
 export function initAdmissionPartnerDashboardPage() {
+    initCollegeSearch();
     const root = document.querySelector("#ap-partner-workspace");
     if (!root) return;
     const status = document.querySelector("#ap-dashboard-status");
@@ -56,6 +55,8 @@ export function initAdmissionPartnerDashboardPage() {
         try {
             const d = await getAdmissionPartnerDashboard();
             referralCode = d.referralCode || "";
+            document.querySelector("#ap-welcome").textContent =
+                `Good to see you, ${d.name || "Partner"}`;
             document.querySelector("#ap-referral-code").textContent =
                 referralCode || "Not assigned";
             const isSuper = d.role === "SUPER_PARTNER";
@@ -91,10 +92,10 @@ export function initAdmissionPartnerDashboardPage() {
                 ? d.leads
                       .map(
                           (l) =>
-                              `<tr><td>${safe(l.studentName)}</td><td>${safe(l.institutionInterest)}<small>${safe(l.courseInterest)}</small></td><td>${safe(l.status)}</td><td>${safe(new Date(l.createdAt).toLocaleDateString())}</td></tr>`,
+                              `<tr><td>${safe(l.studentName)}</td><td>${safe(l.courseInterest)}</td><td>${safe(l.collegeName || l.institutionInterest)}${l.collegeCity ? `<small>${safe(l.collegeCity)}</small>` : ""}</td><td>${safe(new Date(l.createdAt).toLocaleDateString())}</td><td>${safe(l.status)}</td></tr>`,
                       )
                       .join("")
-                : `<tr><td colspan="4">No student referrals have been submitted.</td></tr>`;
+                : `<tr><td colspan="5">No student referrals have been submitted.</td></tr>`;
             document.querySelector("#ap-ledger-body").innerHTML = d.ledger.length
                 ? d.ledger
                       .map(
@@ -116,24 +117,24 @@ export function initAdmissionPartnerDashboardPage() {
         } catch (e) {
             const denied = e.status === 401 || e.status === 403;
             status.textContent = denied
-                ? "This account is not yet approved for " +
-                  "the partner workspace. Submit your " +
-                  "interest or contact a StepInStudents " +
-                  "administrator if you have already been " +
-                  "approved."
+                ? "Sign in with an approved partner account to access this workspace."
                 : e.message;
             status.classList.add("is-error");
             document.querySelector("#ap-leads-body").innerHTML =
-                `<tr><td colspan="4">${safe(e.message)}</td></tr>`;
+                `<tr><td colspan="5">${safe(e.message)}</td></tr>`;
             document.querySelector("#ap-ledger-body").innerHTML =
                 `<tr><td colspan="3">${safe(e.message)}</td></tr>`;
             document.querySelector("#ap-subpartners-body").innerHTML =
                 `<tr><td colspan="3">${safe(e.message)}</td></tr>`;
             if (denied) {
-                status.insertAdjacentHTML(
-                    "beforeend",
-                    ' <a href="/admission-partners">Partner information</a>',
-                );
+                const loginLink = document.createElement("a");
+                loginLink.href = "/partner-login";
+                loginLink.textContent = " Login";
+                status.append(loginLink);
+                const infoLink = document.createElement("a");
+                infoLink.href = "/admission-partners";
+                infoLink.textContent = " · Partner information";
+                status.append(infoLink);
                 root.classList.add("ap-workspace-locked");
                 root.querySelectorAll("form input,form select,form button,#ap-copy-link").forEach(
                     (control) => (control.disabled = true),
@@ -169,28 +170,85 @@ export function initAdmissionPartnerDashboardPage() {
             status.textContent = url;
         }
     });
-    document.querySelector("#ap-referral-form").addEventListener("submit", async (e) => {
+    const referralForm = document.querySelector("#ap-referral-form");
+    const consentInput = referralForm.elements.consent;
+    const referralButton = referralForm.querySelector('button[type="submit"]');
+    consentInput.addEventListener("change", () => {
+        referralButton.disabled = !consentInput.checked;
+    });
+    referralForm.addEventListener("input", (event) => {
+        const error = referralForm.querySelector(`[data-error-for="${event.target.name}"]`);
+        if (error) error.textContent = "";
+        if (event.target.closest("[data-college-search]")) {
+            referralForm.querySelector("[data-college-error]").textContent = "";
+        }
+    });
+    document.querySelector("#ap-partner-logout").addEventListener("click", async () => {
+        try {
+            await logoutPartner();
+        } finally {
+            window.location.assign("/partner-login");
+        }
+    });
+    referralForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const f = e.currentTarget,
             s = document.querySelector("#ap-referral-status"),
             b = f.querySelector("button");
-        if (!referralCode) {
-            s.textContent = "Your account does not have an active referral code.";
+        const selectedCollege = getCollegeSelection(f.querySelector("[data-college-search]"));
+        if (!selectedCollege?.id) {
+            s.textContent = "Choose a college from the suggestions or View all colleges.";
+            f.querySelector("[data-college-error]").textContent =
+                "Choose a college from the list.";
+            f.querySelector('[data-college-search] input').focus();
             return;
         }
+        const errors = {
+            studentName: f.elements.studentName.value.trim() ? "" : "Enter the student's name.",
+            studentEmail: !f.elements.studentEmail.value.trim()
+                ? "Enter the student's email."
+                : f.elements.studentEmail.validity.typeMismatch
+                  ? "Enter a valid email address."
+                  : "",
+            studentPhone: /^\d{10}$/.test(f.elements.studentPhone.value.trim())
+                ? ""
+                : "Enter a valid 10-digit phone number.",
+            courseInterest: f.elements.courseInterest.value.trim()
+                ? ""
+                : "Enter a course or choose a suggestion.",
+        };
+        Object.entries(errors).forEach(([name, message]) => {
+            const error = f.querySelector(`[data-error-for="${name}"]`);
+            if (error) error.textContent = message;
+        });
+        if (Object.values(errors).some(Boolean) || !f.reportValidity()) return;
+        f.querySelector("[data-college-error]").textContent = "";
         b.disabled = true;
         s.textContent = "Submitting referral…";
+        s.classList.remove("is-error", "is-success");
         try {
             const v = Object.fromEntries(new FormData(f));
-            const result = await submitPartnerReferral(referralCode, { ...v, consent: true });
+            const result = await submitAuthenticatedPartnerReferral({
+                studentName: v.studentName.trim(),
+                studentEmail: v.studentEmail.trim(),
+                studentPhone: v.studentPhone.trim(),
+                course: v.courseInterest.trim(),
+                collegeId: Number(selectedCollege.id),
+                consent: true,
+            });
             s.textContent = result.message;
+            s.classList.add("is-success");
             f.reset();
+            const collegeSearch = f.querySelector("[data-college-search]");
+            delete collegeSearch.dataset.selectedCollege;
+            delete collegeSearch.dataset.selectedCollegeId;
+            f.querySelectorAll(".ap-inline-error").forEach((error) => (error.textContent = ""));
             load();
         } catch (err) {
             s.textContent = err.message;
             s.classList.add("is-error");
         } finally {
-            b.disabled = false;
+            b.disabled = !consentInput.checked;
         }
     });
 }

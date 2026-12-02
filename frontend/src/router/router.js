@@ -29,6 +29,7 @@ import { AdminSchoolEnquiriesPage } from "../pages/AdminSchoolEnquiriesPage.js";
 import AdmissionPartnersPage from "../pages/AdmissionPartnersPage.js";
 import AdmissionPartnerDashboardPage from "../pages/AdmissionPartnerDashboardPage.js";
 import AdmissionPartnerAdminPage from "../pages/AdmissionPartnerAdminPage.js";
+import PartnerLoginPage from "../pages/PartnerLoginPage.js";
 
 export function Router() {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -75,6 +76,11 @@ export function Router() {
                 pageContent = `${Header()}${Navbar()}${AdmissionPartnersPage()}${FooterSection()}`;
                 break;
 
+            case "/partner-login":
+                pageContent = `${Header()}${Navbar()}${PartnerLoginPage()}${FooterSection()}`;
+                break;
+
+            case "/partner-dashboard":
             case "/admission-partners/dashboard":
                 pageContent = `${Header()}${Navbar()}${AdmissionPartnerDashboardPage()}`;
                 break;

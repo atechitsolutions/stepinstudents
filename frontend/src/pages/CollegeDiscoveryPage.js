@@ -14,6 +14,21 @@ const collegeLevelByName = new Map(
         .filter((college) => college.level === "UG" || college.level === "PG")
         .map((college) => [college.name, college.level]),
 );
+const homeUgOrderByName = new Map(
+    domesticCollegeDirectory
+        .filter((college) => college.level === "UG")
+        .map((college, index) => [college.name.trim().toLocaleLowerCase(), index]),
+);
+const orderCollegeListings = (colleges, level) =>
+    level === "UG"
+        ? [...colleges].sort((a, b) => {
+              const aName = String(a.name || "").trim().toLocaleLowerCase();
+              const bName = String(b.name || "").trim().toLocaleLowerCase();
+              const aOrder = homeUgOrderByName.get(aName) ?? Number.MAX_SAFE_INTEGER;
+              const bOrder = homeUgOrderByName.get(bName) ?? Number.MAX_SAFE_INTEGER;
+              return aOrder - bOrder || aName.localeCompare(bName);
+          })
+        : colleges;
 const indianStatesAndTerritories = [
     "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
     "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh",
@@ -225,7 +240,7 @@ function bindDirectory(root) {
     };
     const apply = () => {
         const f = params();
-        const list = colleges.filter((c) => {
+        const filteredColleges = colleges.filter((c) => {
             if (!isPhysicalInstitution(c)) return false;
             const site = facts(c);
             const hay = [
@@ -255,6 +270,7 @@ function bindDirectory(root) {
                 (!f.ownership || ownerText.includes(f.ownership))
             );
         });
+        const list = orderCollegeListings(filteredColleges, level);
         const pages = Math.max(1, Math.ceil(list.length / pageSize));
         page = Math.min(page, pages);
         count.textContent = `${list.length} ${list.length === 1 ? "institution" : "institutions"} found`;
@@ -635,12 +651,10 @@ export function initCollegeDiscoveryPage() {
                 const homeLists = {};
                 const draw = (container, level) => {
                     if (!container) return;
-                    const matches = colleges.filter((c) => {
-                        return (
-                            isPhysicalInstitution(c) &&
-                            collegeLevel(c) === level
-                        );
-                    });
+                    const levelColleges = colleges.filter(
+                        (c) => isPhysicalInstitution(c) && collegeLevel(c) === level,
+                    );
+                    const matches = orderCollegeListings(levelColleges, level);
                     const initialVisible = Math.min(matches.length, level === "UG" ? 8 : 6);
                     homeLists[level] = { container, matches, initialVisible, visible: initialVisible };
                     const more = document.querySelector(
