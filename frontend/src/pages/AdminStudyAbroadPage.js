@@ -7,6 +7,10 @@ import {
     updateInstitution,
 } from "../services/studyAbroadService.js";
 
+const institutionPageSize = 4;
+let visibleInstitutionCount = institutionPageSize;
+let adminInstitutions = [];
+
 function value(id) {
     return document.getElementById(id)?.value.trim() || "";
 }
@@ -88,6 +92,32 @@ function createFormData() {
     };
 }
 
+function filteredAdminInstitutions() {
+    const query =
+        document
+            .querySelector("[data-admin-study-abroad-search]")
+            ?.value.trim()
+            .toLocaleLowerCase() || "";
+
+    return adminInstitutions.filter((institution) =>
+        [
+            institution.name,
+            institution.type,
+            institution.city,
+            institution.state,
+            institution.country,
+            institution.countryCode,
+            institution.address,
+            institution.description,
+            institution.email,
+            institution.phone,
+            institution.website,
+        ]
+            .filter(Boolean)
+            .some((field) => String(field).toLocaleLowerCase().includes(query)),
+    );
+}
+
 function renderInstitutionList(institutions) {
     const container = document.querySelector("[data-admin-study-abroad-list]");
 
@@ -95,14 +125,28 @@ function renderInstitutionList(institutions) {
         return;
     }
 
-    if (!institutions.length) {
-        container.innerHTML = `<p class="admin-study-abroad-empty">No institutions found.</p>`;
-        return;
+    adminInstitutions = Array.isArray(institutions) ? institutions : [];
+    const query =
+        document
+            .querySelector("[data-admin-study-abroad-search]")
+            ?.value.trim()
+            .toLocaleLowerCase() || "";
+    const matches = filteredAdminInstitutions();
+    const visibleInstitutions = matches.slice(0, visibleInstitutionCount);
+    const count = document.querySelector("[data-admin-study-abroad-count]");
+
+    if (count) {
+        count.textContent = query
+            ? `${matches.length} matching ${matches.length === 1 ? "institution" : "institutions"} · showing ${visibleInstitutions.length}`
+            : `Showing ${visibleInstitutions.length} of ${matches.length} institutions`;
     }
 
-    container.innerHTML = institutions
-        .map(
-            (institution) => `
+    if (!visibleInstitutions.length) {
+        container.innerHTML = `<p class="admin-study-abroad-empty">${query ? "No institutions match your search." : "No institutions found."}</p>`;
+    } else {
+        container.innerHTML = visibleInstitutions
+            .map(
+                (institution) => `
                     <article class="admin-study-abroad-item">
 
                         <div class="admin-study-abroad-item-image">
@@ -170,8 +214,18 @@ function renderInstitutionList(institutions) {
 
                     </article>
                 `,
-        )
-        .join("");
+            )
+            .join("");
+    }
+
+    const showMoreButton = document.querySelector("[data-admin-study-abroad-show-more]");
+    if (showMoreButton) {
+        showMoreButton.hidden = matches.length <= institutionPageSize;
+        showMoreButton.textContent =
+            visibleInstitutionCount < matches.length
+                ? `Show more institutions (${matches.length - visibleInstitutionCount} remaining)`
+                : "Show fewer institutions";
+    }
 }
 
 async function loadInstitutions() {
@@ -180,6 +234,7 @@ async function loadInstitutions() {
 
         const institutions = await getAdminInstitutions();
 
+        visibleInstitutionCount = institutionPageSize;
         renderInstitutionList(institutions);
         setMessage("");
 
@@ -204,6 +259,24 @@ function initializeAdminStudyAbroad() {
     }
 
     form.dataset.initialized = "true";
+    visibleInstitutionCount = institutionPageSize;
+
+    const searchInput = document.querySelector("[data-admin-study-abroad-search]");
+    searchInput?.addEventListener("input", () => {
+        visibleInstitutionCount = institutionPageSize;
+        renderInstitutionList(adminInstitutions);
+    });
+
+    document
+        .querySelector("[data-admin-study-abroad-show-more]")
+        ?.addEventListener("click", () => {
+            const matchCount = filteredAdminInstitutions().length;
+            visibleInstitutionCount =
+                visibleInstitutionCount >= matchCount
+                    ? institutionPageSize
+                    : Math.min(matchCount, visibleInstitutionCount + institutionPageSize);
+            renderInstitutionList(adminInstitutions);
+        });
 
     loadInstitutions();
 
@@ -462,13 +535,36 @@ export default function AdminStudyAbroadPage() {
                 <section class="admin-study-abroad-list-card">
 
                     <div class="admin-study-abroad-list-header">
-                        <h2>Current Institutions</h2>
+                        <div class="admin-study-abroad-list-heading">
+                            <h2>Current Institutions</h2>
+                            <p data-admin-study-abroad-count aria-live="polite">Loading institutions…</p>
+                        </div>
+                        <label class="admin-study-abroad-search">
+                            <span>Search institutions</span>
+                            <input
+                                type="search"
+                                data-admin-study-abroad-search
+                                aria-label="Search institutions by name, location or details"
+                                aria-controls="admin-study-abroad-list"
+                                placeholder="Name, city, country..."
+                            >
+                        </label>
                     </div>
 
                     <div
+                        id="admin-study-abroad-list"
                         class="admin-study-abroad-list"
                         data-admin-study-abroad-list
                     ></div>
+                    <button
+                        class="admin-secondary-button admin-study-abroad-show-more"
+                        type="button"
+                        data-admin-study-abroad-show-more
+                        aria-controls="admin-study-abroad-list"
+                        hidden
+                    >
+                        Show more institutions
+                    </button>
 
                 </section>
 

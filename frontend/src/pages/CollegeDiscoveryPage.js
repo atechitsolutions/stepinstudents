@@ -224,7 +224,7 @@ export function CollegeDetailPage(id) {
 function card(item, index, level) {
     const { website, image, photoSource, photoSourceLabel, description } = facts(item);
     const location = [item.city, item.state].filter(Boolean).join(", ") || "Location not listed";
-    const programs = item.popularCourses || "Programme details not listed";
+    const programs = item.popularCourses || "";
     const imageMarkup = image
         ? `<img src="${esc(image)}" loading="lazy" alt="${esc(item.name)} campus" onerror="this.remove()">`
         : "";
