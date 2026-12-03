@@ -14,10 +14,59 @@ const collegeLevelByName = new Map(
         .filter((college) => college.level === "UG" || college.level === "PG")
         .map((college) => [college.name, college.level]),
 );
+const featuredHomeUgNames = [
+    "University of Delhi",
+    "Indian Institute of Science",
+    "Jawaharlal Nehru University",
+    "Banaras Hindu University",
+    "University of Mumbai",
+    "Christ University",
+    "Manipal Academy of Higher Education",
+];
+const featuredHomePgNames = [
+    "IIM Ahmedabad",
+    "IIM Bangalore",
+    "IIM Calcutta",
+    "University of Delhi",
+    "Jawaharlal Nehru University",
+    "IIT Delhi",
+    "IIT Bombay",
+    "Banaras Hindu University",
+];
+const featuredHomeNames = new Set(
+    [...featuredHomeUgNames, ...featuredHomePgNames].map((name) =>
+        name.trim().toLocaleLowerCase(),
+    ),
+);
+const hiddenHomeCollegeCodes = new Set([
+    "EC-IN-COL-IIL",
+    "EC-IN-UN-AMITY-PUNJAB",
+    "EC-IN-UN-DBS",
+    "EC-IN-COL-SKITM",
+    "EC-IN-COL-RCCM",
+]);
+const homePostgradPattern =
+    /business|management|mba|ibmr|jaipuria|pimr|iim|fostiima|riim|isme|isbr|ndim|lexicon|jagsom|mile|pigm|gib?s|school|institute of management/i;
+const homeAddedUgColleges = domesticCollegeDirectory
+    .filter(
+        (institution) =>
+            !hiddenHomeCollegeCodes.has(institution.code) &&
+            !institution.directoryCategory &&
+            !featuredHomeNames.has(institution.name.trim().toLocaleLowerCase()) &&
+            ["UNIVERSITY", "COLLEGE", "INSTITUTION"].includes(institution.type),
+    )
+    .filter(
+        (institution) =>
+            institution.type === "UNIVERSITY" || !homePostgradPattern.test(institution.name),
+    );
+const homeUgNames = new Set(
+    [...featuredHomeUgNames, ...homeAddedUgColleges.map((college) => college.name)].map(
+        (name) => name.trim().toLocaleLowerCase(),
+    ),
+);
 const homeUgOrderByName = new Map(
-    domesticCollegeDirectory
-        .filter((college) => college.level === "UG")
-        .map((college, index) => [college.name.trim().toLocaleLowerCase(), index]),
+    [...featuredHomeUgNames, ...homeAddedUgColleges.map((college) => college.name)]
+        .map((name, index) => [name.trim().toLocaleLowerCase(), index]),
 );
 const orderCollegeListings = (colleges, level) =>
     level === "UG"
@@ -57,6 +106,8 @@ const collegeState = (college) => {
     return stateByCollegeCity[city] || "";
 };
 const collegeLevel = (college) => {
+    const name = String(college.name || "").trim().toLocaleLowerCase();
+    if (homeUgNames.has(name)) return "UG";
     const level = collegeLevelByName.get(college.name);
     if (level) return level;
     const code = String(college.directoryCode || "").toUpperCase();

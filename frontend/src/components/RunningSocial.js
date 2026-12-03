@@ -37,12 +37,12 @@ export default function RunningSocial() {
                 <div class="premium-ticker-label">
 
                     <div class="ticker-label-icon">
-                        👥
+                        🎓
                     </div>
 
                     <div class="ticker-label-text">
-                        <strong>SOCIAL MEDIA PLATFORM</strong>
-                        <span>Latest Student Updates</span>
+                        <strong>CAMPUS PULSE</strong>
+                        <span>What's Happening in Education</span>
                     </div>
 
                 </div>
