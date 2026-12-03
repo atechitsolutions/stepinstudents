@@ -35,15 +35,17 @@ export function CollegeSearch({
     name = "collegeSearch",
     label = "College or university",
     allowCustom = false,
+    multiple = false,
 } = {}) {
     const id = `college-search-${++nextId}`;
     if (typeof onSelect === "function") selectionHandlers.set(id, onSelect);
     return `
-        <div class="college-search" data-college-search="${id}" data-allow-custom="${allowCustom}">
+        <div class="college-search" data-college-search="${id}" data-allow-custom="${allowCustom}" data-multiple="${multiple}">
+            ${multiple ? `<div class="college-search-selected" data-college-selected-list role="list" aria-label="Selected colleges"></div>` : ""}
             <input
                 type="search"
                 name="${escapeHtml(name)}"
-                value="${escapeHtml(value)}"
+                value="${multiple ? "" : escapeHtml(value)}"
                 placeholder="${escapeHtml(placeholder)}"
                 aria-label="${escapeHtml(label)}"
                 aria-autocomplete="list"
@@ -52,7 +54,8 @@ export function CollegeSearch({
                 aria-controls="${id}-list"
                 role="combobox"
                 autocomplete="off"
-                ${required ? "required" : ""}
+                ${required && !multiple ? "required" : ""}
+                ${required ? 'aria-required="true"' : ""}
             >
             <div class="college-search-menu" hidden>
                 <p class="college-search-heading" data-college-heading>Recommended colleges</p>
@@ -93,6 +96,8 @@ export function initCollegeSearch(root = document) {
         const pageLabel = widget.querySelector("[data-college-page]");
         const previousButton = widget.querySelector("[data-college-previous]");
         const nextButton = widget.querySelector("[data-college-next]");
+        const selectedList = widget.querySelector("[data-college-selected-list]");
+        const multiple = widget.dataset.multiple === "true";
         let activeIndex = -1;
         let suggestions = [];
         let dropdownRequest = 0;
@@ -109,12 +114,66 @@ export function initCollegeSearch(root = document) {
             activeIndex = -1;
         };
         const currentQuery = () =>
-            widget.dataset.selectedCollege ? "" : input.value.trim();
+            !multiple && widget.dataset.selectedCollege ? "" : input.value.trim();
         const openMenu = () => {
             menu.hidden = false;
             input.setAttribute("aria-expanded", "true");
         };
-        const selectCollege = (college) => {
+        const selectedColleges = () => {
+            try {
+                return JSON.parse(widget.dataset.selectedColleges || "[]");
+            } catch {
+                return [];
+            }
+        };
+        const renderSelected = () => {
+            if (!selectedList) return;
+            const selected = selectedColleges();
+            selectedList.innerHTML = selected
+                .map(
+                    (college, index) => `
+                        <span class="college-search-chip" role="listitem">
+                            <span>${escapeHtml(collegeLabel(college))}</span>
+                            <button type="button" data-remove-college="${index}" aria-label="Remove ${escapeHtml(collegeLabel(college))}">×</button>
+                        </span>`,
+                )
+                .join("");
+            selectedList.querySelectorAll("[data-remove-college]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const next = selectedColleges();
+                    next.splice(Number(button.dataset.removeCollege), 1);
+                    widget.dataset.selectedColleges = JSON.stringify(next);
+                    renderSelected();
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                    input.focus();
+                });
+            });
+        };
+        const isSelected = (college) =>
+            selectedColleges().some((selected) =>
+                college.id != null && selected.id != null
+                    ? String(college.id) === String(selected.id)
+                    : collegeLabel(selected).toLocaleLowerCase() === collegeLabel(college).toLocaleLowerCase(),
+            );
+        const selectCollege = (college, fromModal = false) => {
+            if (multiple) {
+                if (!isSelected(college)) {
+                    widget.dataset.selectedColleges = JSON.stringify([...selectedColleges(), college]);
+                    renderSelected();
+                }
+                input.value = "";
+                input.setCustomValidity("");
+                selectionHandlers.get(id)?.(college);
+                if (fromModal) {
+                    loadAll(modalPage, modalSearch.value);
+                    modalSearch.focus();
+                } else {
+                    closeMenu();
+                    loadSuggestions("");
+                    input.focus();
+                }
+                return;
+            }
             input.value = collegeLabel(college);
             widget.dataset.selectedCollegeId = college.id == null ? "" : String(college.id);
             widget.dataset.selectedCollege = JSON.stringify(college);
@@ -134,6 +193,7 @@ export function initCollegeSearch(root = document) {
                             class="college-search-option"
                             role="option"
                             aria-selected="false"
+                            ${multiple && isSelected(college) ? 'aria-disabled="true" disabled' : ""}
                             data-college-option="${index}"
                         >
                             <span>${escapeHtml(college.name)}</span>
@@ -142,7 +202,9 @@ export function initCollegeSearch(root = document) {
                 )
                 .join("");
             target.querySelectorAll("[data-college-option]").forEach((button) => {
-                button.addEventListener("click", () => selectCollege(colleges[Number(button.dataset.collegeOption)]));
+                button.addEventListener("click", () =>
+                    selectCollege(colleges[Number(button.dataset.collegeOption)], target === modalList),
+                );
             });
         };
         const showMessage = (target, message, className = "college-search-message") => {
@@ -220,8 +282,10 @@ export function initCollegeSearch(root = document) {
             if (menu.hidden) loadSuggestions(currentQuery());
         });
         input.addEventListener("input", () => {
-            delete widget.dataset.selectedCollegeId;
-            delete widget.dataset.selectedCollege;
+            if (!multiple) {
+                delete widget.dataset.selectedCollegeId;
+                delete widget.dataset.selectedCollege;
+            }
             input.setCustomValidity("");
             clearTimeout(searchTimer);
             const query = input.value.trim();
@@ -306,4 +370,16 @@ export function getCollegeSelection(widget) {
         : widget?.querySelector?.("[data-college-search]");
     if (!root?.dataset.selectedCollege) return null;
     return JSON.parse(root.dataset.selectedCollege);
+}
+
+export function getCollegeSelections(widget) {
+    const root = widget?.matches?.("[data-college-search]")
+        ? widget
+        : widget?.querySelector?.("[data-college-search]");
+    if (!root || root.dataset.multiple !== "true") return [];
+    try {
+        return JSON.parse(root.dataset.selectedColleges || "[]");
+    } catch {
+        return [];
+    }
 }

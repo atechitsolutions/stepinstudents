@@ -64,6 +64,12 @@ export const submitAuthenticatedPartnerReferral = (data) =>
 export const getRecommendedColleges = () => request("/colleges/recommended");
 export const searchColleges = (query = "", page = 0, size = 12) =>
     request(`/colleges?query=${encodeURIComponent(query)}&page=${page}&size=${size}`);
+export const getAdminCollegeCommissionPrices = () => request("/admin/colleges/commission-prices");
+export const updateAdminCollegeCommissionPrice = (id, commissionAmount) =>
+    request(`/admin/colleges/${id}/commission-price`, {
+        method: "PATCH",
+        body: JSON.stringify({ commissionAmount }),
+    });
 export const submitPartnerReferral = (code, data) =>
     request(`/admission-partners/referrals?code=${encodeURIComponent(code)}`, {
         method: "POST",
@@ -73,13 +79,16 @@ export const validatePartnerReferralCode = (code) =>
     request(`/admission-partners/referrals/validate?code=${encodeURIComponent(code)}`);
 export const inviteSubpartner = (data) =>
     request("/admission-partners/me/subpartners", { method: "POST", body: JSON.stringify(data) });
-export const saveCollegeTerms = (data) =>
-    request("/admission-partners/me/college-terms", { method: "PUT", body: JSON.stringify(data) });
 export const getAdminAdmissionPartners = () => request("/admin/admission-partners");
 export const getAdminAdmissionLeads = () => request("/admin/admission-partners/leads");
 export const getAdminReferralAudit = () => request("/admin/admission-partners/audit");
 export const decideAdmissionPartner = (id, data) =>
     request(`/admin/admission-partners/${id}`, { method: "PATCH", body: JSON.stringify(data) });
+export const updateAdminPartnerCommissionTerms = (id, data) =>
+    request(`/admin/admission-partners/${id}/commission-terms`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+    });
 export const updateReferralAdmission = (id, status) =>
     request(`/admin/admission-partners/leads/${id}/admission`, {
         method: "PATCH",

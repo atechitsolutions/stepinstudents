@@ -47,6 +47,10 @@
 .ap-form>.ap-field-group{grid-column:1/-1}
 .ap-field-label{display:block}
 .ap-field-help{color:#646a74;font-size:12px;font-weight:400}
+.ap-college-price-search{display:grid;gap:7px;max-width:520px;margin:18px 0;color:#343943;font-size:13px;font-weight:600}
+.ap-college-price-search input{width:100%;min-height:42px;padding:10px 12px;border:1px solid rgba(34,39,49,.19);border-radius:8px;background:#fff;color:#20242b;box-sizing:border-box}
+.ap-college-price-more,.ap-audit-more,.ap-table-show-more{margin-top:12px}
+.ap-college-price-more[hidden],.ap-audit-more[hidden],.ap-table-show-more[hidden]{display:none}
 .ap-inline-error{display:block;min-height:0;color:#aa312b;font-size:12px;font-weight:400}
 .ap-inline-error:empty{display:none}
 .ap-form .ap-field-group .college-search input{font:inherit}

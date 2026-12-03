@@ -33,7 +33,7 @@ class PartnerAuthServiceTest {
     ResponseStatusException error =
         assertThrows(
             ResponseStatusException.class,
-            () -> service.login(new PartnerLoginRequest("person@example.com", "1234")));
+            () -> service.login(new PartnerLoginRequest("person@example.com", "9876543210")));
 
     assertEquals(HttpStatus.FORBIDDEN, error.getStatusCode());
     assertEquals(
@@ -50,12 +50,12 @@ class PartnerAuthServiceTest {
     User user = new User();
     user.setEmail("person@example.com");
     user.setRole("DIRECT_PARTNER");
-    user.setPassword(passwordEncoder.encode("1234"));
+    user.setPassword(passwordEncoder.encode("9876543210"));
     partner.setUser(user);
     when(partners.findByEmailIgnoreCase("person@example.com")).thenReturn(Optional.of(partner));
     when(jwtService.generateToken("person@example.com")).thenReturn("signed-jwt");
 
-    var session = service.login(new PartnerLoginRequest("person@example.com", "1234"));
+    var session = service.login(new PartnerLoginRequest("person@example.com", "9876543210"));
 
     assertEquals("signed-jwt", session.token());
     assertEquals("DIRECT_PARTNER", session.role());
@@ -69,14 +69,14 @@ class PartnerAuthServiceTest {
     User user = new User();
     user.setEmail("person@example.com");
     user.setRole("SUBPARTNER");
-    user.setPassword(passwordEncoder.encode("1234"));
+    user.setPassword(passwordEncoder.encode("9876543210"));
     partner.setUser(user);
     when(partners.findByEmailIgnoreCase("person@example.com")).thenReturn(Optional.of(partner));
 
     ResponseStatusException error =
         assertThrows(
             ResponseStatusException.class,
-            () -> service.login(new PartnerLoginRequest("person@example.com", "9999")));
+            () -> service.login(new PartnerLoginRequest("person@example.com", "9999999999")));
 
     assertEquals(HttpStatus.UNAUTHORIZED, error.getStatusCode());
   }

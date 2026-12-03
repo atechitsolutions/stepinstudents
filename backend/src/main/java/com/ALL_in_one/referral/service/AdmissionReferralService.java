@@ -61,8 +61,10 @@ public class AdmissionReferralService {
         throw new ResponseStatusException(
             HttpStatus.CONFLICT, "This referral code cannot accept subpartner requests.");
     }
-    String collegeName = clean(request.collegeName());
-    if (parent == null && collegeName == null)
+    List<String> collegeNames = parent == null
+        ? requestedCollegeNames(request)
+        : partnerCollegeNames(parent);
+    if (parent == null && collegeNames.isEmpty())
       throw new ResponseStatusException(
           HttpStatus.BAD_REQUEST, "Enter the college or university you work with.");
     AdmissionPartner partner = new AdmissionPartner();
@@ -70,13 +72,18 @@ public class AdmissionReferralService {
     partner.setEmail(email);
     partner.setPhone(clean(request.phone()));
     partner.setExperience(subpartnerRequest ? "Subpartner" : experience);
-    partner.setCollegeName(parent == null ? collegeName : parent.getCollegeName());
+    partner.setCollegeName(
+        parent == null
+            ? Optional.ofNullable(clean(request.collegeName())).orElse(
+                collegeNames.isEmpty() ? null : collegeNames.get(0))
+            : parent.getCollegeName());
+    partner.setCollegeNames(collegeNames);
     partner.setParent(parent);
     partner.setConsentAt(LocalDateTime.now());
     partners.save(partner);
     emailNotifications.enqueue("Admission partner registration", "Admission partners page", Map.of(
         "Name", partner.getFullName(), "Email", partner.getEmail(), "Phone", Objects.toString(partner.getPhone(), ""),
-        "College", Objects.toString(partner.getCollegeName(), ""), "Request type", subpartnerRequest ? "Subpartner" : "Partner"));
+        "College", String.join(", ", collegeNames), "Request type", subpartnerRequest ? "Subpartner" : "Partner"));
     String action =
         subpartnerRequest ? "SUBPARTNER_REQUEST_SUBMITTED" : "PARTNER_INTEREST_SUBMITTED";
     String details =
@@ -88,8 +95,8 @@ public class AdmissionReferralService {
         subpartnerRequest
             ? "Your subpartner request has been submitted for review. "
                 + "Review may take 24 to 48 hours. If approved, sign in using Partner login "
-                + "with your registered email and the first 4 digits of your phone number."
-            : "Your partner interest has been submitted for review our team contact you soon, login username email and password is first four digit of phone number";
+                + "with your registered email and your phone number without its country code."
+            : "Your partner interest has been submitted for review. After approval, sign in with your registered email and phone number without its country code.";
     return Map.of("id", partner.getId(), "status", partner.getStatus(), "message", message);
   }
 
@@ -110,7 +117,7 @@ public class AdmissionReferralService {
       if (!accountEmail.equalsIgnoreCase(partner.getEmail()))
         throw new ResponseStatusException(
             HttpStatus.BAD_REQUEST, "The partner account email must match the applicant email.");
-      String initialPassword = firstFourPhoneDigits(partner.getPhone());
+      String initialPassword = phoneNumberWithoutCountryCode(partner.getPhone());
       String expectedRole = partner.getParent() == null ? "DIRECT_PARTNER" : "SUBPARTNER";
       Optional<User> existing = users.findByEmail(accountEmail);
       User user;
@@ -181,6 +188,7 @@ public class AdmissionReferralService {
         clean(request.collegeName()) == null
             ? parent.getCollegeName()
             : clean(request.collegeName()));
+    sub.setCollegeNames(partnerCollegeNames(parent));
     sub.setConsentAt(LocalDateTime.now());
     sub.setParent(parent);
     partners.save(sub);
@@ -203,43 +211,29 @@ public class AdmissionReferralService {
   }
 
   @Transactional
-  public Map<String, Object> setCollegeTerms(String username, PartnerTermsRequest request) {
-    AdmissionPartner superPartner = approvedByEmail(username);
-    if (superPartner.getParent() != null)
+  public Map<String, Object> setPartnerCommissionTerms(
+      Long id, PartnerCommissionTermsRequest request, String admin) {
+    AdmissionPartner partner = partner(id);
+    if (!"APPROVED".equals(partner.getStatus()))
       throw new ResponseStatusException(
-          HttpStatus.FORBIDDEN, "Only a super partner can set college payment terms.");
-    BigDecimal combined = request.partnerSharePercent().add(request.directPartnerSharePercent());
-    if (combined.compareTo(new BigDecimal("100.00")) > 0)
+          HttpStatus.CONFLICT, "Commission terms can only be set for approved partners.");
+    BigDecimal directShare =
+        partner.getDirectPartnerSharePercent() == null
+            ? BigDecimal.ZERO
+            : partner.getDirectPartnerSharePercent();
+    if (request.partnerSharePercent().add(directShare).compareTo(new BigDecimal("100.00")) > 0)
       throw new ResponseStatusException(
-          HttpStatus.BAD_REQUEST,
-          "Partner shares cannot be greater than the full college consulting amount.");
-    List<AdmissionPartner> collegePartners = new ArrayList<>();
-    collegePartners.add(superPartner);
-    collegePartners.addAll(partners.findByParent_IdOrderByCreatedAtDesc(superPartner.getId()));
-    for (AdmissionPartner p : collegePartners) {
-      p.setCollegeName(request.collegeName().trim());
-      p.setConsultingAmount(request.consultingAmount());
-      p.setPartnerSharePercent(request.partnerSharePercent());
-      p.setDirectPartnerSharePercent(request.directPartnerSharePercent());
-      partners.save(p);
-    }
+          HttpStatus.BAD_REQUEST, "Combined partner shares cannot exceed 100 percent.");
+    partner.setPartnerSharePercent(request.partnerSharePercent());
+    partners.save(partner);
     audit(
-        "COLLEGE_TERMS_UPDATED",
+        "PARTNER_COMMISSION_TERMS_UPDATED",
         "PARTNER",
-        superPartner.getId(),
-        username,
-        "College=" + request.collegeName().trim() + ", amount=" + request.consultingAmount());
-    return Map.of(
-        "collegeName",
-        request.collegeName().trim(),
-        "consultingAmount",
-        request.consultingAmount(),
-        "partnerSharePercent",
-        request.partnerSharePercent(),
-        "directPartnerSharePercent",
-        request.directPartnerSharePercent(),
-        "updatedPartners",
-        collegePartners.size());
+        id,
+        admin,
+        "Colleges=" + String.join(", ", partnerCollegeNames(partner))
+            + ", partnerSharePercent=" + request.partnerSharePercent());
+    return partnerView(partner);
   }
 
   @Transactional(readOnly = true)
@@ -256,7 +250,7 @@ public class AdmissionReferralService {
     List<Map<String, Object>> childRows =
         children.stream()
             .map(child -> {
-              Map<String, Object> row = partnerView(child);
+              Map<String, Object> row = partnerSummaryView(child);
               List<ReferralLead> childLeads =
                   own.stream().filter(l -> l.getPartner().getId().equals(child.getId())).toList();
               row.put("leadCount", childLeads.size());
@@ -286,15 +280,17 @@ public class AdmissionReferralService {
                     || (c.getDirectPartner() != null
                         && c.getDirectPartner().getId().equals(partner.getId())))
             .map(c -> {
-              Map<String, Object> row = commissionView(c);
+              Map<String, Object> row = new LinkedHashMap<>();
               boolean directEarning =
                   c.getDirectPartner() != null
                       && c.getDirectPartner().getId().equals(partner.getId());
+              row.put("id", c.getId());
+              row.put("leadId", c.getLead().getId());
+              row.put("institutionReference", c.getInstitutionReference());
+              row.put("status", c.getStatus());
+              row.put("createdAt", c.getCreatedAt());
               row.put(
                   "myAmount", directEarning ? c.getDirectPartnerAmount() : c.getPartnerAmount());
-              row.put(
-                  "mySharePercent",
-                  directEarning ? c.getDirectPartnerSharePercent() : c.getPartnerSharePercent());
               return row;
             })
             .toList();
@@ -304,9 +300,6 @@ public class AdmissionReferralService {
     result.put("status", partner.getStatus());
     result.put("role", partner.getParent() == null ? "SUPER_PARTNER" : "PARTNER");
     result.put("collegeName", partner.getCollegeName());
-    result.put("consultingAmount", partner.getConsultingAmount());
-    result.put("partnerSharePercent", partner.getPartnerSharePercent());
-    result.put("directPartnerSharePercent", partner.getDirectPartnerSharePercent());
     result.put("referralCode", partner.getReferralCode());
     result.put("referralUrl", "/admission-partners?ref=" + partner.getReferralCode());
     result.put("leads", personalLeads.stream().map(this::leadView).toList());
@@ -495,15 +488,16 @@ public class AdmissionReferralService {
     if (!"ADMISSION_CONFIRMED".equals(lead.getStatus()))
       throw new ResponseStatusException(
           HttpStatus.CONFLICT, "Commission can only be recorded for a confirmed admission.");
-    BigDecimal agreedAmount = lead.getPartner().getConsultingAmount();
+    if (lead.getPartner().getPartnerSharePercent() == null)
+      throw new ResponseStatusException(
+          HttpStatus.CONFLICT,
+          "Set this approved partner's commission terms before recording a commission.");
+    BigDecimal agreedAmount =
+        lead.getCollege() == null ? null : lead.getCollege().getCommissionAmount();
     BigDecimal total =
-        (agreedAmount == null ? request.institutionalAmount() : agreedAmount)
+        (agreedAmount == null ? new BigDecimal("1000.00") : agreedAmount)
             .setScale(2, RoundingMode.HALF_UP);
-    BigDecimal pct =
-        (lead.getPartner().getPartnerSharePercent() == null
-                ? request.partnerSharePercent()
-                : lead.getPartner().getPartnerSharePercent())
-            .setScale(2, RoundingMode.HALF_UP);
+    BigDecimal pct = lead.getPartner().getPartnerSharePercent().setScale(2, RoundingMode.HALF_UP);
     BigDecimal directPct =
         (lead.getPartner().getParent() == null
                 ? request.directPartnerSharePercent()
@@ -653,12 +647,41 @@ public class AdmissionReferralService {
     return value == null || value.isBlank() ? null : value.trim();
   }
 
-  private String firstFourPhoneDigits(String phone) {
-    String digits = phone == null ? "" : phone.replaceAll("\\D", "");
-    if (digits.length() < 4)
+  private List<String> requestedCollegeNames(PartnerInterestRequest request) {
+    List<String> supplied = request.collegeNames();
+    if (supplied == null || supplied.isEmpty()) {
+      String collegeName = clean(request.collegeName());
+      return collegeName == null ? List.of() : List.of(collegeName);
+    }
+    Map<String, String> unique = new LinkedHashMap<>();
+    for (String value : supplied) {
+      String collegeName = clean(value);
+      if (collegeName != null)
+        unique.putIfAbsent(collegeName.toLowerCase(Locale.ROOT), collegeName);
+    }
+    return new ArrayList<>(unique.values());
+  }
+
+  private List<String> partnerCollegeNames(AdmissionPartner partner) {
+    List<String> storedNames = partner.getCollegeNames();
+    if (storedNames != null && !storedNames.isEmpty())
+      return new ArrayList<>(storedNames);
+    String collegeName = clean(partner.getCollegeName());
+    return collegeName == null ? List.of() : List.of(collegeName);
+  }
+
+  private String phoneNumberWithoutCountryCode(String phone) {
+    String normalizedPhone = phone == null ? "" : phone.trim();
+    String digits = normalizedPhone.replaceAll("\\D", "");
+    boolean internationalPrefix = normalizedPhone.startsWith("+") || normalizedPhone.startsWith("00");
+    if (normalizedPhone.startsWith("00") && digits.startsWith("00"))
+      digits = digits.substring(2);
+    if (internationalPrefix && digits.length() > 10 && digits.length() <= 13)
+      digits = digits.substring(digits.length() - 10);
+    if (digits.length() < 7 || digits.length() > 15)
       throw new ResponseStatusException(
-          HttpStatus.BAD_REQUEST, "The partner phone number must contain at least 4 digits.");
-    return digits.substring(0, 4);
+          HttpStatus.BAD_REQUEST, "The partner phone number must contain 7 to 15 digits.");
+    return digits;
   }
 
   private void audit(String action, String type, Long id, String actor, String details) {
@@ -679,7 +702,7 @@ public class AdmissionReferralService {
     row.put("phone", p.getPhone());
     row.put("experience", p.getExperience());
     row.put("collegeName", p.getCollegeName());
-    row.put("consultingAmount", p.getConsultingAmount());
+    row.put("collegeNames", partnerCollegeNames(p));
     row.put("partnerSharePercent", p.getPartnerSharePercent());
     row.put("directPartnerSharePercent", p.getDirectPartnerSharePercent());
     row.put("status", p.getStatus());
@@ -688,6 +711,15 @@ public class AdmissionReferralService {
     row.put("parentId", p.getParent() == null ? null : p.getParent().getId());
     row.put("subpartnersAllowed", p.isSubpartnersAllowed());
     row.put("createdAt", p.getCreatedAt());
+    return row;
+  }
+
+  private Map<String, Object> partnerSummaryView(AdmissionPartner p) {
+    Map<String, Object> row = new LinkedHashMap<>();
+    row.put("id", p.getId());
+    row.put("fullName", p.getFullName());
+    row.put("email", p.getEmail());
+    row.put("status", p.getStatus());
     return row;
   }
 

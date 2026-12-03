@@ -7,5 +7,5 @@ import jakarta.validation.constraints.Size;
 
 public record PartnerLoginRequest(
     @NotBlank @Email @Size(max = 180) String email,
-    @NotBlank @Pattern(regexp = "[0-9]{4}", message = "Enter the first 4 digits of your registered phone number")
+    @NotBlank @Pattern(regexp = "[0-9]{7,15}", message = "Enter your registered phone number without the country code")
         String password) {}

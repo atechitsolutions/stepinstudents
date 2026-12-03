@@ -3,6 +3,8 @@ package com.ALL_in_one.referral.entity;
 import com.ALL_in_one.entity.User;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -36,6 +38,14 @@ public class AdmissionPartner {
 
   @Column(name = "college_name", length = 180)
   private String collegeName;
+
+  @ElementCollection
+  @CollectionTable(
+      name = "admission_partner_colleges",
+      joinColumns = @JoinColumn(name = "partner_id"))
+  @OrderColumn(name = "college_order")
+  @Column(name = "college_name", nullable = false, length = 300)
+  private List<String> collegeNames = new ArrayList<>();
 
   @Column(name = "consulting_amount", precision = 14, scale = 2)
   private java.math.BigDecimal consultingAmount;

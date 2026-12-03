@@ -1,6 +1,7 @@
 package com.ALL_in_one.referral.dto;
 
 import jakarta.validation.constraints.*;
+import java.util.List;
 
 public record PartnerInterestRequest(
     @NotBlank @Size(max = 120) String fullName,
@@ -9,5 +10,6 @@ public record PartnerInterestRequest(
         String phone,
     @NotBlank @Size(max = 80) String experience,
     @Size(max = 180) String collegeName,
+    @Size(max = 120) List<@NotBlank @Size(max = 300) String> collegeNames,
     @Size(max = 32) String parentReferralCode,
     @AssertTrue boolean consent) {}

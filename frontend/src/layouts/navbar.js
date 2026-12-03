@@ -227,14 +227,6 @@ export default function Navbar() {
             >
                 <span class="navbar-mobile-icon" aria-hidden="true">✦</span><span>Admission Partners</span>
             </a>
-            <a
-                href="/partner-login"
-                class="navbar-link navbar-admission-login-link"
-                aria-label="Admission partner login"
-            >
-                <span class="navbar-mobile-icon" aria-hidden="true">↗</span><span>Admission Partner Login</span>
-            </a>
-
         </div>
 
     </nav>

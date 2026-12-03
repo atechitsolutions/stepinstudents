@@ -7,10 +7,10 @@ export default function PartnerLoginPage() {
             <section class="partner-login-card" aria-labelledby="partner-login-title">
                 <p class="ap-eyebrow">STEPINSTUDENTS · PARTNER WORKSPACE</p>
                 <h1 id="partner-login-title">Welcome back.</h1>
-                <p>Sign in with the email on your approved application and the first four digits of your registered phone number.</p>
+                <p>Sign in with the email on your approved application and your full registered phone number, without the country code.</p>
                 <form id="partner-login-form">
                     <label>Email address<input name="email" type="email" autocomplete="username" maxlength="180" required></label>
-                    <label>Password<input name="password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" aria-describedby="partner-login-password-help" required><small id="partner-login-password-help">The first four digits of your registered phone number.</small></label>
+                    <label>Password<input name="password" type="password" inputmode="numeric" autocomplete="current-password" minlength="7" maxlength="15" pattern="[0-9]{7,15}" aria-describedby="partner-login-password-help" required><small id="partner-login-password-help">Enter your phone number without the country code (for example, omit +91).</small></label>
                     <button class="ap-button ap-button-primary" type="submit">Login</button>
                     <p id="partner-login-status" role="status" aria-live="polite"></p>
                 </form>

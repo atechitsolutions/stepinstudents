@@ -5,7 +5,7 @@ import {
     submitPartnerReferral,
     validatePartnerReferralCode,
 } from "../services/admissionPartnerService.js";
-import { CollegeSearch, initCollegeSearch } from "../components/CollegeSearch.js";
+import { CollegeSearch, getCollegeSelections, initCollegeSearch } from "../components/CollegeSearch.js";
 
 const escapeHtml = (value) =>
     String(value ?? "").replace(
@@ -30,10 +30,6 @@ export default function AdmissionPartnersPage() {
                     <p class="ap-eyebrow">StepInStudents · ADMISSION REFERRAL NETWORK</p>
                     <h1 id="ap-title">Connect ambition<br><em>with opportunity.</em></h1>
                     <p class="ap-lede">Help prospective students discover education pathways that fit their goals. Make introductions with care, with clear attribution and transparent terms.</p>
-                    <div class="ap-hero-search">
-                        <p class="ap-eyebrow">FIND A COLLEGE TO WORK WITH</p>
-                        ${CollegeSearch({ name: "heroCollegeSearch", label: "Search colleges and universities" })}
-                    </div>
                     <div class="ap-actions">
                         <a class="ap-button ap-button-primary" href="#partner-interest">Register as a partner <span aria-hidden="true">↗</span></a>
                         <a class="ap-button ap-button-secondary" href="/partner-login">Login</a>
@@ -43,31 +39,21 @@ export default function AdmissionPartnersPage() {
                 </div>
             </section>
 
-            <section class="ap-section ap-intro" id="how-it-works">
-                <div><p class="ap-eyebrow">A NETWORK BUILT AROUND STUDENTS</p><h2>Good guidance starts<br>with a genuine connection.</h2></div>
-                <p>Admission referral partners introduce prospective students to relevant education opportunities and support enquiries within their authorised scope. Institutional admission decisions remain with each institution.</p>
-            </section>
 
-            <section class="ap-principles" aria-label="Partner principles">
-                <article><span>01</span><h3>Refer with consent</h3><p>Share a student’s details only after they understand and agree to the contact and referral.</p></article>
-                <article><span>02</span><h3>Clear attribution</h3><p>Eligible referrals are recorded so the originating introduction can be reviewed transparently.</p></article>
-                <article><span>03</span><h3>Terms before rewards</h3><p>Any commission arrangement is agreed in writing and tied to eligible institutional payments.</p></article>
-            </section>
 
-            <section class="ap-section ap-steps">
-                <p class="ap-eyebrow">THE PATHWAY</p><h2>From introduction to outcome.</h2>
-                <ol><li><span>01</span><div><h3>Tell us about yourself</h3><p>Share your experience and the students or communities you work with.</p></div></li><li><span>02</span><div><h3>Application review</h3><p>Our team will review your details and discuss fit, verification and the applicable written terms.</p></div></li><li><span>03</span><div><h3>Refer eligible students</h3><p>If approved, use the agreed referral process and submit student details only with explicit consent.</p></div></li></ol>
-            </section>
+
+
+
 
             ${referralCode ? `<section class="ap-interest" id="student-referral" aria-labelledby="ap-student-referral-title"><div class="ap-interest-copy"><p class="ap-eyebrow">STUDENT ENQUIRY</p><h2 id="ap-student-referral-title">Explore an education pathway.</h2><p>You arrived through a partner referral. Share your details only if you agree to be contacted about your education enquiry.</p></div><form class="ap-form" id="ap-student-referral-form"><label>Full name<input name="studentName" autocomplete="name" maxlength="120" required></label><label>Email address<input name="studentEmail" type="email" autocomplete="email" maxlength="180" required></label><label>Phone number<input name="studentPhone" type="tel" autocomplete="tel" maxlength="40"></label><label>Institution interest<input name="institutionInterest" maxlength="180"></label><label class="ap-full-field">Course or programme interest<input name="courseInterest" maxlength="160"></label><label class="ap-consent ap-full-field"><input type="checkbox" name="consent" required><span>I consent to StepInStudents contacting me about this education enquiry and recording this partner referral. See <a href="/privacy-policy">privacy information</a>.</span></label><button class="ap-button ap-button-primary" type="submit">Send student enquiry <span aria-hidden="true">↗</span></button><p class="ap-form-status ap-full-field" id="ap-student-referral-status" role="status"></p></form></section>` : ``}
 
             <section class="ap-interest" id="partner-interest" aria-labelledby="ap-interest-title">
-                <div class="ap-interest-copy"><p class="ap-eyebrow">SIMPLE PARTNER REGISTRATION</p><h2 id="ap-interest-title">Know a college? Join as a partner.</h2><p>Tell us who you are and which college you work with. If you are applying as a subpartner, select Subpartner and enter your super partner’s referral code. Subpartner requests may take 24 to 48 hours to review. Once approved, sign in with your registered email and the first 4 digits of your phone number as the password.</p><div class="ap-interest-aside"><span aria-hidden="true">✦</span><p>Partners work independently or manage an approved partner team. Subpartners join through an approved super partner.</p></div></div>
+                <div class="ap-interest-copy"><p class="ap-eyebrow">SIMPLE PARTNER REGISTRATION</p><h2 id="ap-interest-title">Know a college? Join as a partner.</h2><p>Tell us who you are and which college you work with. If you are applying as a subpartner, select Subpartner and enter your super partner’s referral code. Subpartner requests may take 24 to 48 hours to review. Once approved, sign in with your registered email and your full phone number without its country code.</p><div class="ap-interest-aside"><span aria-hidden="true">✦</span><p>Partners work independently or manage an approved partner team. Subpartners join through an approved super partner.</p></div></div>
                 <form class="ap-form" id="ap-interest-form">
                     <label>Full name<input name="name" autocomplete="name" maxlength="120" required><small class="ap-inline-error" data-error-for="name"></small></label>
                     <label>Email address<input name="email" type="email" autocomplete="email" maxlength="180" required><small class="ap-inline-error" data-error-for="email"></small></label>
                     <label>Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" minlength="10" pattern="[0-9]{10}" required aria-describedby="ap-phone-help"><small id="ap-phone-help" class="ap-field-help">Enter your 10-digit phone number.</small><small class="ap-inline-error" data-error-for="phone"></small></label>
-                    <div id="ap-college-field" class="ap-field-group"><span class="ap-field-label">Institution Name</span>${CollegeSearch({ name: "collegeName", label: "Institution Name", placeholder: "Search by institution name, city, or state", required: true, allowCustom: true })}<small class="ap-field-help">Focus the search to see recommendations, or choose View all colleges to browse the full list.</small><small class="ap-inline-error" data-error-for="collegeName"></small></div>
+                    <div id="ap-college-field" class="ap-field-group"><span class="ap-field-label">Institution Name</span>${CollegeSearch({ name: "collegeName", label: "Institution Name", placeholder: "Search by institution name, city, or state", required: true, allowCustom: true, multiple: true })}<small class="ap-field-help">Choose one or more colleges. Focus the search for recommendations, or choose View all colleges to browse the full list.</small><small class="ap-inline-error" data-error-for="collegeName"></small></div>
                     <label>How would you describe your work?<select name="experience" required><option value="" selected disabled>Select one</option><option>Education consultant</option><option>Community or local representative</option><option>Freelancer</option><option>Student or alumni network</option><option>Other</option><option value="Subpartner">Subpartner</option></select><small class="ap-inline-error" data-error-for="experience"></small></label>
                     <label id="ap-parent-referral-field" class="ap-full-field" hidden>Your super partner’s referral code<input name="parentReferralCode" maxlength="32" autocomplete="off" placeholder="Enter your super partner’s referral code"><small class="ap-inline-error" data-error-for="parentReferralCode"></small></label>
                     <label class="ap-consent"><input type="checkbox" name="consent" required><span>I agree that StepInStudents may contact me about this partner enquiry. I have read the <a href="/privacy-policy">privacy information</a>.</span><small class="ap-inline-error" data-error-for="consent"></small></label>
@@ -116,13 +102,14 @@ export function initAdmissionPartnersPage() {
     if (!form) return;
     const experience = form.querySelector('[name="experience"]');
     const collegeField = document.querySelector("#ap-college-field");
-    const collegeInput = form.querySelector('[name="collegeName"]');
     const parentReferralField = document.querySelector("#ap-parent-referral-field");
     const parentReferralInput = form.querySelector('[name="parentReferralCode"]');
+    const collegeWidget = collegeField.querySelector("[data-college-search]");
+    const collegeInput = collegeWidget.querySelector('input[type="search"]');
     const syncExperienceFields = () => {
         const isSubpartner = experience.value === "Subpartner";
         collegeField.hidden = isSubpartner;
-        collegeInput.required = !isSubpartner;
+        collegeInput.required = false;
         parentReferralField.hidden = !isSubpartner;
         parentReferralInput.required = isSubpartner;
     };
@@ -134,6 +121,12 @@ export function initAdmissionPartnersPage() {
     });
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        const selectedColleges = getCollegeSelections(collegeWidget);
+        const collegeNames = selectedColleges.map((college) =>
+            [college.name, [college.city, college.state].filter(Boolean).join(", ")]
+                .filter(Boolean)
+                .join(" · "),
+        );
         const errors = {
             name: form.elements.name.value.trim() ? "" : "Enter your full name.",
             email: !form.elements.email.value.trim()
@@ -146,9 +139,9 @@ export function initAdmissionPartnersPage() {
                 : "Enter a valid 10-digit phone number.",
             collegeName:
                 !experience.value || experience.value !== "Subpartner"
-                    ? form.elements.collegeName.value.trim()
+                    ? collegeNames.length
                         ? ""
-                        : "Choose a college or enter its name."
+                        : "Choose at least one college or enter a custom college name."
                     : "",
             parentReferralCode:
                 experience.value === "Subpartner" && !parentReferralInput.value.trim()
@@ -175,7 +168,8 @@ export function initAdmissionPartnersPage() {
                 email: values.email,
                 phone: values.phone,
                 experience: values.experience,
-                collegeName: values.collegeName,
+                collegeName: selectedColleges[0]?.name || "",
+                collegeNames,
                 parentReferralCode: isSubpartner ? values.parentReferralCode.trim() : null,
                 consent: true,
             });

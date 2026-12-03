@@ -57,13 +57,6 @@ public class AdmissionReferralController {
     return service.invite(((Number) dashboard.get("id")).longValue(), auth.getName(), request);
   }
 
-  @PutMapping("/api/admission-partners/me/college-terms")
-  @PreAuthorize("hasRole('DIRECT_PARTNER')")
-  public Map<String, Object> collegeTerms(
-      @RequestBody @Valid PartnerTermsRequest request, Authentication auth) {
-    return service.setCollegeTerms(auth.getName(), request);
-  }
-
   @GetMapping("/api/admin/admission-partners")
   @PreAuthorize("hasRole('ADMIN')")
   public List<Map<String, Object>> partners() {
@@ -89,6 +82,15 @@ public class AdmissionReferralController {
       @Valid @RequestBody PartnerDecisionRequest request,
       Authentication auth) {
     return service.decide(id, request, auth.getName());
+  }
+
+  @PatchMapping("/api/admin/admission-partners/{id}/commission-terms")
+  @PreAuthorize("hasRole('ADMIN')")
+  public Map<String, Object> commissionTerms(
+      @PathVariable Long id,
+      @RequestBody @Valid PartnerCommissionTermsRequest request,
+      Authentication auth) {
+    return service.setPartnerCommissionTerms(id, request, auth.getName());
   }
 
   @PatchMapping("/api/admin/admission-partners/leads/{id}/admission")

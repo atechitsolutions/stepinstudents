@@ -1,14 +1,19 @@
 package com.ALL_in_one.collegecatalog.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
 
+import com.ALL_in_one.collegecatalog.dto.CollegeCommissionPriceRequest;
+import com.ALL_in_one.collegecatalog.entity.College;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ALL_in_one.collegecatalog.repository.CollegeRepository;
+import java.math.BigDecimal;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
@@ -45,5 +50,33 @@ class CollegeCatalogServiceTest {
 
     assertEquals(HttpStatus.BAD_REQUEST, negativePage.getStatusCode());
     assertEquals(HttpStatus.BAD_REQUEST, zeroSize.getStatusCode());
+  }
+
+  @Test
+  void collegeCommissionPricesDefaultToOneThousandAndCanBeUpdated() {
+    College college = new College();
+    college.setId(7L);
+    college.setName("North College");
+    college.setCity("Noida");
+    college.setCommissionAmount(null);
+    when(colleges.findAll(any(Sort.class))).thenReturn(List.of(college));
+    when(colleges.findById(7L)).thenReturn(java.util.Optional.of(college));
+
+    var listed = service.commissionPrices();
+    var updated =
+        service.updateCommissionPrice(
+            7L, new CollegeCommissionPriceRequest(new BigDecimal("1250.00")));
+
+    assertEquals(new BigDecimal("1000.00"), listed.get(0).commissionAmount());
+    assertEquals(new BigDecimal("1250.00"), updated.commissionAmount());
+    verify(colleges).save(college);
+  }
+
+  @Test
+  void publicCollegeJsonDoesNotExposeCommissionPrice() throws Exception {
+    College college = new College();
+    college.setCommissionAmount(new BigDecimal("1250.00"));
+
+    assertFalse(new ObjectMapper().writeValueAsString(college).contains("commissionAmount"));
   }
 }
