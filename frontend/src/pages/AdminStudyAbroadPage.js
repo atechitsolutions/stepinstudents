@@ -1,4 +1,4 @@
-import { getCurrentUser } from "../services/authService.js";
+import { getCurrentUser, isAuthenticated } from "../services/authService.js";
 
 import {
     createInstitution,
@@ -248,7 +248,11 @@ async function loadInstitutions() {
 function initializeAdminStudyAbroad() {
     const user = getCurrentUser();
 
-    if (!user || user.role !== "ADMIN") {
+    if (!isAuthenticated() || !user || user.role !== "ADMIN") {
+        setMessage(
+            "Your session is not authorized as an administrator. Log in with an ADMIN account.",
+            "error",
+        );
         return;
     }
 

@@ -33,6 +33,12 @@ async function parseResponse(response) {
     }
 
     if (!response.ok) {
+        if (response.status === 401) {
+            throw new Error("Your administrator session has expired. Please log in again.");
+        }
+        if (response.status === 403) {
+            throw new Error("Access denied. Please log in with an account that has the ADMIN role.");
+        }
         throw new Error(data?.message || `Request failed with status ${response.status}`);
     }
 
