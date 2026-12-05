@@ -263,7 +263,7 @@ export function initCollegePartnerAdminPage() {
         } catch (error) {
             select.innerHTML = '<option value="">Could not load colleges</option>';
             empty.hidden = false;
-            empty.firstChild.textContent = `Cannot reach the backend at localhost:8080 (${error.message}). Start MySQL and the Spring Boot backend, then retry. `;
+            empty.firstChild.textContent = `Cannot reach the backend (${error.message}). Check your connection and try again.`;
             addCollegeLink.hidden = true;
             retryButton.hidden = false;
             return [];
