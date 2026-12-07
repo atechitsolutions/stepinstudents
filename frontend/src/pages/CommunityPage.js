@@ -22,28 +22,9 @@ function communityFooter() {
 }
 
 export function CommunityPage() {
-    if (!isAuthenticated()) {
-        return `
-            <main class="community-auth-wall">
-                <section>
-                    <span class="community-kicker">STEPINSTUDENTS COMMUNITY</span>
-                    <h1>Your Community.<br>Your Connections.</h1>
-                    <p>
-                        Sign in with your StepInStudents account to join the
-                        community conversation and connect with other members.
-                    </p>
-                    <a
-                        class="community-button community-button-primary"
-                        href="/community"
-                        data-auth-required="true"
-                    >
-                        Sign in to continue →
-                    </a>
-                </section>
-            </main>
-            ${communityFooter()}
-        `;
-    }
+    return `
+        <main id="community-page" class="community-page">
+
 
     return `
         <main id="community-page" class="community-page">
