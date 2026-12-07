@@ -1,5 +1,3 @@
-import { isAuthenticated } from "../services/authService.js";
-
 function communityFooter() {
     return `
         <footer class="community-page-footer">
