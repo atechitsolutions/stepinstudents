@@ -19,11 +19,6 @@ function communityFooter() {
     `;
 }
 
-export function CommunityPage() {
-    return `
-        <main id="community-page" class="community-page">
-
-
     return `
         <main id="community-page" class="community-page">
 
