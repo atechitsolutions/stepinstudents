@@ -18,6 +18,7 @@ function communityFooter() {
         </footer>
     `;
 }
+export function CommunityPage() {
 
     return `
         <main id="community-page" class="community-page">
