@@ -110,7 +110,7 @@ const ROUTE_SEO = {
             "ideas and find learning communities on " +
             "StepInStudents.",
         image: "/images/community/student-community-chat.jpg",
-        indexable: false,
+        indexable: true,
         primaryKeyword: "student community",
         secondaryKeywords: [
             "student network",
