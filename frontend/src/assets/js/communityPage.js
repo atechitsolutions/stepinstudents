@@ -1,5 +1,6 @@
+
 import { communityApi as api } from "../../services/communityService.js";
-import { getCurrentUser } from "../../services/authService.js";
+import { getCurrentUser, isAuthenticated } from "../../services/authService.js";
 import { initCommunityFeed } from "./communityFeed.js";
 import { initCommunityProfile } from "./communityProfile.js";
 import {
@@ -89,12 +90,54 @@ export function initCommunityPage() {
     };
 
     const signedInUser = getCurrentUser();
-    const currentUserId = Number(signedInUser?.userId) || null;
+    const hasLoginToken = isAuthenticated();
+    const isCommunityStudent =
+        hasLoginToken && String(signedInUser?.role || "").toUpperCase() === "STUDENT";
+    const currentUserId = isCommunityStudent ? Number(signedInUser?.userId) || null : null;
     const profileUsernameById = new Map();
 
     const avatar = (person, large = false) => communityAvatarHtml(person, large);
 
+    // Use the site's existing authentication modal for visitors who select a protected feature.
+    function requireStudentAccess() {
+        if (isCommunityStudent) return true;
+
+        if (!hasLoginToken) {
+            const loginLink = select('[data-community-chat-signin] [data-auth-required="true"]');
+            if (loginLink) {
+                loginLink.click();
+            } else {
+                window.location.href = "/login";
+            }
+        } else {
+            const role = signedInUser?.role || "unknown";
+            toast(
+                `Community features require a Student account. Your current account role is ${role}.`,
+                true,
+            );
+        }
+
+        return false;
+    }
+
+    // Set the guest UI immediately, before the public chat request completes.
+    const communityChatForm = select("[data-community-chat-form]");
+    const communityChatSignIn = select("[data-community-chat-signin]");
+    if (communityChatForm) communityChatForm.hidden = !isCommunityStudent;
+    if (communityChatSignIn) communityChatSignIn.hidden = isCommunityStudent;
+    if (!isCommunityStudent) {
+        select("[data-my-name]").textContent = "Guest visitor";
+        select("[data-my-course]").textContent = hasLoginToken
+            ? "Student account required"
+            : "Public community access";
+        select("[data-community-chat-user-name]").textContent = hasLoginToken
+            ? "Read-only access"
+            : "Guest visitor";
+    }
+
     const resolveUserNameById = async (userId, name = "") => {
+        if (!isCommunityStudent) return "";
+
         const key = String(userId || "");
         if (!key) return "";
         if (profileUsernameById.has(key)) return profileUsernameById.get(key);
@@ -138,16 +181,18 @@ export function initCommunityPage() {
         const messages = state.communityMessages
             .map((message) => {
                 const senderName = message.senderName || "Community member";
-
-                const own = currentUserId && Number(message.senderId) === currentUserId;
-
+                const own =
+                    isCommunityStudent &&
+                    currentUserId &&
+                    Number(message.senderId) === currentUserId;
                 const reactions = message.reactions || [];
 
-                const reactionButtons = ["👍", "❤️", "😂", "😮", "😢", "🎉"]
-                    .map((emoji) => {
-                        const reaction = reactions.find((item) => item.emoji === emoji);
+                const reactionButtons = isCommunityStudent
+                    ? ["👍", "❤️", "😂", "😮", "😢", "🎉"]
+                          .map((emoji) => {
+                              const reaction = reactions.find((item) => item.emoji === emoji);
 
-                        return `
+                              return `
                     <button
                         type="button"
                         class="community-chat-reaction${reaction?.reactedByMe ? " is-selected" : ""}"
@@ -159,8 +204,69 @@ export function initCommunityPage() {
                         ${emoji}${reaction?.count ? `<span>${reaction.count}</span>` : ""}
                     </button>
                 `;
-                    })
-                    .join("");
+                          })
+                          .join("")
+                    : "";
+
+                const publicReactionSummary = !isCommunityStudent
+                    ? reactions
+                          .filter((reaction) => Number(reaction.count) > 0)
+                          .map(
+                              (reaction) => `
+                        <span class="community-chat-reaction" aria-label="${escapeHtml(reaction.emoji)} reaction count ${Number(reaction.count)}">
+                            ${escapeHtml(reaction.emoji)}<span>${Number(reaction.count)}</span>
+                        </span>
+                    `,
+                          )
+                          .join("")
+                    : "";
+
+                const senderAvatar = own
+                    ? {
+                          userId: currentUserId,
+                          username: "me",
+                          displayName: signedInUser?.fullName,
+                      }
+                    : isCommunityStudent && message.senderId
+                      ? { senderId: message.senderId, senderName }
+                      : { displayName: senderName };
+
+                const senderLabel =
+                    isCommunityStudent && message.senderId && !own
+                        ? `<button type="button" class="community-chat-author" data-view-profile-id="${escapeHtml(message.senderId)}" data-view-profile-name="${escapeHtml(senderName)}">${escapeHtml(senderName)}</button>`
+                        : `<strong>${escapeHtml(senderName)}${own ? " · You" : ""}</strong>`;
+
+                const messageActions = isCommunityStudent
+                    ? `
+                        <div class="community-group-message-actions">
+                            <button
+                                type="button"
+                                class="community-reaction-toggle"
+                                data-community-reaction-toggle
+                                aria-label="Show reactions"
+                                aria-expanded="false"
+                            >😊</button>
+                            <div class="community-group-reactions is-collapsed">
+                                ${reactionButtons}
+                            </div>
+                            <div class="community-group-message-tools">
+                                ${
+                                    own
+                                        ? `<button type="button" data-community-delete="${message.id}">Delete</button>`
+                                        : `<button type="button" data-community-report="${message.id}">⚑ Report</button>`
+                                }
+                            </div>
+                        </div>
+                    `
+                    : publicReactionSummary
+                      ? `
+                        <div class="community-group-message-actions">
+                            <div class="community-group-reactions">
+                                ${publicReactionSummary}
+                            </div>
+                        </div>
+                    `
+                      : "";
 
                 return `
                 <article
@@ -168,23 +274,13 @@ export function initCommunityPage() {
                     data-message-id="${message.id}"
                 >
                     ${communityAvatarHtml(
-                        own
-                            ? {
-                                  userId: currentUserId,
-                                  username: "me",
-                                  displayName: signedInUser?.fullName,
-                              }
-                            : { senderId: message.senderId, senderName },
+                        senderAvatar,
                         false,
                         "community-group-avatar",
                     )}
 
                     <div class="community-group-message-body">
-                        ${
-                            own
-                                ? `<strong>${escapeHtml(senderName)} · You</strong>`
-                                : `<button type="button" class="community-chat-author" data-view-profile-id="${escapeHtml(message.senderId)}" data-view-profile-name="${escapeHtml(senderName)}">${escapeHtml(senderName)}</button>`
-                        }
+                        ${senderLabel}
 
                         <div class="community-group-bubble">
                             ${
@@ -213,35 +309,12 @@ export function initCommunityPage() {
                             </time>
                         </div>
 
-                        <div class="community-group-message-actions">
-                            <!-- Single reaction toggle -->
-                            <button
-                                type="button"
-                                class="community-reaction-toggle"
-                                data-community-reaction-toggle
-                                aria-label="Show reactions"
-                                aria-expanded="false"
-                            >😊</button>
-
-                            <!-- Hidden until the toggle is clicked -->
-                            <div class="community-group-reactions is-collapsed">
-                                ${reactionButtons}
-                            </div>
-
-                            <div class="community-group-message-tools">
-                                ${
-                                    own
-                                        ? `<button type="button" data-community-delete="${message.id}">Delete</button>`
-                                        : `<button type="button" data-community-report="${message.id}">⚑ Report</button>`
-                                }
-                            </div>
-                        </div>
+                        ${messageActions}
                     </div>
                 </article>
             `;
             })
             .join("");
-
         list.innerHTML = `
             ${olderButton}
             ${
@@ -255,7 +328,7 @@ export function initCommunityPage() {
             `
             }
         `;
-        hydrateAvatars(list);
+        if (isCommunityStudent) hydrateAvatars(list);
 
         if (!keepPosition || nearBottom) {
             list.scrollTop = list.scrollHeight;
@@ -282,7 +355,9 @@ export function initCommunityPage() {
         }
 
         try {
-            const items = await api.communityChatMessages(null, beforeId);
+            const items = isCommunityStudent
+                ? await api.communityChatMessages(null, beforeId)
+                : await api.publicCommunityChatMessages(null, beforeId);
 
             if (beforeId) {
                 state.communityHasOlder = items.length >= 60;
@@ -301,20 +376,22 @@ export function initCommunityPage() {
                 renderCommunityMessages();
             }
 
-            select("[data-community-chat-form]").hidden = false;
-            select("[data-community-chat-signin]").hidden = true;
+            select("[data-community-chat-form]").hidden = !isCommunityStudent;
+            select("[data-community-chat-signin]").hidden = isCommunityStudent;
         } catch (error) {
             if (!quiet) {
-                const needsSignIn = /\((401|403)\)/.test(error.message || "");
+                const needsReauthentication =
+                    isCommunityStudent && /\((401|403)\)/.test(error.message || "");
 
-                select("[data-community-chat-form]").hidden = needsSignIn;
+                select("[data-community-chat-form]").hidden = !isCommunityStudent || needsReauthentication;
+                select("[data-community-chat-signin]").hidden = isCommunityStudent && !needsReauthentication;
 
-                list.innerHTML = needsSignIn
+                list.innerHTML = needsReauthentication
                     ? `
                         <div class="community-empty-state is-error">
                             <span>↗</span>
-                            <h3>Sign in to join the chat</h3>
-                            <p>Your session may have expired. Sign in with your StepInStudents account to view and send community messages.</p>
+                            <h3>Sign in again to join the chat</h3>
+                            <p>Your student session may have expired. Sign in again to send messages and use community features.</p>
                             <a class="community-button community-button-primary" href="/community" data-auth-required="true" data-auth-reauth>Sign in again →</a>
                         </div>
                     `
@@ -340,7 +417,9 @@ export function initCommunityPage() {
         const lastId = state.communityMessages.at(-1)?.id || 0;
 
         try {
-            const fresh = await api.communityChatMessages(lastId || null);
+            const fresh = isCommunityStudent
+                ? await api.communityChatMessages(lastId || null)
+                : await api.publicCommunityChatMessages(lastId || null);
 
             if (!fresh.length) return;
 
@@ -471,6 +550,11 @@ export function initCommunityPage() {
     }
 
     async function loadProfile() {
+        if (!isCommunityStudent) {
+            requireStudentAccess();
+            return;
+        }
+
         state.profile = await api.myProfile();
 
         select("[data-my-name]").textContent = state.profile.displayName;
@@ -503,6 +587,11 @@ export function initCommunityPage() {
     }
 
     async function loadDiscovery() {
+        if (!isCommunityStudent) {
+            requireStudentAccess();
+            return;
+        }
+
         const results = select("[data-student-results]");
 
         results.innerHTML = `
@@ -552,6 +641,11 @@ export function initCommunityPage() {
     }
 
     async function loadLists() {
+        if (!isCommunityStudent) {
+            requireStudentAccess();
+            return;
+        }
+
         const [friends, incoming, outgoing, conversations, notifications] = await Promise.all([
             api.friends(),
             api.requests("incoming"),
@@ -835,6 +929,12 @@ export function initCommunityPage() {
     }
 
     function setTab(name) {
+        if (
+            name !== "community-chat" &&
+            name !== "feed" &&
+            !requireStudentAccess()
+        ) return false;
+
         root.querySelectorAll("[data-community-tab]").forEach((button) => {
             const active = button.dataset.communityTab === name;
 
@@ -850,18 +950,20 @@ export function initCommunityPage() {
         });
 
         if (name === "messages") renderChat();
+        return true;
     }
 
     document.querySelector(".community-page-footer")?.addEventListener("click", (event) => {
         const link = event.target.closest("[data-community-tab-link]");
         if (!link) return;
         event.preventDefault();
-        setTab(link.dataset.communityTabLink);
+        if (!setTab(link.dataset.communityTabLink)) return;
         root.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     async function refreshMessages() {
         if (
+            !isCommunityStudent ||
             !state.activeConversation ||
             !select('[data-panel="messages"]').classList.contains("is-active")
         ) {
@@ -988,6 +1090,20 @@ export function initCommunityPage() {
     });
 
     root.addEventListener("click", async (event) => {
+        const protectedAction = event.target.closest(
+            "[data-community-react], [data-community-delete], [data-community-report], " +
+                "[data-add-friend], [data-accept-request], [data-reject-request], " +
+                "[data-cancel-request], [data-remove-friend], [data-message-user], " +
+                "[data-open-conversation], [data-view-profile], [data-view-profile-id], " +
+                "[data-block-user], [data-report-user], [data-notification-read], " +
+                "[data-mark-all-read], [data-my-avatar]",
+        );
+        if (protectedAction && !isCommunityStudent) {
+            event.preventDefault();
+            requireStudentAccess();
+            return;
+        }
+
         const backToConversations = event.target.closest("[data-back-conversations]");
 
         if (backToConversations) {
@@ -1125,12 +1241,12 @@ export function initCommunityPage() {
         if (tab) {
             const name = tab.dataset.communityTab || tab.dataset.communityTabLink;
 
-            setTab(name);
+            if (!setTab(name)) return;
 
             if (name === "community-chat" && !state.communityMessages.length) {
                 await loadCommunityMessages();
             }
-            if (name !== "community-chat" && !state.profile) {
+           if (isCommunityStudent && name !== "community-chat" && !state.profile) {
                 try {
                     await loadProfile();
 
@@ -1407,6 +1523,7 @@ export function initCommunityPage() {
 
     select(".community-search-form").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!requireStudentAccess()) return;
 
         state.page = 0;
 
@@ -1416,11 +1533,13 @@ export function initCommunityPage() {
     });
 
     select("[data-page-prev]").addEventListener("click", async () => {
+        if (!requireStudentAccess()) return;
         state.page = Math.max(0, state.page - 1);
         await run(() => loadDiscovery());
     });
 
     select("[data-page-next]").addEventListener("click", async () => {
+        if (!requireStudentAccess()) return;
         if (state.page + 1 < state.totalPages) {
             state.page += 1;
         }
@@ -1433,6 +1552,7 @@ export function initCommunityPage() {
     );
 
     select("[data-mark-all-read]").addEventListener("click", async () => {
+        if (!requireStudentAccess()) return;
         if (await run(() => api.markAllRead(), "Notifications marked as read.")) {
             await loadLists();
         }
@@ -1440,6 +1560,7 @@ export function initCommunityPage() {
 
     select("[data-profile-form]").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!requireStudentAccess()) return;
 
         const form = event.currentTarget;
         const feedback = select(".community-form-feedback");
@@ -1476,6 +1597,7 @@ export function initCommunityPage() {
 
     select("[data-community-chat-form]").addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!requireStudentAccess()) return;
 
         const form = event.currentTarget;
         const textarea = form.elements.content;
@@ -1522,6 +1644,7 @@ export function initCommunityPage() {
         }
 
         event.preventDefault();
+        if (!requireStudentAccess()) return;
 
         const textarea = event.target.elements.content;
         const content = textarea.value.trim();
@@ -1563,9 +1686,9 @@ export function initCommunityPage() {
     });
 
     async function start() {
-        const user = signedInUser || {};
+        const user = isCommunityStudent ? signedInUser || {} : {};
 
-        if (user.fullName) {
+        if (isCommunityStudent && user.fullName) {
             select("[data-my-name]").textContent = user.fullName;
             refreshCommunityAvatar(select("[data-my-avatar]"), {
                 ...user,
@@ -1574,9 +1697,19 @@ export function initCommunityPage() {
             });
 
             select("[data-community-chat-user-name]").textContent = user.fullName;
+            select("[data-my-course]").textContent = "Community member";
+        } else {
+            select("[data-my-name]").textContent = "Guest visitor";
+            select("[data-my-course]").textContent = hasLoginToken
+                ? "Student account required"
+                : "Public community access";
+            select("[data-community-chat-user-name]").textContent = hasLoginToken
+                ? "Read-only access"
+                : "Guest visitor";
         }
 
-        select("[data-my-course]").textContent = "Community member";
+        select("[data-community-chat-form]").hidden = !isCommunityStudent;
+        select("[data-community-chat-signin]").hidden = isCommunityStudent;
 
         updateCounts();
 
@@ -1599,9 +1732,13 @@ export function initCommunityPage() {
     }
 
     window.addEventListener("pagehide", () => clearInterval(state.timer), { once: true });
+// Global Feed is available to guests and logged-in students.
+initCommunityFeed(root);
 
-    initCommunityFeed(root);
+// Private profile features remain Student-only.
+if (isCommunityStudent) {
     initCommunityProfile(root);
+}
     start();
 }
 
