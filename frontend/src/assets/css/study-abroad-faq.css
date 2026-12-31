@@ -659,3 +659,48 @@
     }
 
 }
+
+/* Inline links inside Study Abroad FAQ answers */
+
+.study-abroad-faq-answer .study-abroad-faq-inline-link {
+    display: inline;
+    color: #245fc8;
+    font-weight: 750;
+    text-decoration: underline;
+    text-decoration-color: rgba(36, 95, 200, .35);
+    text-underline-offset: 3px;
+}
+
+.study-abroad-faq-answer .study-abroad-faq-inline-link:hover {
+    color: #173f9e;
+    text-decoration-color: currentColor;
+}
+
+/* FAQ header description */
+
+.study-abroad-faq-header > div {
+    flex: 1;
+}
+
+.study-abroad-faq-header p {
+    max-width: 740px;
+}
+
+/* Better spacing for longer answers */
+
+.study-abroad-faq-item summary {
+    text-align: left;
+}
+
+.study-abroad-faq-answer p {
+    overflow-wrap: anywhere;
+}
+
+/* Mobile FAQ header */
+
+@media (max-width: 650px) {
+    .study-abroad-faq-header .study-abroad-primary-button {
+        width: 100%;
+        justify-content: center;
+    }
+}

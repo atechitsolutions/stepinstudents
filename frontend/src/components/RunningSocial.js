@@ -1,102 +1,73 @@
 export default function RunningSocial() {
     const items = [
         {
-            icon: "🏛️",
-            title: "Top Universities",
-            subtitle: "Rankings Updated",
-        },
-        {
-            icon: "📢",
-            title: "Admissions Open 2026",
-            subtitle: "Apply Now",
-        },
-        {
-            icon: "🏆",
-            title: "Top Colleges Updated",
-            subtitle: "New Rankings Out",
-        },
-        {
-            icon: "💼",
-            title: "New Internship Opportunities",
-            subtitle: "Apply Before Deadline",
+            icon: "🏫",
+            title: "Explore Schools",
+            subtitle: "Browse school options",
         },
         {
             icon: "🎓",
-            title: "University Admissions",
-            subtitle: "Latest Updates",
+            title: "Compare Colleges",
+            subtitle: "Explore UG and PG choices",
+        },
+        {
+            icon: "💻",
+            title: "Online Education",
+            subtitle: "Browse flexible learning options",
+        },
+        {
+            icon: "💰",
+            title: "Scholarships",
+            subtitle: "Explore financial-aid categories",
+        },
+        {
+            icon: "🌍",
+            title: "Study Abroad",
+            subtitle: "Explore destinations and universities",
         },
     ];
 
     const tickerItems = [...items, ...items];
 
     return `
-        <section class="premium-ticker-section social-ticker-section">
-
+        <section class="premium-ticker-section social-ticker-section" aria-label="Explore education on StepInStudents">
             <div class="premium-ticker">
-
                 <div class="premium-ticker-label">
-
-                    <div class="ticker-label-icon">
-                        🎓
-                    </div>
-
+                    <div class="ticker-label-icon" aria-hidden="true">🎓</div>
                     <div class="ticker-label-text">
-                        <strong>CAMPUS PULSE</strong>
-                        <span>What's Happening in Education</span>
+                        <strong>EXPLORE EDUCATION</strong>
+                        <span>Schools, Colleges &amp; Learning Options</span>
                     </div>
-
                 </div>
-
 
                 <div class="premium-ticker-window">
-
                     <div class="premium-ticker-track">
-
                         ${tickerItems
                             .map(
-                                (item) => `
-                            <div class="premium-ticker-item">
-
-                                <div class="premium-ticker-item-icon">
-                                    ${item.icon}
-                                </div>
-
-                                <div class="premium-ticker-item-content">
-
-                                    <strong>
-                                        ${item.title}
-                                    </strong>
-
-                                    <span>
-                                        ${item.subtitle}
-                                    </span>
-
-                                </div>
-
-                            </div>
-                        `,
+                                (item, index) => `
+                                    <div class="premium-ticker-item" ${index >= items.length ? 'aria-hidden="true"' : ""}>
+                                        <div class="premium-ticker-item-icon" aria-hidden="true">${item.icon}</div>
+                                        <div class="premium-ticker-item-content">
+                                            <strong>${item.title}</strong>
+                                            <span>${item.subtitle}</span>
+                                        </div>
+                                    </div>
+                                `,
                             )
                             .join("")}
-
                     </div>
-
                 </div>
 
-
-                <button
+                <a
                     class="premium-ticker-arrow"
-                    aria-label="View social media updates"
-                >
-                    →
-                </button>
-
+                    href="/latest-news"
+                    aria-label="Browse latest published education news"
+                >→</a>
             </div>
 
-
-            <div class="premium-ticker-progress">
+            <div class="premium-ticker-progress" aria-hidden="true">
                 <span></span>
             </div>
-
         </section>
     `;
 }

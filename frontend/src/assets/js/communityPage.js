@@ -41,6 +41,7 @@ export function initCommunityPage() {
     const state = {
         profile: null,
         communityMessages: [],
+        communityChatOpened: false,
         communityHasOlder: false,
         communityLoading: false,
         students: [],
@@ -410,7 +411,7 @@ export function initCommunityPage() {
     }
 
     async function refreshCommunityMessages() {
-        if (select('[data-panel="community-chat"]')?.hidden) {
+        if (!state.communityChatOpened || select('[data-panel="community-chat"]')?.hidden) {
             return;
         }
 
@@ -958,6 +959,10 @@ export function initCommunityPage() {
         if (!link) return;
         event.preventDefault();
         if (!setTab(link.dataset.communityTabLink)) return;
+        if (link.dataset.communityTabLink === "community-chat" && !state.communityMessages.length) {
+            state.communityChatOpened = true;
+            loadCommunityMessages();
+        }
         root.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -1220,6 +1225,7 @@ export function initCommunityPage() {
         const retryGroup = event.target.closest("[data-community-chat-retry]");
 
         if (retryGroup) {
+            state.communityChatOpened = true;
             await loadCommunityMessages();
             return;
         }
@@ -1243,7 +1249,8 @@ export function initCommunityPage() {
 
             if (!setTab(name)) return;
 
-            if (name === "community-chat" && !state.communityMessages.length) {
+            if (name === "community-chat" && !state.communityChatOpened) {
+                state.communityChatOpened = true;
                 await loadCommunityMessages();
             }
            if (isCommunityStudent && name !== "community-chat" && !state.profile) {
@@ -1713,6 +1720,13 @@ export function initCommunityPage() {
 
         updateCounts();
 
+        // The Global Feed is the first screen for both guests and Student members.
+        // Clicking the tab triggers the feed module's normal initial public/private load.
+        select('[data-community-tab="feed"]')?.click();
+
+        // Load the public chat preview automatically; guests receive read-only messages,
+        // while authenticated Student accounts use the member chat endpoint.
+        state.communityChatOpened = true;
         await loadCommunityMessages();
 
         state.timer = window.setInterval(async () => {

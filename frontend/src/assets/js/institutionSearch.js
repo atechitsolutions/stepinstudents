@@ -98,7 +98,7 @@ async function getUnifiedMatches(query) {
                 category: "College",
                 href: /^\d+$/.test(String(item.id))
                     ? `/colleges/${item.id}`
-                    : `/colleges/ug?q=${encodeURIComponent(item.name)}`,
+                    : `/colleges/ug/?q=${encodeURIComponent(item.name)}`,
             })),
         onlineItems
             .filter((item) =>
@@ -127,6 +127,7 @@ async function getCollegeMatches(query) {
     const includes = (value) => norm(value).includes(term);
     const collegeItems = await getCollegeCatalog();
     return collegeItems
+        .filter((item) => !/(?:-SERVICE-|-ONLINE-|-NEEDS-)/i.test(String(item.directoryCode || "")))
         .filter((item) =>
             includes(`${item.name} ${item.city || ""} ${item.state || ""} ${item.popularCourses || ""}`),
         )
@@ -134,12 +135,47 @@ async function getCollegeMatches(query) {
         .map((item) => ({
             name: item.name,
             location: [item.city, item.state].filter(Boolean).join(", "),
-            category: "College",
+            category:
+                String(item.type || "").toUpperCase() === "UNIVERSITY"
+                    ? "University"
+                    : String(item.type || "").toUpperCase() === "COLLEGE"
+                      ? "College"
+                      : "Institution",
             item,
             href: /^\d+$/.test(String(item.id))
                 ? `/colleges/${item.id}`
-                : `/colleges/ug?q=${encodeURIComponent(item.name)}`,
+                : `/colleges/ug/?q=${encodeURIComponent(item.name)}`,
         }));
+}
+
+function renderCollegeSearchResults(container, matches) {
+    if (!matches.length) {
+        container.innerHTML = `
+            <p class="institution-search-message" role="status">
+                No matching colleges or universities were found. Try an institution name, city or a broader search term.
+            </p>
+        `;
+        container.hidden = false;
+        return;
+    }
+
+    container.innerHTML = `
+        <h2 class="institution-search-results-title">College search results</h2>
+        <div class="institution-search-unified-list">
+            ${matches
+                .map(
+                    (item) => `
+                        <a class="institution-search-unified-item" href="${escapeHtml(item.href)}">
+                            <span>${escapeHtml(item.name)}</span>
+                            <small>${escapeHtml(item.category)}${item.location ? ` · ${escapeHtml(item.location)}` : ""}</small>
+                            <b aria-hidden="true">View profile →</b>
+                        </a>
+                    `,
+                )
+                .join("")}
+        </div>
+    `;
+    container.hidden = false;
 }
 
 function renderUnifiedResults(container, matches) {
@@ -359,7 +395,9 @@ function initializeSearchForm(form) {
                 if (!matchingSuggestions.length) {
                     setSuggestionMessage(
                         suggestions,
-                        "No matching schools, colleges, online programmes or Study Abroad listings found.",
+                        isCollegeHeroSearch
+                            ? "No matching college or university found. Try an institution name or city."
+                            : "No matching schools, colleges, online programmes or Study Abroad listings found.",
                     );
                     return;
                 }
@@ -467,7 +505,28 @@ function initializeSearchForm(form) {
             return;
         }
 
-        // Other forms retain their existing inline search behavior.
+        // The Colleges landing page searches only domestic college records.
+        // Do not mix schools, online programmes or Study Abroad results here.
+        if (form.closest(".college-hero-search-widget")) {
+            results.innerHTML =
+                '<p class="institution-search-message" role="status">Searching colleges and universities…</p>';
+            results.hidden = false;
+            try {
+                const matches = await getCollegeMatches(query);
+                renderCollegeSearchResults(results, matches);
+            } catch (error) {
+                console.error("Unable to search colleges.", error);
+                results.innerHTML = `
+                    <p class="institution-search-message" role="alert">
+                        College search could not be completed. Please try again.
+                    </p>
+                `;
+                results.hidden = false;
+            }
+            return;
+        }
+
+        // Other forms retain their existing unified inline search behavior.
         results.innerHTML =
             '<p class="institution-search-message" ' +
             'role="status">Searching schools, ' +

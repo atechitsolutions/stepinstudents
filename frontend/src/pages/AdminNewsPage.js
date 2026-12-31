@@ -33,6 +33,8 @@ function resetForm() {
     if (id) id.value = "";
     const button = document.getElementById("admin-news-submit");
     if (button) button.textContent = "Add News";
+    const section = document.getElementById("admin-news-section");
+    if (section) section.value = "LATEST";
 }
 
 function fillForm(news) {
@@ -43,6 +45,7 @@ function fillForm(news) {
     document.getElementById("admin-news-category").value = news.category || "";
     document.getElementById("admin-news-country").value = news.country || "";
     document.getElementById("admin-news-image").value = news.imageUrl || "";
+    document.getElementById("admin-news-section").value = news.section || "LATEST";
     document.getElementById("admin-news-published").checked = news.published === true;
     document.getElementById("admin-news-submit").textContent = "Update News";
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -56,6 +59,7 @@ function formData() {
         category: field("admin-news-category"),
         country: field("admin-news-country"),
         imageUrl: field("admin-news-image"),
+        section: field("admin-news-section") || "LATEST",
         published: checked("admin-news-published"),
     };
 }
@@ -79,7 +83,7 @@ function renderList(items) {
                     <span class="admin-content-badge">${escapeHtml(news.category)}</span>
                     <h3>${escapeHtml(news.title)}</h3>
                     <p>${escapeHtml(news.subtitle || "")}</p>
-                    <small>${news.published ? "Published" : "Draft"}</small>
+                    <small>${news.published ? "Published" : "Draft"} · ${escapeHtml(news.section || "LATEST")}</small>
                 </div>
             </div>
             <div class="admin-content-item-actions">
@@ -204,7 +208,14 @@ export default function AdminNewsPage() {
 
                             <div class="admin-form-field full">
                                 <label for="admin-news-description">Full Details</label>
-                                <textarea id="admin-news-description" rows="8" maxlength="2000" required></textarea>
+                                <textarea
+                                    id="admin-news-description"
+                                    rows="8"
+                                    minlength="100"
+                                    maxlength="2000"
+                                    required
+                                ></textarea>
+                                <small>Write at least 100 characters of original, useful detail (maximum 2,000 characters).</small>
                             </div>
 
                             <div class="admin-form-field">
@@ -215,6 +226,14 @@ export default function AdminNewsPage() {
                             <div class="admin-form-field">
                                 <label for="admin-news-country">Country</label>
                                 <input id="admin-news-country" maxlength="80">
+                            </div>
+
+                            <div class="admin-form-field">
+                                <label for="admin-news-section">News Section</label>
+                                <select id="admin-news-section" required>
+                                    <option value="LATEST">Latest News</option>
+                                    <option value="TRENDING">Trending News</option>
+                                </select>
                             </div>
 
                             <div class="admin-form-field full">

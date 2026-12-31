@@ -23,32 +23,43 @@ export function CommunityPage() {
     return `
         <main id="community-page" class="community-page">
 
-            <section class="community-hero" aria-labelledby="community-title">
+            <nav class="community-breadcrumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li aria-current="page">LinkUp Student Community</li>
+                </ol>
+            </nav>
+
+            <section class="community-hero" aria-labelledby="community-hero-title">
 
                 <div class="community-hero-copy">
                     <span class="community-kicker">
-                        STEPINSTUDENTS · STUDENT NETWORK
+                        LINKUP BY STEPINSTUDENTS · ONLINE STUDENT NETWORK
                     </span>
 
-                    <h1 id="community-title">
-                        Your Community.<br>
-                        <span>Your Connections.</span>
-                    </h1>
+                    <h2 id="community-hero-title">
+                        Connect, Learn &amp; Grow in Our<br>
+                        <span>Student Community.</span>
+                    </h2>
 
                     <p>
-                        Meet students, exchange ideas, find study partners,
-                        and build meaningful connections.
+                        Meet students with shared interests, exchange study ideas,
+                        find study partners, and take part in conversations about
+                        courses, projects, and the learning journey.
                     </p>
 
                     <div class="community-hero-actions">
                         <button
                             class="community-button community-button-primary"
-                            data-community-tab-link="community-chat"
+                            data-community-tab-link="feed"
                         >
-                            Community Chat <span>→</span>
+                            Explore the Community <span>→</span>
                         </button>
 
 
+                        <a class="community-button community-button-glass" href="/login">
+                            Join LinkUp <span aria-hidden="true">→</span>
+                        </a>
                     </div>
 
                     <div class="community-hero-stats" aria-live="polite">
@@ -72,9 +83,12 @@ export function CommunityPage() {
                 <figure class="community-hero-photo">
                     <img
                         src="/images/community/community-hero-pin.jpg"
-                        alt="Students connecting and sharing ideas in the StepInStudents community"
+                        alt="Hands joining in a circle, representing student connection and community"
                         loading="eager"
                         fetchpriority="high"
+                        decoding="async"
+                        width="1024"
+                        height="1024"
                     >
 
 
@@ -82,7 +96,7 @@ export function CommunityPage() {
 
             </section>
 
-            <div class="community-dashboard">
+            <div class="community-dashboard" id="community-workspace">
 
                 <aside class="community-sidebar">
 
@@ -111,14 +125,14 @@ export function CommunityPage() {
                     >
                         <button
                             class="is-active"
-                            data-community-tab="community-chat"
+                            data-community-tab="feed"
                             aria-current="page"
                         >
-                            <span>✦</span> Community Chat
+                            <span>◧</span> Global Feed
                         </button>
 
-                        <button data-community-tab="feed">
-                            <span>◧</span> Global Feed
+                        <button data-community-tab="community-chat">
+                            <span>✦</span> Community Chat
                         </button>
 
                         <button data-community-tab="discover">
@@ -163,9 +177,10 @@ export function CommunityPage() {
                 <div class="community-content">
 
                     <section
-                        class="community-panel is-active community-group-panel"
+                        class="community-panel community-group-panel"
                         data-panel="community-chat"
                         aria-labelledby="community-chat-title"
+                        hidden
                     >
 
                         <div class="community-section-heading">
@@ -219,10 +234,10 @@ export function CommunityPage() {
                                 aria-live="polite"
                                 aria-relevant="additions text"
                             >
-                                <div class="community-empty-state">
-                                    <span>✦</span>
-                                    <h3>Loading community chat</h3>
-                                    <p>Getting the latest messages…</p>
+                                <div class="community-empty-state" data-community-chat-initial-state>
+                                    <span aria-hidden="true">✦</span>
+                                    <h3>Loading public community chat</h3>
+                                    <p>Recent public conversations will appear here automatically. Sign in with a Student account to post and participate.</p>
                                 </div>
                             </div>
 
@@ -348,11 +363,15 @@ export function CommunityPage() {
                     </section>
 
                     <section
-                        class="community-panel"
+                        class="community-panel is-active community-feed-panel"
                         data-panel="feed"
-                        aria-label="Global Feed"
-                        hidden
+                        aria-labelledby="community-feed-title"
                     >
+                        <div class="community-feed-heading">
+                            <span class="community-kicker">LINKUP · PUBLIC STUDENT DISCUSSIONS</span>
+                            <h1 id="community-feed-title">Global Student Feed</h1>
+                            <p>Explore public posts, questions, ideas, projects and updates shared by students.</p>
+                        </div>
                         <div data-feed-root></div>
                     </section>
 
@@ -798,6 +817,93 @@ export function CommunityPage() {
 
                 </div>
             </div>
+
+            <section class="community-seo-content" aria-labelledby="community-intro-title">
+                <div class="community-seo-intro">
+                    <span class="community-kicker">A STUDENT NETWORK BUILT AROUND LEARNING</span>
+                    <h2 id="community-intro-title">An online student community for ideas, support and study partners</h2>
+                    <p>
+                        LinkUp is the StepInStudents student community where learners can
+                        discover peers, exchange academic ideas and build useful connections.
+                        Whether you are working through a subject, planning a project or looking
+                        for someone with similar interests, the community gives you a place to
+                        start a conversation and learn alongside other students.
+                    </p>
+                </div>
+
+                <div class="community-seo-feature-grid" aria-label="Community features">
+                    <article class="community-seo-card">
+                        <span aria-hidden="true">✦</span>
+                        <h3>Student discussions</h3>
+                        <p>Explore public community conversations and, with a Student account, take part in the discussion.</p>
+                    </article>
+                    <article class="community-seo-card">
+                        <span aria-hidden="true">◧</span>
+                        <h3>Student feed</h3>
+                        <p>Browse public posts where students share questions, learning ideas, projects and updates.</p>
+                    </article>
+                    <article class="community-seo-card">
+                        <span aria-hidden="true">⌕</span>
+                        <h3>Find study partners</h3>
+                        <p>Student members can discover peers using details such as course, university, region and interests.</p>
+                    </article>
+                    <article class="community-seo-card">
+                        <span aria-hidden="true">◎</span>
+                        <h3>Build learning connections</h3>
+                        <p>Connect with other members through friend requests, profiles and private one-to-one conversations.</p>
+                    </article>
+                </div>
+
+                <div class="community-seo-steps">
+                    <div>
+                        <span class="community-kicker">GET STARTED WITH LINKUP</span>
+                        <h2>How to join the StepInStudents community</h2>
+                        <p>Create a Student account to unlock the member tools and start building your learning network.</p>
+                    </div>
+                    <ol class="community-seo-step-grid">
+                        <li><b>1. Create your account</b><span>Register or sign in with your StepInStudents Student account.</span></li>
+                        <li><b>2. Set up your profile</b><span>Add the learning details and interests you choose to share.</span></li>
+                        <li><b>3. Discover and connect</b><span>Explore students, send connection requests and join conversations.</span></li>
+                    </ol>
+                </div>
+
+                <div class="community-seo-faq" aria-labelledby="community-faq-title">
+                    <span class="community-kicker">LINKUP · COMMON QUESTIONS</span>
+                    <h2 id="community-faq-title">Student community FAQs</h2>
+                    <details>
+                        <summary>What is LinkUp on StepInStudents?</summary>
+                        <p>LinkUp is the StepInStudents online student community. It brings together public conversations, a student feed and member tools for discovering peers and building learning connections.</p>
+                    </details>
+                    <details>
+                        <summary>Can I explore the student community without signing in?</summary>
+                        <p>Visitors can explore the public community chat and public feed. A Student account is required to post, discover student profiles, send connection requests and use private messages.</p>
+                    </details>
+                    <details>
+                        <summary>How can I find a study partner?</summary>
+                        <p>After signing in with a Student account, use student discovery to look for peers by course, university, region or shared interests. You can then send a connection request.</p>
+                    </details>
+                    <details>
+                        <summary>What can students share in the community?</summary>
+                        <p>Students can use the community to discuss learning topics, ask questions and share relevant projects or academic updates. Share only information you are comfortable making visible to the audience selected for your post.</p>
+                    </details>
+                </div>
+
+                <div class="community-seo-related">
+                    <p>Continue exploring StepInStudents:</p>
+                    <a href="/online-education/">Online education programmes</a>
+                    <a href="/study-abroad/">Study abroad guidance</a>
+                    <a href="/colleges/">Colleges and universities in India</a>
+                </div>
+
+                <div class="community-seo-cta">
+                    <div>
+                        <span class="community-kicker">YOUR NEXT CONNECTION STARTS HERE</span>
+                        <h2>Make learning a shared journey.</h2>
+                        <p>Join LinkUp to discover peers, exchange ideas and grow your student network.</p>
+                    </div>
+                    <a class="community-button community-button-primary" href="/login">Join the student community <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
 
             <dialog
                 class="community-profile-dialog"

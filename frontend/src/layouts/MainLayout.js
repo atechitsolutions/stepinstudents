@@ -30,7 +30,6 @@ import TopListsSection from "../components/home/topListsSection.js";
 
 import RankingsSection from "../components/home/rankingsSection.js";
 
-import StudentReviewsSection from "../components/home/studentReviewsSection.js";
 
 import CompareCollegeSection from "../components/home/compareCollegeSection.js";
 
@@ -83,10 +82,7 @@ export default function MainLayout() {
                 ${CurrentAffairs()}
             </section>
 
-            <section
-                id="news"
-                aria-label="Latest education news"
-            >
+            <section aria-label="Latest education news">
                 ${NewsSection()}
             </section>
 
@@ -99,19 +95,13 @@ export default function MainLayout() {
 
 
 
-            <section
-                id="play-school"
-                aria-label="Play school education"
-            >
+            <section aria-label="Play school education">
                 ${PlaySchoolSection()}
             </section>
 
 
 
-            <section
-                id="pre-school"
-                aria-label="Pre school education"
-            >
+            <section aria-label="Pre school education">
                 ${PreSchoolSection()}
             </section>
 
@@ -144,10 +134,7 @@ export default function MainLayout() {
 
 
 
-            <section
-                id="online-education"
-                aria-label="Online and distance education"
-            >
+            <section aria-label="Online and distance education">
                 ${OnlineEducationSection()}
             </section>
 
@@ -162,21 +149,12 @@ export default function MainLayout() {
 
 
 
-            <section
-                id="rankings"
-                aria-label="Education rankings"
-            >
+            <section aria-label="Education rankings">
                 ${RankingsSection()}
             </section>
 
 
 
-            <section
-                id="student-reviews"
-                aria-label="Student reviews"
-            >
-                ${StudentReviewsSection()}
-            </section>
 
 
 
@@ -195,10 +173,7 @@ export default function MainLayout() {
 
 
 
-            <section
-                id="top-lists"
-                aria-label="Top education lists"
-            >
+            <section aria-label="Top education lists">
                 ${TopListsSection()}
             </section>
 
@@ -211,19 +186,13 @@ export default function MainLayout() {
                 ${InstitutionCompareSection()}
             </section>
 
-            <section
-                id="compare-college"
-                aria-label="Compare colleges and universities"
-            >
+            <section aria-label="Compare colleges and universities">
                 ${CompareCollegeSection()}
             </section>
 
 
 
-            <section
-                id="top-companies"
-                aria-label="Top companies and career opportunities"
-            >
+            <section aria-label="Top companies and career opportunities">
                 ${TopCompaniesSection()}
             </section>
 

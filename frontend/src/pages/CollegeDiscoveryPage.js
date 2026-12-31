@@ -176,19 +176,34 @@ const facts = (item) => {
 
 export function CollegesPage() {
     return `<main class="college-discovery-page college-home-page">
-        <section class="college-discovery-hero">
-            <div class="college-hero-copy"><span class="college-eyebrow">COLLEGE DISCOVERY</span><h1>Discover India's Leading Colleges &amp; Universities</h1><p>Find the right college for your next step.</p>
-                <div class="institution-search-widget college-hero-search-widget"><form class="college-hero-search" data-college-search data-institution-search data-search-suggestions-id="college-hero-suggestions" data-search-results-id="college-hero-results"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search colleges, universities or courses" aria-label="Search colleges, universities or courses" autocomplete="off"><button type="submit">Explore colleges <span>→</span></button></form><div id="college-hero-suggestions" class="institution-search-suggestions-list college-hero-suggestions" role="listbox" aria-label="College suggestions" hidden></div><div id="college-hero-results" class="institution-search-results" hidden></div></div>
+        <section class="college-discovery-hero" aria-labelledby="college-discovery-title">
+            <div class="college-hero-copy"><span class="college-eyebrow">COLLEGE DISCOVERY</span><h1 id="college-discovery-title">Colleges in India: Explore &amp; Compare Institutions</h1><p>Browse college and university listings across India. Search by institution, city or course, then explore undergraduate and postgraduate directories.</p>
+                <div class="institution-search-widget college-hero-search-widget"><form class="college-hero-search" data-college-search data-institution-search data-search-suggestions-id="college-hero-suggestions" data-search-results-id="college-hero-results"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search colleges, universities or courses" aria-label="Search colleges, universities or courses" autocomplete="off"><button type="submit">Search colleges <span>→</span></button></form><div id="college-hero-suggestions" class="institution-search-suggestions-list college-hero-suggestions" role="listbox" aria-label="College suggestions" hidden></div><div id="college-hero-results" class="institution-search-results" aria-live="polite" hidden></div></div>
             </div>
             <div class="college-hero-image" role="img" aria-label="University campus" style="background-image:linear-gradient(180deg,rgba(7,28,56,.04),rgba(7,28,56,.68)),url('${esc(photoData["EC-IN-PG-IIMB"] || "")}')"><span>Find a campus that moves you forward</span></div>
         </section>
+        <section class="college-directory-intro" aria-labelledby="college-directory-intro-title">
+            <div class="college-directory-intro-copy">
+                <span class="college-eyebrow">THE COLLEGE DIRECTORY</span>
+                <h2 id="college-directory-intro-title">Explore colleges and universities by study level</h2>
+                <p>Use the directory to discover institutions, compare the information currently available and send an enquiry. Listings are a starting point: courses, eligibility, approvals, fees and admission dates can differ by programme and campus.</p>
+            </div>
+            <div class="college-directory-checklist">
+                <h3>Before you apply</h3>
+                <ul>
+                    <li>Confirm the exact programme and degree-awarding institution.</li>
+                    <li>Check current recognition, approvals and affiliation.</li>
+                    <li>Verify eligibility, total fees, deadlines and placement reports directly.</li>
+                </ul>
+            </div>
+        </section>
         <section class="college-home-listing" aria-labelledby="college-home-ug-title">
-            <div class="college-home-listing-heading"><div><span class="college-eyebrow">01 · UNDERGRADUATE</span><h2 id="college-home-ug-title">Explore UG Colleges</h2><p class="college-home-count" data-college-home-count="ug" aria-live="polite">Loading listings…</p></div><a href="/colleges/ug">Open UG directory <span>→</span></a></div>
+            <div class="college-home-listing-heading"><div><span class="college-eyebrow">01 · UNDERGRADUATE</span><h2 id="college-home-ug-title">Explore UG Colleges</h2><p class="college-home-count" data-college-home-count="ug" aria-live="polite">Loading listings…</p></div><a href="/colleges/ug/">Open UG directory <span>→</span></a></div>
             <div class="college-results-grid college-home-card-grid" data-college-home-ug><p class="college-directory-loading">Loading UG colleges…</p></div>
             <button class="college-home-show-more" type="button" data-show-more="ug" hidden>Show more UG colleges <span>↓</span></button>
         </section>
         <section class="college-home-listing college-home-pg-listing" aria-labelledby="college-home-pg-title">
-            <div class="college-home-listing-heading"><div><span class="college-eyebrow">02 · POSTGRADUATE</span><h2 id="college-home-pg-title">Explore PG Colleges</h2><p class="college-home-count" data-college-home-count="pg" aria-live="polite">Loading listings…</p></div><a href="/colleges/pg">Open PG directory <span>→</span></a></div>
+            <div class="college-home-listing-heading"><div><span class="college-eyebrow">02 · POSTGRADUATE</span><h2 id="college-home-pg-title">Explore PG Colleges</h2><p class="college-home-count" data-college-home-count="pg" aria-live="polite">Loading listings…</p></div><a href="/colleges/pg/">Open PG directory <span>→</span></a></div>
             <div class="college-results-grid college-home-card-grid" data-college-home-pg><p class="college-directory-loading">Loading PG colleges…</p></div>
             <button class="college-home-show-more" type="button" data-show-more="pg" hidden>Show more PG colleges <span>↓</span></button>
         </section>
@@ -197,13 +212,16 @@ export function CollegesPage() {
 }
 
 export function CollegeDirectoryPage(level = "UG") {
-    const title =
-        level === "PG"
-            ? "Postgraduate colleges & universities"
-            : "Undergraduate colleges & universities";
+    const isPostgraduate = level === "PG";
+    const title = isPostgraduate
+        ? "Postgraduate Colleges in India"
+        : "Undergraduate Colleges in India";
+    const intro = isPostgraduate
+        ? "Browse postgraduate institution listings by name, state and institution type. Check the exact master's, management or other postgraduate programme, entry requirements and study location with the institution before applying."
+        : "Browse undergraduate institution listings by name, state and institution type. Check the exact bachelor's programme, subject availability, eligibility and campus details with the institution before applying.";
     return `<main class="college-discovery-page college-directory-page" data-college-directory data-level="${level}">
-        <section class="college-directory-heading"><a class="college-back-link" href="/colleges">← College discovery</a><div><span class="college-eyebrow">${level === "PG" ? "POSTGRADUATE" : "UNDERGRADUATE"} DIRECTORY</span><h1>${title}</h1></div></section>
-        <nav class="college-level-tabs" aria-label="Study level"><a class="${level === "UG" ? "active" : ""}" href="/colleges/ug">UG Colleges</a><a class="${level === "PG" ? "active" : ""}" href="/colleges/pg">PG Colleges</a></nav>
+        <section class="college-directory-heading"><a class="college-back-link" href="/colleges/">← All colleges in India</a><div><span class="college-eyebrow">${isPostgraduate ? "POSTGRADUATE" : "UNDERGRADUATE"} DIRECTORY</span><h1>${title}</h1><p>${intro}</p></div></section>
+        <nav class="college-level-tabs" aria-label="Study level"><a class="${level === "UG" ? "active" : ""}" href="/colleges/ug/"${level === "UG" ? ' aria-current="page"' : ""}>UG Colleges</a><a class="${level === "PG" ? "active" : ""}" href="/colleges/pg/"${level === "PG" ? ' aria-current="page"' : ""}>PG Colleges</a></nav>
         <section class="college-filter-panel" aria-label="College search and filters"><form data-college-filter-form>
             <label class="college-search-field"><span>Search</span><div class="college-directory-search-wrap"><input name="q" type="search" placeholder="College, university or course" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="college-directory-suggestions"><div id="college-directory-suggestions" class="college-directory-suggestions" role="listbox" hidden></div></div></label>
             <label><span>State</span><select name="state"><option value="">All states</option></select></label>
@@ -211,8 +229,9 @@ export function CollegeDirectoryPage(level = "UG") {
             <label><span>Institution type</span><select name="type"><option value="">All types</option><option value="UNIVERSITY">University</option><option value="COLLEGE">College</option><option value="INSTITUTION">Institution</option></select></label>
 
             <button class="college-filter-submit" type="submit">Search colleges <span>→</span></button><button class="college-clear-filters" type="reset">Clear filters</button>
-        </form></section>
-        <section class="college-results-section"><div class="college-results-heading"><div><span class="college-eyebrow">STEPINSTUDENTS DIRECTORY</span><h2>Explore institutions</h2></div><p data-college-results-count>Loading directory…</p></div><div class="college-results-grid" data-college-results aria-live="polite"></div><div class="college-pagination" data-college-pagination></div></section>
+        </form><p class="college-filter-note">Use these filters to narrow the listings. Confirm programme availability, approvals, eligibility, fees and current admissions on the institution’s official website.</p></section>
+        <section class="college-results-section"><div class="college-results-heading"><div><span class="college-eyebrow">STEPINSTUDENTS DIRECTORY</span><h2>${isPostgraduate ? "Explore postgraduate institutions" : "Explore undergraduate institutions"}</h2></div><p data-college-results-count aria-live="polite">Loading directory…</p></div><div class="college-results-grid" data-college-results aria-live="polite"></div><div class="college-pagination" data-college-pagination></div></section>
+        <section class="college-directory-guidance" aria-labelledby="college-directory-guidance-title"><h2 id="college-directory-guidance-title">What to check when comparing ${isPostgraduate ? "postgraduate" : "undergraduate"} colleges</h2><div class="college-directory-guidance-grid"><article><h3>Programme details</h3><p>Confirm the exact degree or diploma, subject, campus, duration and mode of study.</p></article><article><h3>Recognition and eligibility</h3><p>Check the degree-awarding body, relevant approvals, admission criteria and entrance requirements.</p></article><article><h3>Fees and outcomes</h3><p>Ask for the complete fee schedule and the latest programme-level placement or outcome report, where applicable.</p></article></div></section>
         <div class="college-compare-dock" data-college-compare hidden></div>
     </main>`;
 }
@@ -224,7 +243,7 @@ export function CollegeDetailPage(id) {
 function card(item, index, level) {
     const { website, image, photoSource, photoSourceLabel, description } = facts(item);
     const location = [item.city, item.state].filter(Boolean).join(", ") || "Location not listed";
-    const programs = item.popularCourses || "";
+    const programs = String(item.popularCourses || "").trim() || "Programme details not listed";
     const imageMarkup = image
         ? `<img src="${esc(image)}" loading="lazy" alt="${esc(item.name)} campus" onerror="this.remove()">`
         : "";
@@ -333,8 +352,14 @@ function bindDirectory(root) {
             `<div class="college-empty-state"><span>⌕</span><h3>No institutions match these filters</h3><p>Try clearing a filter or searching with a broader term.</p></div>`;
         pagination.innerHTML =
             pages > 1
-                ? `<button data-page="${page - 1}" ${page === 1 ? "disabled" : ""}>← Previous</button><span>Page ${page} of ${pages}</span><button data-page="${page + 1}" ${page === pages ? "disabled" : ""}>Next →</button>`
+                ? `<button type="button" data-page="${page - 1}" ${page === 1 ? "disabled" : ""}>← Previous</button><span>Page ${page} of ${pages}</span><button type="button" data-page="${page + 1}" ${page === pages ? "disabled" : ""}>Next →</button>`
                 : "";
+        grid.querySelectorAll("[data-compare-id]").forEach((button) => {
+            const selected = chosen.has(Number(button.dataset.compareId));
+            button.setAttribute("aria-pressed", String(selected));
+            button.classList.toggle("is-selected", selected);
+            button.innerHTML = selected ? "Added ✓" : "Compare <span>＋</span>";
+        });
         updateDock();
     };
     const searchParams = new URLSearchParams(location.search);
@@ -465,7 +490,7 @@ function showCompare(items) {
         ["Reviews", (college) => assessmentCell(college, "studentReviews", "Reviews")],
         ["Confidence", (college) => assessmentCell(college, "dataConfidence", "Confidence")],
     ];
-    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="Compare colleges"><button class="college-modal-close" aria-label="Close">×</button><span class="college-eyebrow">SIDE BY SIDE</span><h2>Compare institutions</h2><p class="college-compare-note">Short summaries from the supplied data; open a college profile for full notes.</p><div class="college-comparison-table-wrap"><table class="college-comparison-table"><thead><tr><th scope="col">Compare by</th>${items.map((college) => `<th scope="col">${esc(college.name)}</th>`).join("")}</tr></thead><tbody>${rows
+    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="Compare colleges"><button class="college-modal-close" aria-label="Close">×</button><span class="college-eyebrow">SIDE BY SIDE</span><h2>Compare institutions</h2><p class="college-compare-note">Directory notes are indicative and are not official ratings, rankings or verified outcome data. Confirm programme-specific details with each institution.</p><div class="college-comparison-table-wrap"><table class="college-comparison-table"><thead><tr><th scope="col">Compare by</th>${items.map((college) => `<th scope="col">${esc(college.name)}</th>`).join("")}</tr></thead><tbody>${rows
         .map(
             ([label, getValue]) =>
                 `<tr><th scope="row">${esc(label)}</th>${items.map((college) => `<td>${getValue(college)}</td>`).join("")}</tr>`,
@@ -545,7 +570,7 @@ function openCollegeDetails(cardElement) {
         ["Confidence", assessment?.dataConfidence],
     ].filter(([, value]) => value);
     const assessmentMarkup = assessmentFields.length
-        ? `<section class="college-profile-assessment"><div class="college-profile-assessment-heading"><h3>College assessment</h3><p>General estimates; confirm details with each college.</p></div><div class="college-profile-assessment-grid">${assessmentFields
+        ? `<section class="college-profile-assessment"><div class="college-profile-assessment-heading"><h3>College assessment</h3><p>These are indicative directory notes, not official ratings or verified outcome data. Confirm each claim with the institution.</p></div><div class="college-profile-assessment-grid">${assessmentFields
               .map(
                   ([label, value]) =>
                       `<details class="college-profile-assessment-card"><summary><span class="college-profile-assessment-label">${esc(label)}</span><span class="college-profile-assessment-preview">${esc(shortAssessmentText(value, label))}</span></summary><p>${esc(value)}</p></details>`,
@@ -557,7 +582,7 @@ function openCollegeDetails(cardElement) {
         assessment?.courseQuality
             ? "Course and syllabus notes below"
             : cardElement.dataset.collegePrograms;
-    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(name)} details"><button class="college-modal-close" type="button" aria-label="Close details">×</button>${image ? `<img class="college-profile-modal-image" src="${esc(image)}" alt="${esc(name)} campus">` : ""}<span class="college-eyebrow">COLLEGE PROFILE</span><h2>${esc(name)}</h2><p class="college-profile-location">${esc(cardElement.dataset.collegeLocation)}</p><dl class="college-profile-facts"><div><dt>Institution</dt><dd>${esc(cardElement.dataset.collegeType)}</dd></div><div><dt>Study level</dt><dd>${esc(cardElement.dataset.collegeLevel)}</dd></div><div><dt>Programmes</dt><dd>${esc(programmeDetails)}</dd></div></dl><section class="college-profile-overview"><h3>Overview</h3><p>${esc(cardElement.dataset.collegeOverview)}</p></section>${assessmentMarkup}<div class="college-profile-actions"><button class="college-button college-button-primary" type="button" data-profile-enquiry>Enquiry →</button></div></section>`;
+    modal.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(name)} details"><button class="college-modal-close" type="button" aria-label="Close details">×</button>${image ? `<img class="college-profile-modal-image" src="${esc(image)}" alt="${esc(name)} campus">` : ""}<span class="college-eyebrow">COLLEGE PROFILE</span><h2>${esc(name)}</h2><p class="college-profile-location">${esc(cardElement.dataset.collegeLocation)}</p><dl class="college-profile-facts"><div><dt>Institution</dt><dd>${esc(cardElement.dataset.collegeType)}</dd></div><div><dt>Study level</dt><dd>${esc(cardElement.dataset.collegeLevel)}</dd></div><div><dt>Programmes</dt><dd>${esc(programmeDetails)}</dd></div></dl><section class="college-profile-overview"><h3>Overview</h3><p>${esc(cardElement.dataset.collegeOverview)}</p></section>${assessmentMarkup}<div class="college-profile-actions">${website ? `<a class="college-button" href="${esc(website)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>` : ""}<button class="college-button college-button-primary" type="button" data-profile-enquiry>Enquiry →</button></div></section>`;
     modal.addEventListener("click", (event) => {
         if (event.target === modal || event.target.closest(".college-modal-close")) modal.remove();
     });
@@ -630,12 +655,8 @@ export function initCollegeDiscoveryPage() {
     }
     const directory = document.querySelector("[data-college-directory]");
     if (directory) bindDirectory(directory);
-    const heroForm = document.querySelector("[data-college-search]");
-    heroForm?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = new FormData(heroForm).get("q");
-        location.href = `/colleges/ug${q ? `?q=${encodeURIComponent(q)}` : ""}`;
-    });
+    // The shared institution-search module handles the college hero form. Do not
+    // redirect every query to UG: postgraduate queries must remain searchable.
     const homeUG = document.querySelector("[data-college-home-ug]");
     const homePG = document.querySelector("[data-college-home-pg]");
     const homeCompareDock = document.querySelector("[data-college-home-compare]");
@@ -761,7 +782,7 @@ export function initCollegeDiscoveryPage() {
             .then((c) => {
                 const f = facts(c);
                 const content = detail.querySelector(".college-detail-content");
-                content.innerHTML = `<a class="college-back-link" href="/colleges/ug">← Back to directory</a><span class="college-eyebrow">COLLEGE PROFILE</span><h1>${esc(c.name)}</h1><p class="college-detail-location">${esc([c.city, c.state, c.country].filter(Boolean).join(", "))}</p>${f.image ? `<img class="college-detail-image" src="${esc(f.image)}" alt="${esc(c.name)} campus" loading="lazy">` : ""}<section class="college-detail-facts"><h2>Institution overview</h2><p>${esc(f.description)}</p><dl><dt>Institution type</dt><dd>${esc(c.type || "Not listed")}</dd><dt>Courses</dt><dd>${esc(c.popularCourses || "Not listed")}</dd><dt>Location</dt><dd>${esc([c.city, c.state].filter(Boolean).join(", ") || "Not listed")}</dd></dl></section>`;
+                content.innerHTML = `<a class="college-back-link" href="/colleges/">← Back to college directory</a><span class="college-eyebrow">COLLEGE PROFILE</span><h1>${esc(c.name)}</h1><p class="college-detail-location">${esc([c.city, c.state, c.country].filter(Boolean).join(", "))}</p>${f.image ? `<img class="college-detail-image" src="${esc(f.image)}" alt="${esc(c.name)} campus" loading="lazy">` : ""}<section class="college-detail-facts"><h2>Institution overview</h2><p>${esc(f.description)}</p><dl><dt>Institution type</dt><dd>${esc(c.type || "Not listed")}</dd><dt>Courses</dt><dd>${esc(c.popularCourses || "Programme details not listed")}</dd><dt>Location</dt><dd>${esc([c.city, c.state].filter(Boolean).join(", ") || "Not listed")}</dd></dl>${f.website ? `<p><a href="${esc(f.website)}" target="_blank" rel="noopener noreferrer">Visit official website ↗</a></p>` : ""}</section>`;
             })
             .catch(() => {
                 detail.innerHTML = `<section class="college-empty-state"><h1>College profile unavailable</h1><p>This institution could not be found in the directory.</p><a href="/colleges">Return to college discovery</a></section>`;

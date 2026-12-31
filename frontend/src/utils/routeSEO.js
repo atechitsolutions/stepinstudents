@@ -44,26 +44,34 @@ const ROUTE_SEO = {
     "/": {
         title: "Education in India: Schools, Colleges & Courses | StepInStudents",
         description:
-            "Compare schools, colleges and " +
-            "universities in India. Explore courses, " +
-            "scholarships, education rankings and " +
-            "study abroad options on StepInStudents.",
+            "Explore education in India with school and " +
+            "college directories, course options, " +
+            "scholarships and study abroad guidance " +
+            "on StepInStudents.",
         image: "/images/banner/education-banner.jpeg",
         indexable: true,
-        primaryKeyword: "education",
+        primaryKeyword: "education in India",
         secondaryKeywords: [
-            "education in India",
             "schools in India",
             "colleges in India",
-            "university courses",
+            "universities in India",
+            "courses in India",
             "education scholarships",
-            "study abroad",
+            "study abroad options",
         ],
     },
     "/login": {
         title: "Sign In | StepInStudents",
         description: "Sign in or create your StepInStudents account.",
         indexable: false,
+    },
+    "/register": {
+        title: "Create Your Student Account | StepInStudents",
+        description:
+            "Create a StepInStudents account to explore education opportunities, " +
+            "connect with students and manage your learning interests.",
+        indexable: false,
+        robots: "noindex, nofollow",
     },
     "/study-abroad": {
         title: "Study Abroad from India: Courses & Universities | StepInStudents",
@@ -85,93 +93,117 @@ const ROUTE_SEO = {
         ],
     },
     "/online-education": {
-        title: "Online Education: Compare Courses & Degrees | StepInStudents",
+        title: "Online Education in India: Courses & Degrees | StepInStudents",
         description:
-            "Compare online courses, certificates, " +
-            "diplomas and degrees by subject, level, " +
-            "study mode and destination. Explore " +
-            "options from universities and learning " +
-            "providers.",
+            "Explore online education in India. Compare " +
+            "degree programmes and courses by subject, " +
+            "eligibility, fees and study mode. Verify " +
+            "recognition before applying.",
         image: "/images/online-education-footer.jpg",
         indexable: true,
         primaryKeyword: "online education",
         secondaryKeywords: [
-            "online courses",
-            "online degrees",
+            "online degree programmes in India",
+            "online courses for students",
+            "online universities in India",
+            "compare online degree programmes",
             "distance learning",
             "online certificates",
-            "compare online programmes",
         ],
     },
     "/community": {
-        title: "Student Community for Learning & Connections | StepInStudents",
+        title: "Student Community & Study Partners | StepInStudents LinkUp",
         description:
-            "Connect with students, exchange study " +
-            "ideas and find learning communities on " +
-            "StepInStudents.",
+            "Join LinkUp, the StepInStudents online student community. " +
+            "Connect with peers, exchange study ideas, find study partners " +
+            "and join academic discussions.",
         image: "/images/community/student-community-chat.jpg",
         indexable: true,
         primaryKeyword: "student community",
         secondaryKeywords: [
+            "online student community",
             "student network",
+            "connect with students",
             "study partners",
             "student groups",
-            "education discussions",
+            "academic discussions",
         ],
     },
     "/colleges": {
-        title: "Discover Colleges & Universities in India | StepInStudents",
+        title: "Colleges in India: Explore & Compare Institutions | StepInStudents",
         description:
-            "Explore Indian colleges and " +
-            "universities, browse undergraduate and " +
-            "postgraduate options, and search the " +
-            "StepInStudents college directory.",
+            "Explore colleges in India by location and institution type. " +
+            "Browse UG and PG directories, compare available details " +
+            "and contact institutions.",
         image: "/images/banner/education-banner.jpeg",
         indexable: true,
         primaryKeyword: "colleges in India",
         secondaryKeywords: [
-            "Indian universities",
-            "UG colleges",
-            "PG colleges",
+            "colleges and universities in India",
             "college directory",
+            "compare colleges",
+            "UG colleges in India",
+            "PG colleges in India",
         ],
     },
     "/schools": {
-        title: "School Directory in India | StepInStudents",
+        title: "Schools in India: Find & Compare Schools | StepInStudents",
         description:
-            "Explore schools across India by region, " +
-            "board and school type. Compare verified " +
-            "school information and send an enquiry " +
-            "to a school.",
+            "Explore school listings in India by state, city, board and school type. " +
+            "Search day schools, boarding schools, preschools and play schools, " +
+            "then send an enquiry to a school.",
         image: "/images/banner/education-banner.jpeg",
         indexable: true,
         primaryKeyword: "schools in India",
         secondaryKeywords: [
-            "school directory",
-            "boarding schools",
-            "day schools",
+            "school directory in India",
+            "boarding schools in India",
+            "day schools in India",
             "CBSE schools",
             "ICSE schools",
+            "preschools and play schools",
         ],
     },
     "/colleges/ug": {
-        title: "Undergraduate Colleges in India | StepInStudents",
+        title: "UG Colleges in India: Explore Undergraduate Options | StepInStudents",
         description:
-            "Search undergraduate colleges and universities in the StepInStudents directory.",
+            "Explore undergraduate colleges in India by name, state and type. " +
+            "Check courses, eligibility, fees and admissions with each institution.",
+        image: "/images/banner/education-banner.jpeg",
         indexable: true,
         primaryKeyword: "undergraduate colleges in India",
+        secondaryKeywords: [
+            "UG colleges in India",
+            "undergraduate universities",
+            "bachelor degree colleges",
+            "undergraduate college directory",
+        ],
     },
     "/colleges/pg": {
-        title: "Postgraduate Colleges in India | StepInStudents",
+        title: "PG Colleges in India: Explore Postgraduate Options | StepInStudents",
         description:
-            "Search postgraduate colleges and universities in the StepInStudents directory.",
+            "Explore postgraduate colleges in India by name, state and type. " +
+            "Check programme details, eligibility, fees and admissions with each institution.",
+        image: "/images/banner/education-banner.jpeg",
         indexable: true,
         primaryKeyword: "postgraduate colleges in India",
+        secondaryKeywords: [
+            "PG colleges in India",
+            "postgraduate universities",
+            "master degree colleges",
+            "postgraduate college directory",
+        ],
     },
     "/study-abroad/search-results": {
         title: "Study Abroad Search Results | StepInStudents",
         description: "Search study abroad institutions and destinations on StepInStudents.",
         indexable: false,
+    },
+    "/admin/school-enquiries": {
+        title: "Manage School Enquiries | StepInStudents Admin",
+        description: "Review and manage private school enquiry submissions. Administrator access is required.",
+        indexable: false,
+        robots: "noindex, nofollow",
     },
     "/admin": {
         title: "Admin Dashboard | StepInStudents",
@@ -260,7 +292,8 @@ function upsertMeta(selector, attribute, value) {
     let element = document.head.querySelector(selector);
     if (!element) {
         element = document.createElement("meta");
-        element.setAttribute(attribute, selector.match(/\[([^=]+)=/)?.[1] || attribute);
+        const metaKey = selector.match(/\[(?:name|property)=["']?([^"'\]]+)/)?.[1];
+        element.setAttribute(attribute, metaKey || attribute);
         document.head.append(element);
     }
     element.setAttribute("content", value);
@@ -280,44 +313,103 @@ function upsertCanonical(url) {
     element.href = url;
 }
 
-function setRouteSchema(page, canonical) {
+function setRouteSchema(page, canonical, path) {
     document.getElementById("route-seo-page-schema")?.remove();
-    if (!page.indexable || canonical !== `${SITE_ORIGIN}/`) return;
+    if (!page.indexable || !canonical) return;
+
+    const isCollegeCollection = ["/colleges", "/colleges/ug", "/colleges/pg"].includes(path);
+    const isSchoolCollection = path === "/schools";
+    const isCommunityPage = path === "/community";
+    const breadcrumbItems = [{
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${SITE_ORIGIN}/`,
+    }];
+
+    if (isCollegeCollection) {
+        breadcrumbItems.push({
+            "@type": "ListItem",
+            position: 2,
+            name: "Colleges in India",
+            item: `${SITE_ORIGIN}/colleges/`,
+        });
+        if (path === "/colleges/ug" || path === "/colleges/pg") {
+            breadcrumbItems.push({
+                "@type": "ListItem",
+                position: 3,
+                name: path === "/colleges/ug" ? "Undergraduate Colleges in India" : "Postgraduate Colleges in India",
+                item: canonical,
+            });
+        }
+    } else if (isSchoolCollection) {
+        breadcrumbItems.push({
+            "@type": "ListItem",
+            position: 2,
+            name: "Schools in India",
+            item: canonical,
+        });
+    } else if (isCommunityPage) {
+        breadcrumbItems.push({
+            "@type": "ListItem",
+            position: 2,
+            name: "Student Community - LinkUp",
+            item: canonical,
+        });
+    } else if (path === "/admission-partners") {
+        breadcrumbItems.push({
+            "@type": "ListItem",
+            position: 2,
+            name: "Admission Partners",
+            item: canonical,
+        });
+    }
+
     const schema = {
         "@context": "https://schema.org",
-        "@type": "WebPage",
+        "@type": isCollegeCollection || isSchoolCollection ? "CollectionPage" : "WebPage",
+        "@id": `${canonical}#webpage`,
         name: page.title,
         description: page.description,
         url: canonical,
         inLanguage: "en-IN",
         isPartOf: { "@type": "WebSite", name: "StepInStudents", url: `${SITE_ORIGIN}/` },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_ORIGIN}${page.image}` },
+        ...(isCommunityPage ? { about: { "@type": "Thing", name: "Online student community and peer learning" } } : {}),
         breadcrumb: {
             "@type": "BreadcrumbList",
-            itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
-            ],
+            itemListElement: breadcrumbItems,
         },
     };
+
+    if (page.image) {
+        schema.primaryImageOfPage = {
+            "@type": "ImageObject",
+            url: `${SITE_ORIGIN}${page.image}`,
+        };
+    }
+
     const script = document.createElement("script");
     script.id = "route-seo-page-schema";
     script.type = "application/ld+json";
     script.textContent = JSON.stringify(schema);
     document.head.append(script);
 }
-
 export function applyRouteSEO(pathname = window.location.pathname) {
     const path = pathname.replace(/\/+$/, "") || "/";
     // These entry pages ship dedicated static metadata and own page helpers.
     // Avoid replacing their richer social/schema tags with generic metadata.
     if (path === "/study-abroad" || path === "/online-education") return;
-    const page =
-        ROUTE_SEO[path] ||
-        (path === "/index.html"
-            ? ROUTE_SEO["/"]
-            : /^\/colleges\/\d+$/.test(path)
-              ? ROUTE_SEO["/colleges"]
-              : null);
+    const collegeDetailRoute = /^\/colleges\/\d+$/.test(path);
+    const page = collegeDetailRoute
+        ? {
+              title: "College Profile | StepInStudents",
+              description:
+                  "View institution information in the StepInStudents college directory. " +
+                  "Confirm current programmes, eligibility, fees and admissions with the institution.",
+              indexable: false,
+              robots: "noindex, follow",
+          }
+        : ROUTE_SEO[path] || (path === "/index.html" ? ROUTE_SEO["/"] : null);
     if (!page) {
         document.title = "Page Not Found | StepInStudents";
         const description =
@@ -349,7 +441,7 @@ export function applyRouteSEO(pathname = window.location.pathname) {
     upsertMeta(
         'meta[name="robots"]',
         "name",
-        page.indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow",
+        page.robots || (page.indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"),
     );
     upsertMeta('meta[property="og:type"]', "property", "website");
     upsertMeta('meta[property="og:site_name"]', "property", "StepInStudents");
@@ -391,7 +483,8 @@ export function applyRouteSEO(pathname = window.location.pathname) {
         document.head.querySelector('meta[name="twitter:image"]')?.remove();
         document.head.querySelector('meta[name="twitter:image:alt"]')?.remove();
     }
-    setRouteSchema(page, canonical);
+    setRouteSchema(page, canonical, path);
 }
 
 export const SEO_KEYWORD_MAP = ROUTE_SEO;
+

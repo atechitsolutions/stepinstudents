@@ -197,15 +197,7 @@ export function SchoolSection() {
                 detailsOnCard: false,
                 actionLayout: "home-directory-actions",
                 enquiryHref: `/schools?category=all&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}&enquire=1`,
-                overview: [
-                    school.ranking,
-                    school.highlight,
-                    school.rating
-                        ? `Listed rating: ${school.rating}/5${school.reviews ? ` from ${school.reviews} reviews` : ""}.`
-                        : "",
-                ]
-                    .filter(Boolean)
-                    .join(" "),
+                overview: "",
 
                 actionLabel: "Explore School",
             },
@@ -238,22 +230,21 @@ export function SchoolSection() {
 
 
                     <h2>
-                        Top Schools in India
+                        Schools in India
                     </h2>
 
 
                     <p>
-                        Explore leading schools across India and
-                        compare CBSE, ICSE, IB and IGCSE school boards,
-                        classes, locations, academic environment,
-                        ratings and student opportunities.
+                        Explore schools across India by location, school type
+                        and curriculum. Browse CBSE, ICSE, IB and IGCSE options,
+                        then confirm current admissions and fees with each school.
                     </p>
 
                 </div>
 
 
                 <div class="school-region-search school-region-search-inline" aria-label="Find schools by region">
-                    <label for="school-region-select">Find top schools by region</label>
+                    <label for="school-region-select">Find schools by region</label>
                     <div class="school-region-controls">
                         <select id="school-region-select" aria-label="Select a region">
                             <option value="">Choose a region</option>

@@ -9,9 +9,7 @@ import { careerStudyPaths } from "../data/careerStudyPaths.js";
 import onlineEducationHeroVideo from "../assets/images/online-education-hero.mp4";
 import onlineEducationHeroPoster from "../assets/images/online-education-hero.jpg";
 import onlineEducationStudentPortrait from "../assets/images/online-education-student-portrait.jpg";
-import renderOnlineEducationLeadForm, {
-    bindOnlineEducationLeadForm,
-} from "../components/onlineeducationleadform.js";
+import renderOnlineEducationLeadForm from "../components/onlineeducationleadform.js";
 const INSTITUTION_CAMPUS_IMAGES = {
     asu:
         "https://images.unsplash.com/photo-156277" +
@@ -925,10 +923,12 @@ export default function OnlineEducationPage() {
             <div class="oe-hero-panel">
               <div class="oe-hero-copy">
                 <p class="oe-hero-label"><span class="oe-hero-label-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10v5c3.7 2.7 8.3 2.7 12 0v-5M22 8v6"/></svg></span> Online Education</p>
-                <h1>Compare &amp; Choose<br>Your <span>Online Degree</span></h1>
+                <h1>Online Education in India:<br><span>Compare Courses &amp; Degrees</span></h1>
                 <p class="oe-hero-description">
-                  Explore online MBA, MCA, BBA, BCA, B.Sc and B.Com programmes
-                  from trusted universities, all in one place.
+                  Explore online degree programmes, university courses,
+                  certificates and short courses from Indian and international
+                  providers. Compare the available details, then verify fees,
+                  eligibility and recognition with the institution.
                 </p>
 
                 <div class="oe-hero-actions">
@@ -937,8 +937,8 @@ export default function OnlineEducationPage() {
                 </div>
 
                 <div class="oe-hero-trust" aria-label="Online education benefits">
-                  <span><i aria-hidden="true">♧</i>Top Universities</span>
-                  <span><i aria-hidden="true">▱</i>100% Online</span>
+                  <span><i aria-hidden="true">♧</i>Provider Options</span>
+                  <span><i aria-hidden="true">▱</i>Course Discovery</span>
                   <span><i aria-hidden="true">✧</i>Flexible Learning</span>
                 </div>
               </div>
@@ -985,7 +985,7 @@ export default function OnlineEducationPage() {
                   <select id="oe-hero-level"><option value="">All Levels</option>${levels.map((level) => `<option value="${level}">${level}</option>`).join("")}</select>
                 </label>
                 <label class="oe-hero-filter-field">
-                 
+
                 </label>
                 <button class="oe-button oe-primary oe-submit" type="submit"><span aria-hidden="true">⌕</span> Search</button>
               </form>
@@ -993,11 +993,72 @@ export default function OnlineEducationPage() {
           </div>
         </section>
 
+        <section class="oe-seo-intro" aria-labelledby="oe-seo-intro-title">
+          <div class="oe-container oe-seo-intro-inner">
+            <p class="oe-eyebrow">ONLINE LEARNING GUIDE</p>
+            <h2 id="oe-seo-intro-title">Explore online education in India</h2>
+            <p class="oe-seo-intro-lead">
+              Online education gives learners access to courses and academic
+              programmes through digital learning platforms. Depending on the
+              institution and delivery mode, an option may be an online degree,
+              an Open and Distance Learning (ODL) programme, a diploma, a
+              professional certificate or a short course. These modes and
+              credentials are not interchangeable. Compare online degree
+              programmes in India with online courses for students, and check
+              the exact qualification and awarding institution before enrolling.
+              Use the programme finder to explore options such as online MBA
+              and MCA programmes where they are listed, then confirm current
+              eligibility, fees and delivery details with the provider.
+            </p>
+            <div class="oe-seo-intro-grid">
+              <article>
+                <h3>Online degree programmes in India</h3>
+                <p>
+                  Compare undergraduate and postgraduate programmes by the
+                  awarding institution, subject, duration, eligibility,
+                  delivery format and published fee structure.
+                </p>
+              </article>
+              <article>
+                <h3>Online courses for students</h3>
+                <p>
+                  Short courses and certificates can focus on a specific skill
+                  or subject. Check the course provider, assessment method,
+                  certificate issuer and any additional charges.
+                </p>
+              </article>
+              <article>
+                <h3>Compare online programmes before you enrol</h3>
+                <p>
+                  Review the curriculum, learner support, examination format,
+                  total programme cost and official admission requirements.
+                  Use current information from the institution itself.
+                </p>
+              </article>
+            </div>
+            <aside class="oe-recognition-note" aria-label="Important recognition information">
+              <strong>Check recognition for your admission session</strong>
+              <p>
+                For online and Open and Distance Learning (ODL) higher-education
+                programmes in India, check the official UGC-DEB lists for the
+                exact institution, programme, mode and admission session. A
+                previous session's recognition does not automatically confirm
+                recognition for a later session. Also review the institution's
+                own programme page and the current student admission guidance.
+                <a href="#online-education-lead-form" data-oe-lead-topic="UGC-DEB recognition check" data-oe-lead-programme="Official UGC-DEB recognition check" data-oe-lead-provider="UGC Distance Education Bureau">Request help checking the official UGC-DEB portal <span aria-hidden="true">→</span></a>
+                <a href="#online-education-lead-form" data-oe-lead-topic="UGC-DEB recognition FAQ guidance" data-oe-lead-programme="UGC-DEB recognition FAQ guidance" data-oe-lead-provider="UGC Distance Education Bureau">Ask about UGC-DEB recognition FAQs <span aria-hidden="true">→</span></a>
+                <a href="#online-education-lead-form" data-oe-lead-topic="DEB-ID and student admission guidance" data-oe-lead-programme="DEB-ID and student admission guidance" data-oe-lead-provider="UGC Distance Education Bureau">Request DEB-ID and admission guidance <span aria-hidden="true">→</span></a>
+                <a href="#online-education-lead-form" data-oe-lead-topic="UGC-DEB recognition check">Ask StepInStudents for help understanding the check <span aria-hidden="true">→</span></a>
+              </p>
+            </aside>
+          </div>
+        </section>
+
         <section class="oe-study-guide" id="oe-study-guide" aria-label="Online programme and institution paths by country" hidden>
           <header class="oe-study-guide-header"><div><p class="oe-eyebrow">CAREER STUDY PATHS</p><h2>Choose your country path</h2></div><button class="oe-study-guide-close" type="button" data-close-study-guide aria-label="Close study paths">×</button></header>
           <div class="oe-study-guide-layout"><nav class="oe-study-guide-sidebar" aria-label="Choose a destination">
             ${careerStudyPaths.map((item, index) => `<button type="button" class="oe-study-guide-country${index === 0 ? " is-active" : ""}" data-study-guide-select="${item.country}" aria-pressed="${index === 0}">${item.country}<span aria-hidden="true">→</span></button>`).join("")}
-          </nav><div class="oe-study-guide-content" id="oe-study-guide-content" aria-live="polite"><p class="oe-study-guide-empty">Loading countries from the online programme catalogue…</p></div></div>
+          </nav><div class="oe-study-guide-content" id="oe-study-guide-content" aria-live="polite"><p class="oe-study-guide-empty">Choose a country to explore the institutions and programmes currently listed for that destination. Confirm delivery mode, availability and entry requirements with the provider.</p></div></div>
         </section>
 
 
@@ -1005,11 +1066,12 @@ export default function OnlineEducationPage() {
   <div class="oe-container">
     <div class="oe-section-head oe-trending-heading">
       <div>
-        <p class="oe-eyebrow">TRENDING COURSES</p>
-        <h2>Get Future-Ready with <span>AI</span></h2>
+        <p class="oe-eyebrow">POPULAR ONLINE LEARNING AREAS</p>
+        <h2>Explore online courses by subject</h2>
         <p>
-          Explore popular learning topics and discover programmes
-          from established online learning providers.
+          Browse subject catalogues from online learning providers. Course
+          titles, levels, duration, fees and certificates vary by individual
+          listing, so check the provider's official page before enrolling.
         </p>
       </div>
 
@@ -1030,11 +1092,11 @@ export default function OnlineEducationPage() {
         <div class="oe-trending-track" data-trending-track>
           ${[
               {
-                  title: "Foundations of Computer Science",
-                  provider: "Coursera",
+                  title: "Computer Science & IT courses",
+                  provider: "Coursera catalogue",
                   subject: "Computer Science & IT",
-                  level: "Short Course",
-                  duration: "Self-paced",
+                  level: "Subject catalogue",
+                  duration: "Varies by course",
                   initials: "CO",
                   image:
                       "https://images.unsplash.com/photo-151877" +
@@ -1044,11 +1106,11 @@ export default function OnlineEducationPage() {
                   query: "Computer Science",
               },
               {
-                  title: "Introduction to Artificial Intelligence",
-                  provider: "edX",
+                  title: "Artificial intelligence courses",
+                  provider: "edX catalogue",
                   subject: "Artificial Intelligence",
-                  level: "Professional Certificate",
-                  duration: "Check duration",
+                  level: "Subject catalogue",
+                  duration: "Varies by course",
                   initials: "ED",
                   image:
                       "https://images.unsplash.com/photo-167744" +
@@ -1058,11 +1120,11 @@ export default function OnlineEducationPage() {
                   query: "AI & Machine Learning",
               },
               {
-                  title: "Data Analysis Essentials",
-                  provider: "Coursera",
+                  title: "Data science courses",
+                  provider: "Coursera catalogue",
                   subject: "Data Science",
-                  level: "Certificate",
-                  duration: "Check duration",
+                  level: "Subject catalogue",
+                  duration: "Varies by course",
                   initials: "CO",
                   image:
                       "https://images.unsplash.com/photo-155128" +
@@ -1072,11 +1134,11 @@ export default function OnlineEducationPage() {
                   query: "Data Science",
               },
               {
-                  title: "Business and Management: Core Concepts",
-                  provider: "FutureLearn",
+                  title: "Business & management courses",
+                  provider: "FutureLearn catalogue",
                   subject: "Business & Management",
-                  level: "Short Course",
-                  duration: "Check duration",
+                  level: "Subject catalogue",
+                  duration: "Varies by course",
                   initials: "FL",
                   image:
                       "https://images.unsplash.com/photo-149736" +
@@ -1119,27 +1181,17 @@ export default function OnlineEducationPage() {
                 <div class="oe-trending-actions">
                   <a
                     class="oe-trending-view"
-                    href="${course.url}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >View Program</a>
-
-
-<button
-  type="button"
-  class="oe-trending-enquiry"
-  data-enquire-course="${course.title}"
->
-  Enroll
-</button>
-
+                    href="#online-education-lead-form"
+                    data-oe-lead-topic="Official provider catalogue enquiry"
+                    data-oe-lead-programme="${course.title}"
+                    data-oe-lead-provider="${course.provider}"
+                  >Request details about this provider catalogue</a>
+                  <a
+                    class="oe-trending-similar"
+                    href="#oe-programmes"
+                    data-subject="${course.query}"
+                  >View matching programmes →</a>
                 </div>
-
-                <button
-                  type="button"
-                  class="oe-trending-similar"
-                  data-find-similar="${course.query}"
-                >Find similar courses →</button>
               </div>
             </article>
           `,
@@ -1279,7 +1331,14 @@ export default function OnlineEducationPage() {
                     <div class="oe-section-head">
                       <div>
                         <p class="oe-eyebrow">INSTITUTION DISCOVERY</p>
-                        <h2>Explore universities</h2>
+                        <h2>Explore institutions</h2>
+                        <p>
+                          Directory profiles are starting points for research, not
+                          confirmation that an institution offers an online or ODL
+                          programme. Check the exact course, delivery mode and
+                          current admission-session status with the institution and
+                          the relevant official regulator before applying.
+                        </p>
 
                       </div>
                     </div>
@@ -1442,7 +1501,7 @@ export default function OnlineEducationPage() {
                           class="oe-button oe-outline"
                           data-view-institution-details="${institution.id}"
                         >
-                          Explore College
+                          View institution details
                         </button>
 
                         <button
@@ -1512,100 +1571,7 @@ export default function OnlineEducationPage() {
 
 
 
-<section class="oe-section oe-popular oe-trending oe-ms-section" id="oe-popular">
-  <div class="oe-container">
-    <div class="oe-ms-heading">
-      <h2>
-        Master Generative AI and
-        <span>get certified with Microsoft</span>
-      </h2>
-    </div>
-
-    <div class="oe-ms-carousel">
-      <button type="button" class="oe-ms-arrow" data-trending-prev
-        aria-label="Previous courses">←</button>
-
-      <div class="oe-ms-viewport">
-        <div class="oe-ms-track" data-trending-track>
-          ${[
-              {
-                  title: "Generative AI Mastery Certificate for Data Analysis",
-                  description: "Learn to use ChatGPT, Power BI, and more",
-                  imageTitle: "Generative AI for Data Analysis",
-                  query: "generative AI data analysis",
-              },
-              {
-                  title: "Build Foundational Generative AI Skills",
-                  description: "Learn to use Neural Network, llm, and more",
-                  imageTitle: "Generative AI for Software Development",
-                  query: "generative AI software development",
-              },
-              {
-                  title: "Introduction to Generative AI for Trainers",
-                  description: "Explore Claude, Microsoft 365 Copilot, and more",
-                  imageTitle: "Generative AI for Management",
-                  query: "generative AI business management",
-              },
-              {
-                  title: "Develop Generative AI Apps on Microsoft Foundry",
-                  description: "Explore ChatGPT, DALL-E, and more",
-                  imageTitle: "Generative AI for Content Creation",
-                  query: "generative AI content creation",
-              },
-          ]
-              .map(
-                  (course, index) => `
-            <article class="oe-ms-card">
-              <a class="oe-ms-banner"
-                href="https://learn.microsoft.com/en-us/training/"
-                target="_blank" rel="noopener noreferrer"
-                aria-label="Explore Microsoft Learn">
-                <img
-                  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=850&q=85"
-                  alt="${course.imageTitle}"
-                  loading="lazy">
-                <span class="oe-ms-banner-shade"></span>
-                <span class="oe-ms-banner-copy">
-                  <small>Microsoft Learn</small>
-                  <strong>${course.imageTitle}</strong>
-                </span>
-              </a>
-
-              <div class="oe-ms-card-body">
-                <p class="oe-ms-provider">Microsoft</p>
-                <h3>${course.title}</h3>
-                <p class="oe-ms-description">${course.description}</p>
-
-                <div class="oe-ms-meta">
-                  <span>▤ &nbsp; Certificate</span>
-                  <span>◷ &nbsp; 2 Months</span>
-                </div>
-
-                <div class="oe-ms-actions">
-                  <a class="oe-ms-view"
-                    href="https://learn.microsoft.com/en-us/training/"
-                    target="_blank" rel="noopener noreferrer">
-                    View Program
-                  </a>
-                  <button class="oe-ms-enquire" type="button"
-                    data-enquire-course="${course.title}">
-                    Enquire
-                  </button>
-                </div>
-              </div>
-            </article>
-          `,
-              )
-              .join("")}
-        </div>
-      </div>
-
-      <button type="button" class="oe-ms-arrow" data-trending-next
-        aria-label="Next courses">→</button>
-    </div>
-  </div>
-</section>
- <section class="oe-section oe-subject-section">
+<section class="oe-section oe-subject-section">
           <div class="oe-container">
             <div class="oe-section-head">
               <div>
@@ -1817,10 +1783,12 @@ export default function OnlineEducationPage() {
             <div class="oe-section-head">
               <div>
                 <p class="oe-eyebrow">MAKE AN INFORMED CHOICE</p>
-                <h2>Online, hybrid or on-campus?</h2>
+                <h2>Online, ODL, hybrid or on-campus?</h2>
                 <p>
-                  The experience depends on the institution and specific
-                  programme. Confirm details before applying.
+                  Online mode and Open and Distance Learning (ODL) are distinct
+                  delivery categories. The format, assessment and learner-support
+                  arrangements depend on the programme and institution. Confirm
+                  the mode shown in the official programme and recognition records.
                 </p>
               </div>
             </div>
@@ -1830,7 +1798,8 @@ export default function OnlineEducationPage() {
                 <thead>
                   <tr>
                     <th scope="col">Consideration</th>
-                    <th scope="col">Online / distance</th>
+                    <th scope="col">Online mode</th>
+                    <th scope="col">Open and Distance Learning (ODL)</th>
                     <th scope="col">Hybrid</th>
                     <th scope="col">On-campus</th>
                   </tr>
@@ -1840,45 +1809,52 @@ export default function OnlineEducationPage() {
                   ${[
                       [
                           "Flexibility",
-                          "May offer flexible schedules; check format",
-                          "Mix of online and in-person elements",
-                          "Often follows a campus timetable",
+                          "Remote learning; live-session and schedule requirements vary",
+                          "Flexible study arrangements; confirm materials and support format",
+                          "Combines remote and in-person components",
+                          "Usually follows a campus timetable",
                       ],
                       [
-                          "Campus attendance",
-                          "May not be required; verify programme",
-                          "Some attendance may be required",
+                          "Campus or centre attendance",
+                          "Check whether examinations or other activities require attendance",
+                          "Confirm any contact, practical, examination or learner-support requirements",
+                          "Some in-person attendance may be required",
                           "Usually includes campus attendance",
                       ],
                       [
                           "Tuition & additional costs",
-                          "Compare total and recurring fees",
+                          "Compare tuition, examination and platform charges",
+                          "Compare tuition, examination and any contact-centre costs",
                           "Check tuition and travel needs",
                           "Check tuition, housing and other costs",
                       ],
                       [
                           "Instructor interaction",
-                          "Format varies by provider",
+                          "Live and asynchronous interaction varies by provider",
+                          "Academic support and contact arrangements vary by programme",
                           "Online and in-person formats vary",
                           "Often includes in-person sessions",
                       ],
                       [
                           "Duration & assessment",
-                          "Check the programme details",
+                          "Check the programme schedule and assessment method",
+                          "Check the programme schedule and assessment method",
                           "Check delivery and assessment schedule",
                           "Check course structure and assessment",
                       ],
                       [
                           "Networking",
-                          "Online community varies",
+                          "Online community opportunities vary",
+                          "Learner community and support options vary",
                           "Can include online and campus contact",
                           "Campus-based opportunities vary",
                       ],
                       [
                           "Recognition & eligibility",
-                          "Verify with institution and regulator",
-                          "Verify specific award and requirements",
-                          "Verify specific award and requirements",
+                          "For Indian higher-education programmes, check the exact HEI, programme, mode and admission session on UGC-DEB",
+                          "For Indian higher-education programmes, check the exact HEI, programme, mode and admission session on UGC-DEB",
+                          "Verify the exact award, institution and applicable requirements",
+                          "Verify the exact award, institution and applicable requirements",
                       ],
                   ]
                       .map(
@@ -1952,17 +1928,17 @@ export default function OnlineEducationPage() {
               </a>
 
               <a
-                href="https://www.khanacademy.org/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#online-education-lead-form"
+                data-oe-lead-topic="Free learning resources enquiry"
+                data-oe-lead-provider="Khan Academy"
               >
                 Explore free learning resources <span>↗</span>
               </a>
 
               <a
-                href="https://www.coursera.org/financial-aid"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#online-education-lead-form"
+                data-oe-lead-topic="Financial aid information request"
+                data-oe-lead-provider="Coursera"
               >
                 Check provider financial-aid information <span>↗</span>
               </a>
@@ -2040,12 +2016,19 @@ export default function OnlineEducationPage() {
                           "eligibility, fees and award details.",
                   ],
                   [
-                      "Are online degrees recognized?",
-                      "Recognition depends on the awarding " +
-                          "institution, programme and " +
-                          "jurisdiction. Check with the relevant " +
-                          "official regulator or recognition " +
-                          "authority.",
+                      "Are online degrees recognized in India?",
+                      "Recognition depends on the institution, " +
+                          "the exact programme and the admission " +
+                          "session. For Indian online and Open and " +
+                          "Distance Learning higher-education " +
+                          "programmes, check the current institution, " +
+                          "programme and mode on the official " +
+                          '<a href="#online-education-lead-form" data-oe-lead-topic="UGC-DEB recognition FAQ guidance" data-oe-lead-programme="UGC-DEB recognition and admission-session check" data-oe-lead-provider="UGC Distance Education Bureau">StepInStudents UGC-DEB recognition guidance</a>. ' +
+                          "Review the institution's own programme page, " +
+                          "prohibited-programme guidance and any applicable " +
+                          "DEB-ID admission instructions. Do not assume " +
+                          "that recognition for a previous session " +
+                          "continues automatically.",
                   ],
                   [
                       "How can I compare tuition fees?",
@@ -2053,6 +2036,15 @@ export default function OnlineEducationPage() {
                           "currency and note whether each fee is " +
                           "total, annual or per term. Include " +
                           "additional costs where published.",
+                  ],
+                  [
+                      "What should I compare before choosing an online degree?",
+                      "Compare the awarding institution, exact " +
+                          "programme, curriculum, eligibility, " +
+                          "duration, assessment method, learner " +
+                          "support and total published fees. " +
+                          "Confirm recognition for your admission " +
+                          "session before paying or enrolling.",
                   ],
                   [
                       "Can I study for free online?",
@@ -2128,3 +2120,4 @@ export default function OnlineEducationPage() {
       </main>
     `;
 }
+

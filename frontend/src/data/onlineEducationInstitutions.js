@@ -279,8 +279,9 @@ export const onlineEducationInstitutions = [
             "BCA, BBA, B.Com, MBA and MCA. Classes " +
             "use a learning platform with live and " +
             "recorded lectures, and exams are held " +
-            "online. It holds UGC-DEB entitlement " +
-            "for specific online programmes. It is a " +
+            "online. UGC-DEB entitlement should be " +
+            "checked for the exact online programme " +
+            "and admission session. It is a " +
             "popular option for students who want a " +
             "branded private-university degree " +
             "online.",
@@ -369,9 +370,10 @@ export const onlineEducationInstitutions = [
             "by the JGI group. Its online programmes " +
             "cover management, commerce and computer " +
             "applications, including an online MBA. " +
-            "The online MBA is listed as UGC and " +
-            "AICTE approved, but confirm the current " +
-            "status before applying. Bengaluru's IT " +
+            "UGC-DEB entitlement and any applicable " +
+            "AICTE approval should be checked for the " +
+            "exact programme and admission session. " +
+            "Bengaluru's IT " +
             "and startup ecosystem gives the " +
             "university an industry-facing profile. " +
             "Learners get live sessions, recorded " +
@@ -773,3 +775,4 @@ export const onlineEducationInstitutions = [
         lastVerifiedAt: null,
     },
 ];
+

@@ -588,6 +588,18 @@ export function TopUGPGCollegesSection() {
                 directoryOverviewFor(college, record),
         };
     };
+
+    function removeExpiredAdmissionsClaims(value = "") {
+        return String(value)
+            .split(/(?<=[.!?])\s+/)
+            .filter(
+                (sentence) =>
+                    !/\b(admissions? open|applications? open|apply now|apply today|apply for 2026|admissions? for 2026|2026\s*[–-]\s*27)\b/i.test(sentence),
+            )
+            .join(" ")
+            .trim();
+    }
+
     const enrichedUgColleges = ugColleges.map(enrichFeaturedCollege);
     const enrichedPgColleges = pgColleges.map(enrichFeaturedCollege);
 
@@ -632,7 +644,9 @@ export function TopUGPGCollegesSection() {
                 actionLabel: "Explore College",
 
                 actionMode: "college-details",
-                overview: college.description || directoryOverviewFor(college, null),
+                overview: removeExpiredAdmissionsClaims(
+                    college.description || directoryOverviewFor(college, null),
+                ),
                 profileDetails: profileDetailsFor(college),
                 actionLayout: "home-directory-actions",
                 enquiryHref: `${level === "PG" ? "/colleges/pg" : "/colleges/ug"}?q=${encodeURIComponent(college.name)}&enquire=1`,
@@ -686,8 +700,9 @@ export function TopUGPGCollegesSection() {
 
 
                     <p>
-                        Discover top undergraduate and postgraduate
-                        Explore universities and colleges by undergraduate and postgraduate study. Each card links to the institution’s official site for current programme and admission details.
+                        Explore universities and colleges by undergraduate and postgraduate study.
+                        Each card links to the institution’s official site for current programme
+                        and admission details.
                     </p>
 
                 </div>
@@ -720,7 +735,7 @@ export function TopUGPGCollegesSection() {
 
 
                     <h2>
-                        Top UG Universities & Colleges in India
+                        Undergraduate Universities & Colleges in India
                     </h2>
 
                 </div>
@@ -764,7 +779,7 @@ export function TopUGPGCollegesSection() {
 
 
                     <h2>
-                        Top PG Colleges & Universities
+                        Postgraduate Colleges & Universities in India
                     </h2>
 
                 </div>

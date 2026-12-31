@@ -83,6 +83,18 @@ export default function InstitutionCard({ item, type = "college" }) {
               ? homeSchoolProfileDetails(name)
               : [];
     const showPhotoLabelOnCard = !["pre-school", "play-school"].includes(type);
+    const unverifiedHomeMetricTypes = new Set([
+        "school",
+        "pre-school",
+        "play-school",
+        "company",
+        "scholarship",
+        "ranking",
+        "top-list",
+        "comparison",
+        "education-news",
+    ]);
+    const showMetrics = !unverifiedHomeMetricTypes.has(type);
     const logoInitials = String(name)
         .split(/\s+/)
         .filter(Boolean)
@@ -127,7 +139,7 @@ export default function InstitutionCard({ item, type = "college" }) {
 
 
                 ${
-                    score && detailsOnCard
+                    score && detailsOnCard && showMetrics
                         ? `
                             <span class="institution-card-score">
                                 ${score}/10
@@ -138,7 +150,7 @@ export default function InstitutionCard({ item, type = "college" }) {
 
 
                 ${
-                    rank && detailsOnCard
+                    rank && detailsOnCard && showMetrics
                         ? `
                             <span class="institution-card-rank">
                                 #${rank}
@@ -201,7 +213,7 @@ export default function InstitutionCard({ item, type = "college" }) {
                 <div class="institution-card-rating-row">
 
                     ${
-                        rating && detailsOnCard
+                        rating && detailsOnCard && showMetrics
                             ? `
                                 <span class="institution-card-rating">
                                     ★ ${rating}/5
@@ -211,7 +223,7 @@ export default function InstitutionCard({ item, type = "college" }) {
                     }
 
                     ${
-                        reviews && detailsOnCard
+                        reviews && detailsOnCard && showMetrics
                             ? `
                                 <span class="institution-card-reviews">
                                     ${reviews} reviews
@@ -224,7 +236,7 @@ export default function InstitutionCard({ item, type = "college" }) {
 
 
                 ${
-                    fees
+                    fees && showMetrics
                         ? `
                             <div class="institution-card-fees">
 
@@ -243,7 +255,7 @@ export default function InstitutionCard({ item, type = "college" }) {
 
 
                 ${
-                    ranking && detailsOnCard
+                    ranking && detailsOnCard && showMetrics
                         ? `
                             <div class="institution-card-ranking">
                                 ${ranking}
@@ -282,7 +294,7 @@ export default function InstitutionCard({ item, type = "college" }) {
 
 
                     ${
-                        fees
+                        fees && showMetrics
                             ? `
                                 <button
                                     type="button"

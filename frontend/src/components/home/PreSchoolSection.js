@@ -160,7 +160,7 @@ export const preSchoolListings = [
 ];
 
 export function PreSchoolSection() {
-    const preSchools = preSchoolListings;
+    const preSchools = getProvidedEarlyLearningListings("preschool");
 
     function createCard(school) {
         return InstitutionCard({
@@ -196,7 +196,9 @@ export function PreSchoolSection() {
                 actionLayout: "home-directory-actions",
                 actionHref: `/schools?category=preschool&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}`,
                 enquiryHref: `/schools?category=preschool&q=${encodeURIComponent(school.name)}&institution=${encodeURIComponent(school.name)}&location=${encodeURIComponent(school.location || "")}&enquire=1`,
-                overview: school.highlight || school.ranking || school.program || "",
+                overview: school.rankingNote || /\b(top|rank(?:ed|ing)?|rated|best|leading)\b/i.test(school.highlight || "")
+                    ? "Directory listing. Confirm centre-specific programmes, fees and facilities with the provider."
+                    : school.highlight || school.program || "",
 
                 actionLabel: "Explore Pre School",
             },
@@ -229,15 +231,14 @@ export function PreSchoolSection() {
 
 
                     <h2>
-                        Top Pre Schools in India
+                        Pre-Schools in India
                     </h2>
 
 
                     <p>
-                        Explore leading pre schools and preschools offering
-                        early childhood education, foundational learning,
-                        activity-based learning, child development and
-                        child-friendly environments.
+                        Browse preschool listings by location and learning stage.
+                        Confirm the current programme, facilities, fees and
+                        admission requirements with the individual centre.
                     </p>
 
                 </div>

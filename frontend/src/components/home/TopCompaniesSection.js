@@ -306,7 +306,7 @@ export function TopCompaniesSection() {
                     </span>
 
                     <h2>
-                        Top Companies to Work For in India
+                        Companies &amp; Career Opportunities in India
                     </h2>
 
                     <p>
@@ -372,7 +372,7 @@ export function TopCompaniesSection() {
                 >
 
                     <span class="top-companies-view-all-text">
-                        Browse Top Companies
+                        Browse Companies
                     </span>
 
                     <span>

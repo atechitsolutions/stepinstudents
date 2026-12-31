@@ -9,27 +9,6 @@ function escapeHtml(value) {
         .replaceAll("'", "&#039;");
 }
 
-const fallbackItems = [
-    {
-        icon: "🎓",
-        title: "Kashi Tamil Sangamam 5.0 scheduled for Nov 28–Dec 12",
-        subtitle: "Ministry of Education · 4 Nov 2026",
-        targetUrl: "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2332761&lang=2&reg=48",
-    },
-    {
-        icon: "📰",
-        title: "UGC publishes the Fifth Amendment to its degree specifications",
-        subtitle: "University Grants Commission · 27 Aug 2026",
-        targetUrl: "https://www.ugc.gov.in/regulations/UGC_Regulations_university",
-    },
-    {
-        icon: "🌐",
-        title: "UGC invites institutions for online and distance programmes in 2027",
-        subtitle: "University Grants Commission · 31 Aug 2026",
-        targetUrl: "https://www.ugc.gov.in/notices",
-    },
-];
-
 function safeExternalUrl(value) {
     try {
         const url = new URL(value, window.location.origin);
@@ -39,49 +18,67 @@ function safeExternalUrl(value) {
     }
 }
 
-function renderTickerItems(items) {
-    // Repeat a complete set so the CSS -50% animation loops without a blank gap.
-    return [...items, ...items]
+function renderTickerItems(items, emptyMessage) {
+    const validItems = Array.isArray(items)
+        ? items.filter((item) => item && String(item.title || "").trim())
+        : [];
+
+    if (!validItems.length) {
+        return `
+            <div class="premium-ticker-item current-affairs-empty">
+                <div class="premium-ticker-item-icon" aria-hidden="true">📰</div>
+                <div class="premium-ticker-item-content">
+                    <strong>${escapeHtml(emptyMessage)}</strong>
+                    <span>Check back for published updates.</span>
+                </div>
+            </div>
+        `;
+    }
+
+    return [...validItems, ...validItems]
         .map((item, index) => {
             const content = `
-            <div class="premium-ticker-item">
-                <div class="premium-ticker-item-icon">${escapeHtml(item.icon || "📢")}</div>
-                <div class="premium-ticker-item-content">
-                    <strong>${escapeHtml(item.title)}</strong>
-                    <span>${escapeHtml(item.subtitle || "Current Affairs")}</span>
+                <div class="premium-ticker-item">
+                    <div class="premium-ticker-item-icon" aria-hidden="true">${escapeHtml(item.icon || "📢")}</div>
+                    <div class="premium-ticker-item-content">
+                        <strong>${escapeHtml(item.title)}</strong>
+                        <span>${escapeHtml(item.subtitle || "Current Affairs")}</span>
+                    </div>
                 </div>
-            </div>`;
+            `;
             const targetUrl = safeExternalUrl(item.targetUrl);
-            const duplicateAttributes =
-                index >= items.length ? 'aria-hidden="true" tabindex="-1"' : "";
+            const duplicateAttributes = index >= validItems.length
+                ? 'aria-hidden="true" tabindex="-1"'
+                : "";
 
             return targetUrl
                 ? `<a class="premium-ticker-item-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" ${duplicateAttributes}>${content}</a>`
-                : `<div ${index >= items.length ? 'aria-hidden="true"' : ""}>${content}</div>`;
+                : `<div ${index >= validItems.length ? 'aria-hidden="true"' : ""}>${content}</div>`;
         })
         .join("");
 }
 
 export default function CurrentAffairs() {
     const section = `
-        <section class="premium-ticker-section current-affairs-ticker-section">
+        <section class="premium-ticker-section current-affairs-ticker-section" aria-label="Education current affairs">
             <div class="premium-ticker">
                 <div class="premium-ticker-label">
-                    <div class="ticker-label-icon">📰</div>
+                    <div class="ticker-label-icon" aria-hidden="true">📰</div>
                     <div class="ticker-label-text">
                         <strong>CURRENT AFFAIRS</strong>
-                        <span>Education &amp; Career News</span>
+                        <span>Education &amp; Career Updates</span>
                     </div>
                 </div>
                 <div class="premium-ticker-window">
                     <div class="premium-ticker-track" data-current-affairs-track>
-                        ${renderTickerItems(fallbackItems)}
+                        ${renderTickerItems([], "No current affairs updates have been published yet.")}
                     </div>
                 </div>
-                <button type="button" class="premium-ticker-arrow" aria-label="Current affairs" disabled>→</button>
+                <a class="premium-ticker-arrow" href="/latest-news" aria-label="Browse latest education news">→</a>
             </div>
-            <div class="premium-ticker-progress"><span></span></div>
-        </section>`;
+            <div class="premium-ticker-progress" aria-hidden="true"><span></span></div>
+        </section>
+    `;
 
     setTimeout(async () => {
         const track = document.querySelector("[data-current-affairs-track]");
@@ -89,11 +86,16 @@ export default function CurrentAffairs() {
 
         try {
             const response = await getCurrentAffairs();
-            const items = Array.isArray(response) ? response : [];
-            track.innerHTML = renderTickerItems(items.length ? items : fallbackItems);
+            track.innerHTML = renderTickerItems(
+                Array.isArray(response) ? response : [],
+                "No current affairs updates have been published yet.",
+            );
         } catch (error) {
             console.error("Failed to load current affairs:", error);
-            track.innerHTML = renderTickerItems(fallbackItems);
+            track.innerHTML = renderTickerItems(
+                [],
+                "Current affairs updates are temporarily unavailable.",
+            );
         }
     }, 0);
 

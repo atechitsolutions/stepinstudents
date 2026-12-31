@@ -267,14 +267,28 @@ export function RankingsSection() {
 
     const allRankings = [...nationalRankings, ...categoryRankings];
 
+    const directoryLabels = {
+        "Top Universities": ["University Directory", "Universities"],
+        "Top Colleges": ["College Directory", "Colleges"],
+        "Top Schools": ["School Directory", "Schools"],
+        "Engineering Rankings": ["Engineering Colleges", "Engineering"],
+        "Management Rankings": ["Management Institutions", "Management"],
+        "Medical Rankings": ["Medical Colleges", "Medical"],
+        "Top Pre-Schools": ["Pre-School Directory", "Pre-Schools"],
+        "Top Play Schools": ["Play School Directory", "Play Schools"],
+        "Top Boarding Schools": ["Boarding School Directory", "Boarding Schools"],
+    };
+
     function createRankingCard(rankingItem) {
+        const [directoryTitle, directoryCategory] =
+            directoryLabels[rankingItem.name] || [rankingItem.name, rankingItem.category];
         return InstitutionCard({
             item: {
                 rank: rankingItem.rank,
 
-                name: rankingItem.name,
+                name: directoryTitle,
 
-                category: rankingItem.category,
+                category: directoryCategory,
 
                 location: rankingItem.location,
 
@@ -288,7 +302,7 @@ export function RankingsSection() {
 
                 ranking: rankingItem.ranking,
 
-                highlight: rankingItem.highlight,
+                highlight: "Browse this directory category and verify institution details before applying.",
 
                 image: rankingItem.image,
 
@@ -340,17 +354,18 @@ export function RankingsSection() {
                 <div class="rankings-intro-content">
 
                     <span class="rankings-eyebrow">
-                        🏆 EDUCATION RANKINGS
+                        🏫 EDUCATION DIRECTORIES
                     </span>
 
 
                     <h2>
-                        Atech Review &amp; Analysis
+                        Explore Education Categories
                     </h2>
 
 
                     <p>
-                        Education rankings in India, guided by Atech’s independent review of academics, programmes, facilities, and publicly available information.
+                        Browse directory categories for universities, colleges, schools and study fields.
+                        Compare the information available and confirm current details with each institution.
                     </p>
 
                 </div>
@@ -363,8 +378,8 @@ export function RankingsSection() {
                     </strong>
 
                     <span>
-                        Featured<br>
-                        Rankings
+                        Directory<br>
+                        Categories
                     </span>
 
                 </div>
@@ -372,7 +387,7 @@ export function RankingsSection() {
             </div>
 
             <div class="rankings-filter-bar">
-                <label for="rankings-category-filter">Browse rankings by category</label>
+                <label for="rankings-category-filter">Browse directories by category</label>
                 <select id="rankings-category-filter" aria-controls="rankings-carousel-track">
                     <option value="all">All categories</option>
                     <option value="universities">Universities</option>
@@ -406,7 +421,7 @@ export function RankingsSection() {
                 <button
                     type="button"
                     class="rankings-next"
-                    aria-label="Show next education rankings in India"
+                    aria-label="Show more education directory categories"
                 >
 
                     <span>

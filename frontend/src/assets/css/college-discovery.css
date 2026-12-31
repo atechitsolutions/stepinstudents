@@ -1636,3 +1636,130 @@
 .college-directory-page{background-image:linear-gradient(120deg,rgba(245,248,252,.62),rgba(237,245,253,.68)),url('/images/universities/university-of-stuttgart-campus.jpg');background-position:center top;background-size:100% 480px;background-repeat:no-repeat;background-attachment:scroll}
 
 .college-directory-page{position:relative;isolation:isolate;background-image:none!important}.college-directory-page::before{content:'';position:absolute;z-index:-1;top:0;right:0;left:0;height:440px;pointer-events:none;background-image:url('/images/universities/university-of-stuttgart-campus.jpg');background-position:center top;background-size:cover;background-repeat:no-repeat}@media(max-width:680px){.college-directory-page::before{height:360px}}
+
+/* Helpful, page-specific copy for the domestic college directories. */
+.college-directory-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.8fr);
+    gap: clamp(22px, 4vw, 48px);
+    align-items: start;
+    margin: 34px 0 48px;
+    padding: clamp(22px, 3.5vw, 34px);
+    border: 1px solid var(--cd-line);
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ffffff, #f4f8fc);
+    box-shadow: 0 12px 30px rgba(26, 69, 111, 0.05);
+}
+.college-directory-intro-copy h2,
+.college-directory-guidance > h2 {
+    margin: 10px 0 12px;
+    color: var(--cd-ink);
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+.college-directory-intro-copy p,
+.college-directory-checklist li,
+.college-directory-guidance-grid p {
+    color: var(--cd-muted);
+    font-size: 0.96rem;
+    line-height: 1.7;
+}
+.college-directory-intro-copy p {
+    max-width: 760px;
+    margin: 0;
+}
+.college-directory-checklist {
+    padding: 20px 22px;
+    border: 1px solid #dbe7f1;
+    border-radius: 16px;
+    background: #fff;
+}
+.college-directory-checklist h3 {
+    margin: 0 0 10px;
+    color: var(--cd-ink);
+    font-size: 1rem;
+}
+.college-directory-checklist ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 19px;
+}
+.college-directory-checklist li {
+    padding-left: 2px;
+    font-size: 0.88rem;
+}
+.college-directory-page .college-directory-heading > div {
+    flex: 1;
+    max-width: 900px;
+}
+.college-directory-page .college-directory-heading p {
+    max-width: 850px;
+    margin: 12px 0 0;
+}
+.college-directory-page .college-filter-note {
+    max-width: 980px;
+    margin: 14px 0 0;
+    color: #60758a;
+    line-height: 1.6;
+}
+.college-directory-guidance {
+    margin: 48px 0 20px;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--cd-line);
+    border-radius: 20px;
+    background: #f7fafd;
+}
+.college-directory-guidance > h2 {
+    margin-top: 0;
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+}
+.college-directory-guidance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.college-directory-guidance-grid article {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e0e9f1;
+    border-radius: 14px;
+    background: #fff;
+}
+.college-directory-guidance-grid h3 {
+    margin: 0 0 7px;
+    color: var(--cd-ink);
+    font-size: 0.98rem;
+}
+.college-directory-guidance-grid p {
+    margin: 0;
+    font-size: 0.88rem;
+}
+.college-directory-page .college-level-tabs a:focus-visible,
+.college-directory-page .college-back-link:focus-visible,
+.college-directory-page .college-button:focus-visible,
+.college-home-page .college-home-listing a:focus-visible {
+    outline: 3px solid rgba(23, 105, 189, 0.5);
+    outline-offset: 3px;
+}
+@media (max-width: 800px) {
+    .college-directory-intro {
+        grid-template-columns: 1fr;
+    }
+    .college-directory-guidance-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .college-directory-intro {
+        margin: 26px 0 36px;
+        padding: 20px;
+    }
+    .college-directory-guidance-grid {
+        grid-template-columns: 1fr;
+    }
+    .college-directory-guidance {
+        margin-top: 34px;
+    }
+}

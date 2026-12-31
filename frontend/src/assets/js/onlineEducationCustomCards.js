@@ -44,7 +44,8 @@ function renderSubjectCard(card) {
 }
 
 function renderPopularCard(card) {
-    const safeLink = /^https?:\/\//i.test(card.link || "") ? card.link : "#oe-programmes";
+    const isExternal = /^https?:\/\//i.test(card.link || "");
+    const safeLink = isExternal ? "#online-education-lead-form" : "#oe-programmes";
     return `
         <article class="oe-popular-card oe-admin-added-card">
             ${card.image ? `<div class="oe-admin-card-photo" ${imageStyle(card.image)}></div>` : ""}
@@ -52,7 +53,7 @@ function renderPopularCard(card) {
             <p class="oe-programme-subject">${escapeHTML(card.subject || card.subtitle || "Online learning")}</p>
             <h3>${escapeHTML(card.title)}</h3>
             <p>${escapeHTML(card.description)}</p>
-            <div class="oe-popular-actions"><a href="${escapeHTML(safeLink)}" ${safeLink.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>Explore card ↗</a></div>
+            <div class="oe-popular-actions"><a href="${escapeHTML(safeLink)}" ${isExternal ? `data-oe-lead-programme="${escapeHTML(card.title)}" data-oe-lead-topic="Programme information request" data-oe-lead-provider="${escapeHTML(card.provider || "")}"` : ""}>${isExternal ? "Request details →" : "Explore card →"}</a></div>
         </article>
     `;
 }
@@ -73,7 +74,7 @@ function renderImageTile(card, section) {
             <span class="oe-platform-kicker">${escapeHTML(card.subtitle || "STEPINSTUDENTS")}</span>
             <h3>${escapeHTML(card.title)}</h3>
             <p>${escapeHTML(card.description)}</p>
-            ${/^https?:\/\//i.test(card.link || "") ? `<a class="oe-platform-external" href="${escapeHTML(card.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(card.provider || "Provider website")} ↗</a>` : ""}
+            ${/^https?:\/\//i.test(card.link || "") ? `<a class="oe-platform-external" href="#online-education-lead-form" data-oe-lead-topic="Platform information request" data-oe-lead-provider="${escapeHTML(card.provider || card.title || "")}">Request platform details →</a>` : ""}
             <a class="oe-platform-local" href="#oe-programmes">Explore options on StepInStudents <span>→</span></a>
         </article>
     `;
@@ -84,7 +85,8 @@ function renderInstitutionCard(card) {
     const level = card.level || "Online Degree";
     const subject = card.subject || "Other";
     const mode = card.mode || "Fully online";
-    const destination = /^https?:\/\//i.test(card.link || "") ? card.link : "#oe-programmes";
+    const isExternal = /^https?:\/\//i.test(card.link || "");
+    const destination = isExternal ? "#online-education-lead-form" : "#oe-programmes";
 
     return `
         <article class="oe-provider-card oe-institution-card oe-admin-added-card"
@@ -107,7 +109,7 @@ function renderInstitutionCard(card) {
                 .flatMap((value) => value.split("|"))
                 .map((value) => `<span>${escapeHTML(value)}</span>`)
                 .join("")}</div>
-            <div class="oe-institution-actions"><a href="${escapeHTML(destination)}" ${destination.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>View institution ↗</a></div>
+            <div class="oe-institution-actions"><a href="${escapeHTML(destination)}" ${isExternal ? `data-oe-lead-institution="${escapeHTML(card.title)}" data-oe-lead-topic="Institution information request"` : ""}>${isExternal ? "Request institution details →" : "View institution →"}</a></div>
         </article>
     `;
 }

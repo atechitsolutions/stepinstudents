@@ -372,10 +372,7 @@ const categories = {
 const labels = {
     type: "Institution type",
     place: "Location",
-    programs: "Programs / grades",
-    fees: "Fees shown",
-    rating: "Listing rating",
-    score: "Atech review score",
+    programs: "Programmes / grades listed",
 };
 const choices = [
     ["university", "Universities"],
@@ -415,7 +412,7 @@ export function InstitutionCompareSection() {
         <div class="institution-compare-result" aria-live="polite"><div class="institution-compare-result-heading"><span>COMPARISON</span><p class="institution-compare-summary"></p></div>
             <div class="institution-compare-column-head"><strong class="institution-compare-left-name">${list[0].name}</strong><strong class="institution-compare-right-name">${list[1].name}</strong></div>
             <div class="institution-compare-rows">${rows(list[0], list[1])}</div>
-            <small>Values come from the details currently listed on this site. “Not listed” means a detail is not currently shown.</small>
+            <small>Compare the institution type, location and programme categories listed here. Fees, eligibility and current programme availability should be confirmed on each institution’s official website.</small>
         </div>
     </section>`;
 }

@@ -1,4 +1,5 @@
 import { submitLeadSubmission } from "../../services/leadSubmissionService.js";
+import { bindOnlineEducationLeadForm } from "../../components/onlineeducationleadform.js";
 import { getOnlineEducationProgrammes } from "../../services/onlineEducationService.js";
 import { careerStudyPaths } from "../../data/careerStudyPaths.js";
 import { onlineEducationInstitutions } from "../../data/onlineEducationInstitutions.js";
@@ -16,7 +17,6 @@ import { renderOnlineEducationCustomCards } from "./onlineEducationCustomCards.j
 import { addProgrammeImages } from "../../utils/onlineEducationImages.js";
 
 const ENQUIRY_STORAGE_KEY = "educonnect-online-enquiries";
-const USE_EXISTING_ENQUIRY_FORM = false;
 
 const byId = (id) => document.getElementById(id);
 const CAMPUS_IMAGE_URLS = onlineEducationCampusImages;
@@ -137,14 +137,13 @@ function setMeta(selector, attribute, value, createTag) {
 }
 
 function updatePageMetadata() {
-    const title = "Online Education: Compare Courses & Degrees | StepInStudents";
+    const title = "Online Education in India: Courses & Degrees | StepInStudents";
     const description =
-        "Compare online courses, certificates, " +
-        "diplomas and degrees by subject, level, " +
-        "study mode and destination. Explore " +
-        "options from universities and learning " +
-        "providers.";
+        "Explore online education in India. Compare degree programmes and " +
+        "courses by subject, eligibility, fees and study mode. Verify " +
+        "recognition before applying.";
     const canonicalUrl = "https://stepinstudents.com/online-education/";
+    const socialImage = "https://stepinstudents.com/images/online-education-footer.jpg";
 
     document.title = title;
 
@@ -154,9 +153,12 @@ function updatePageMetadata() {
     setMeta('meta[property="og:title"]', "property", title, "meta");
     setMeta('meta[property="og:description"]', "property", description, "meta");
     setMeta('meta[property="og:url"]', "property", canonicalUrl, "meta");
+    setMeta('meta[property="og:image"]', "property", socialImage, "meta");
+    setMeta('meta[property="og:image:alt"]', "property", "Online education and online degree course discovery", "meta");
     setMeta('meta[name="twitter:card"]', "name", "summary_large_image", "meta");
     setMeta('meta[name="twitter:title"]', "name", title, "meta");
     setMeta('meta[name="twitter:description"]', "name", description, "meta");
+    setMeta('meta[name="twitter:image"]', "name", socialImage, "meta");
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
 
@@ -480,40 +482,146 @@ export async function initOnlineEducationPage() {
 
     const root = byId("online-education-page");
     if (!root) return;
+
+    // The page uses one first-party lead form for every programme,
+    // institution and provider-reference action.
+    bindOnlineEducationLeadForm();
+
+    const routeToLeadForm = ({
+        title = "",
+        provider = "",
+        level = "",
+        topic = "Online education enquiry",
+        institution = "",
+    } = {}) => {
+        const form = root.querySelector("#oe-lead-form");
+        const section = root.querySelector("#online-education-lead-form");
+        if (!form || !section) return;
+
+        const programmeField = form.elements.namedItem("programme");
+        const levelField = form.elements.namedItem("educationLevel");
+        const messageField = form.elements.namedItem("message");
+        const selectedItem = [title, provider].filter(Boolean).join(" — ").slice(0, 200);
+
+        if (programmeField && selectedItem) {
+            programmeField.value = selectedItem;
+            programmeField.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        const normalizedLevel = String(level || "").toLowerCase();
+        const levelValue =
+            /doctor|ph\.?d/.test(normalizedLevel) ? "Doctoral" :
+            /master|postgraduate|mba|mca/.test(normalizedLevel) ? "Master's" :
+            /bachelor|undergraduate/.test(normalizedLevel) ? "Bachelor's" :
+            /diploma/.test(normalizedLevel) ? "Diploma" :
+            /certificate/.test(normalizedLevel) ? "Certificate" : "";
+        if (levelField && levelValue) levelField.value = levelValue;
+
+        const hiddenFields = {
+            selectedInstitution: institution || (provider && provider === title ? provider : ""),
+            enquiryIntent: "Online education enquiry",
+            enquiryAction: topic,
+        };
+        Object.entries(hiddenFields).forEach(([name, value]) => {
+            let field = form.elements.namedItem(name);
+            if (!field) {
+                field = document.createElement("input");
+                field.type = "hidden";
+                field.name = name;
+                form.append(field);
+            }
+            field.value = String(value || "").slice(0, 200);
+        });
+
+        if (messageField) {
+            const previousAutoMessage = messageField.dataset.oeAutoMessage || "";
+            if (!messageField.value.trim() || messageField.value === previousAutoMessage) {
+                const summary = [title, provider].filter(Boolean).join(" from ");
+                const nextMessage = summary
+                    ? `I would like guidance about ${summary}. Please share current fees, eligibility, duration, admission details and any applicable recognition information for my intended admission session.`
+                    : `I would like guidance about ${topic}. Please share relevant course options and current admission information.`;
+                messageField.value = nextMessage.slice(0, 1500);
+                messageField.dataset.oeAutoMessage = messageField.value;
+            }
+        }
+
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(() => form.querySelector('[name="name"]')?.focus({ preventScroll: true }), 350);
+    };
+
+    // Keep Online Education visitors on StepInStudents: links carrying enquiry
+    // intent and every external HTTP(S) link are routed to the first-party form.
+    // This capture-phase delegate also handles cards inserted after page startup.
+    if (root.dataset.oeLeadRoutingBound !== "true") {
+        root.dataset.oeLeadRoutingBound = "true";
+        root.addEventListener("click", (event) => {
+            const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+            const anchor = target?.closest("a[href]");
+            if (!anchor || !root.contains(anchor)) return;
+
+            const carriesLeadIntent =
+                anchor.hasAttribute("data-oe-lead-topic") ||
+                anchor.hasAttribute("data-oe-lead-programme") ||
+                anchor.hasAttribute("data-oe-lead-institution");
+
+            const rawHref = anchor.getAttribute("href") || "";
+            let isExternalHttpLink = false;
+            try {
+                const destination = new URL(rawHref, window.location.href);
+                isExternalHttpLink =
+                    ["http:", "https:"].includes(destination.protocol) &&
+                    destination.origin !== window.location.origin;
+            } catch {
+                // Invalid and non-HTTP links are not treated as external URLs.
+            }
+
+            if (!carriesLeadIntent && !isExternalHttpLink) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+
+            const card = anchor.closest(
+                ".oe-trending-card, .oe-ms-card, .oe-institution-card, .oe-programme-card",
+            );
+            const cardTitle = card?.querySelector("h3")?.textContent?.trim() || "";
+            const cardProvider = card?.querySelector(
+                ".oe-trending-provider, .oe-ms-provider, .oe-course-card-provider",
+            )?.textContent?.trim() || "";
+
+            routeToLeadForm({
+                title:
+                    anchor.dataset.oeLeadProgramme ||
+                    anchor.dataset.oeLeadInstitution ||
+                    cardTitle ||
+                    anchor.dataset.oeLeadTopic ||
+                    anchor.textContent.trim(),
+                provider: anchor.dataset.oeLeadProvider || cardProvider,
+                level: anchor.dataset.oeLeadLevel || "",
+                topic:
+                    anchor.dataset.oeLeadTopic ||
+                    (isExternalHttpLink
+                        ? "Official provider information request"
+                        : anchor.textContent.trim()) ||
+                    "Online education enquiry",
+                institution: anchor.dataset.oeLeadInstitution || "",
+            });
+        }, true);
+    }
+
     bindCourseCarousels(root);
 
     root.querySelectorAll("[data-enquire-course]").forEach((button) => {
+        if (button.dataset.oeLeadBound === "true") return;
+        button.dataset.oeLeadBound = "true";
         button.addEventListener("click", () => {
-            const courseName = button.dataset.enquireCourse;
-            const form = root.querySelector(
-                "#study-abroad-counselling, #oe-lead-form, #oe-lead-name",
-            );
-
-            const courseInput = root.querySelector(
-                'input[name="course"], input[name="courseInterest"], ' +
-                    'input[name="courseOrInstitution"], #oe-course-interest',
-            );
-
-            if (courseInput) {
-                courseInput.value = courseName;
-                courseInput.dispatchEvent(new Event("input", { bubbles: true }));
-                courseInput.dispatchEvent(new Event("change", { bubbles: true }));
-            }
-
-            const leadForm = root.querySelector(".oe-lead-form, #oe-lead-form");
-
-            const target = form || leadForm;
-
-            if (target) {
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                });
-            }
+            routeToLeadForm({
+                title: button.dataset.enquireCourse,
+                provider: button.dataset.oeLeadProvider || "",
+                topic: "Course enquiry",
+            });
         });
     });
-
-    if (!root) return;
 
     const results = byId("oe-programme-results");
 
@@ -1020,7 +1128,7 @@ export async function initOnlineEducationPage() {
         <div class="oe-dialog-actions">
             ${
                 officialProgramUrl
-                    ? `<a class="oe-button oe-primary" href="${escapeHTML(officialProgramUrl)}" target="_blank" rel="noopener noreferrer">Visit official programme page ↗</a>`
+                    ? `<a class="oe-button oe-primary" href="#online-education-lead-form" data-oe-lead-programme="${escapeHTML(programme.title)}" data-oe-lead-provider="${escapeHTML(programme.providerName || "")}" data-oe-lead-level="${escapeHTML(programme.educationLevel || "")}" data-oe-lead-topic="Programme information request">Request official programme details</a>`
                     : ""
             }
             <button
@@ -1074,12 +1182,6 @@ export async function initOnlineEducationPage() {
 
         const dialog = ensureDetailsDialog();
         dialog.classList.add("oe-institution-details-dialog");
-        const candidateInstitutionUrl = safeExternalUrl(directoryInstitution.url);
-        const institutionUrl =
-            candidateInstitutionUrl &&
-            new URL(candidateInstitutionUrl).origin !== window.location.origin
-                ? candidateInstitutionUrl
-                : "";
         const campusImage = safeExternalUrl(
             directoryInstitution.imageUrl || CAMPUS_IMAGE_URLS[directoryInstitution.id],
         );
@@ -1156,87 +1258,20 @@ export async function initOnlineEducationPage() {
     };
 
     const openEnquiry = (kind, id) => {
-        const subject =
-            kind === "institution"
-                ? ALL_DISCOVERY_INSTITUTIONS.find((item) => String(item.id) === String(id))
-                : programmes.find((item) => String(item.id) === String(id));
-
+        const subject = kind === "institution"
+            ? ALL_DISCOVERY_INSTITUTIONS.find((item) => String(item.id) === String(id)) ||
+              DOMESTIC_DISCOVERY_INSTITUTIONS.find((item) => String(item.id) === String(id))
+            : programmes.find((item) => String(item.id) === String(id));
         if (!subject) return;
 
-        // Close any open details popup first
         detailsDialog?.close();
-
-        // Optional: reuse a form that is already on the page
-        if (USE_EXISTING_ENQUIRY_FORM && scrollToExistingEnquiry(root)) {
-            return;
-        }
-
-        const title = kind === "institution" ? subject.name : subject.title;
-        const sub =
-            kind === "institution"
-                ? [subject.city, subject.country].filter(Boolean).join(" · ")
-                : [subject.providerName, subject.country].filter(Boolean).join(" · ");
-
-        const dialog = ensureEnquiryDialog();
-
-        dialog.innerHTML = `
-            <div class="oe-dialog-head">
-                <div>
-                    <p class="oe-eyebrow">FREE COUNSELLING ENQUIRY</p>
-                    <h2>${escapeHTML(title || "Enquiry")}</h2>
-                    <p>${escapeHTML(sub)}</p>
-                </div>
-
-                <button
-                    type="button"
-                    class="oe-icon-button"
-                    data-close-details
-                    aria-label="Close enquiry form"
-                >×</button>
-            </div>
-
-            <form class="oe-enquiry-form" data-oe-enquiry-form novalidate>
-                <input type="hidden" name="kind" value="${escapeHTML(kind)}">
-                <input type="hidden" name="itemId" value="${escapeHTML(id)}">
-
-                <label>Full name *
-                    <input name="fullName" autocomplete="name" required>
-                    <span class="oe-field-error" data-error-for="fullName"></span>
-                </label>
-
-                <label>Email *
-                    <input type="email" name="email" autocomplete="email" required>
-                    <span class="oe-field-error" data-error-for="email"></span>
-                </label>
-
-                <label>Phone / WhatsApp *
-                    <input type="tel" name="phone" autocomplete="tel" required>
-                    <span class="oe-field-error" data-error-for="phone"></span>
-                </label>
-
-                <label>Message (optional)
-                    <textarea name="message" rows="3"
-                        placeholder="Course, budget, start date, questions..."></textarea>
-                </label>
-
-                <label class="oe-enquiry-check">
-                    <input type="checkbox" name="consent" required>
-                    <span>I agree to be contacted about this enquiry. *</span>
-                </label>
-                <span class="oe-field-error" data-error-for="consent"></span>
-
-                <p class="oe-field-error" data-oe-form-status role="alert"></p>
-
-                <div class="oe-dialog-actions">
-                    <button type="submit" class="oe-button oe-primary">Send Enquiry</button>
-                    <button type="button" class="oe-button oe-outline" data-close-details>Cancel</button>
-                </div>
-            </form>
-        `;
-
-        if (!dialog.open) dialog.showModal();
-
-        dialog.querySelector('input[name="fullName"]')?.focus();
+        routeToLeadForm({
+            title: kind === "institution" ? subject.name : subject.title,
+            provider: kind === "institution" ? "" : subject.providerName || "",
+            level: kind === "institution" ? (subject.levels || []).join(", ") : subject.educationLevel || "",
+            topic: kind === "institution" ? "Institution information request" : "Programme enquiry",
+            institution: kind === "institution" ? subject.name : subject.providerName || "",
+        });
     };
 
     const sendEnquiry = async (payload) => {
@@ -2371,7 +2406,7 @@ export async function initOnlineEducationPage() {
                                         <td>
                                             ${
                                                 url
-                                                    ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Visit official site ↗</a>`
+                                                    ? `<a href="#online-education-lead-form" data-oe-lead-institution="${escapeHTML(item.name)}" data-oe-lead-topic="Institution information request">Request institution details</a>`
                                                     : "Not provided"
                                             }
                                         </td>
@@ -2600,13 +2635,15 @@ export async function initOnlineEducationPage() {
         const resultCount = byId("oe-result-count");
 
         if (resultCount) {
-            resultCount.textContent = "The discovery sample could not be loaded.";
+            resultCount.textContent = "Programme listings are temporarily unavailable.";
         }
 
         results.innerHTML = `
-            <p class="oe-load-error">
-                Please refresh the page to try again.
-            </p>
+            <div class="oe-load-error" role="status" aria-live="polite">
+                <p>Programme listings are temporarily unavailable. You can still use the comparison guide and learning resources on this page. Please try again later or check current programme information directly with the provider.</p>
+                <p>For Indian online and Open and Distance Learning higher-education programmes, request help checking the institution, programme, mode and admission session against the official <a href="#online-education-lead-form" data-oe-lead-topic="UGC-DEB recognition check" data-oe-lead-programme="UGC-DEB recognition and admission-session check" data-oe-lead-provider="UGC Distance Education Bureau">UGC-DEB information</a>.</p>
+            </div>
         `;
     }
 }
+

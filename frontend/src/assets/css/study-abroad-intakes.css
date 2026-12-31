@@ -1,3 +1,4 @@
+
 /* =========================================================
    STEPINSTUDENTS — STUDY ABROAD INTAKES
 ========================================================= */
@@ -123,49 +124,70 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     align-items: stretch;
+    width: 100%;
 }
 
 
 /* =========================================================
-   CARD
+   INTAKE CARD
 ========================================================= */
 
 .study-abroad-intake-card {
     position: relative;
     display: flex;
     flex-direction: column;
+
+    width: 100%;
+    max-width: none;
     min-width: 0;
-    min-height: 520px;
+
+    height: auto;
+    min-height: 560px;
+
+    box-sizing: border-box;
     padding: 25px;
+
     border: 1px solid #dce6ef;
     border-radius: 22px;
     background: #ffffff;
-    box-shadow:
-        0 12px 35px rgba(15, 23, 42, 0.055);
+
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.055);
+
     overflow: hidden;
+
+    /* No transform animation: keeps all top borders aligned */
     transition:
-        transform 220ms ease,
         border-color 220ms ease,
         box-shadow 220ms ease;
 }
 
+/* Blue top border */
 .study-abroad-intake-card::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    top: 0;
+    left: 0;
+    right: 0;
+
     height: 4px;
+
     background: linear-gradient(
         90deg,
         #2563eb,
         #60a5fa
     );
+
+    pointer-events: none;
 }
 
+/* Hover: shadow and border change without moving the card */
 .study-abroad-intake-card:hover {
-    transform: translateY(-7px);
+    transform: none !important;
+    translate: none !important;
+
     border-color: #b9d2ec;
-    box-shadow:
-        0 24px 50px rgba(15, 23, 42, 0.10);
+
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.10);
 }
 
 
@@ -185,23 +207,31 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 54px;
     height: 54px;
+    flex-shrink: 0;
+
     border: 1px solid #dbe8f4;
     border-radius: 15px;
     background: #eef5ff;
+
     font-size: 24px;
 }
 
 .intake-card-status {
     display: inline-flex;
     align-items: center;
+
     min-height: 29px;
     padding: 0 11px;
+
     border: 1px solid #dbe7f3;
     border-radius: 999px;
     background: #f7fbff;
+
     color: #2563eb;
+
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.5px;
@@ -216,13 +246,17 @@
 .intake-card-content {
     display: flex;
     flex-direction: column;
-    flex: 1;
+
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .intake-card-number {
     display: block;
     margin-bottom: 5px;
+
     color: #98a2b3;
+
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.2px;
@@ -230,7 +264,9 @@
 
 .intake-card-content h3 {
     margin: 0 0 14px;
+
     color: #111827;
+
     font-size: 25px;
     line-height: 1.2;
     letter-spacing: -0.7px;
@@ -246,8 +282,10 @@
     display: flex;
     align-items: center;
     gap: 9px;
+
     margin-bottom: 17px;
     padding: 11px 13px;
+
     border: 1px solid #e2eaf2;
     border-radius: 11px;
     background: #f8fbff;
@@ -257,10 +295,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 27px;
     height: 27px;
+    flex-shrink: 0;
+
     border-radius: 8px;
     background: #eaf2ff;
+
     font-size: 13px;
 }
 
@@ -277,7 +319,9 @@
 
 .intake-card-content > p {
     margin: 0 0 22px;
+
     color: #667085;
+
     font-size: 13px;
     line-height: 1.7;
 }
@@ -290,7 +334,11 @@
 .intake-card-details {
     display: flex;
     flex-direction: column;
+
     margin-top: auto;
+
+    flex-shrink: 0;
+
     border-top: 1px solid #e8edf2;
 }
 
@@ -299,7 +347,9 @@
     grid-template-columns: 34px minmax(0, 1fr);
     gap: 11px;
     align-items: start;
+
     padding: 14px 0;
+
     border-bottom: 1px solid #e8edf2;
 }
 
@@ -311,10 +361,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 32px;
     height: 32px;
+    flex-shrink: 0;
+
     border-radius: 9px;
     background: #f1f6fb;
+
     font-size: 14px;
 }
 
@@ -325,7 +379,9 @@
 .intake-card-detail > div > span {
     display: block;
     margin-bottom: 4px;
+
     color: #98a2b3;
+
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.65px;
@@ -334,10 +390,13 @@
 
 .intake-card-detail strong {
     display: block;
+
     color: #344054;
+
     font-size: 11px;
     line-height: 1.55;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 
@@ -349,28 +408,43 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
+    height: auto;
+
+    flex-shrink: 0;
+
     margin-top: 18px;
+    margin-bottom: 0;
+
     padding: 0 15px;
+
     border: 1px solid #d6e2ed;
     border-radius: 11px;
+
     background: #f7faff;
     color: #1d4ed8;
+
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
+
     cursor: pointer;
+
+    visibility: visible;
+    opacity: 1;
+
     transition:
         background 180ms ease,
         border-color 180ms ease,
-        color 180ms ease,
-        transform 180ms ease;
+        color 180ms ease;
 }
 
 .intake-explore-button span {
     font-size: 17px;
     line-height: 1;
+
     transition: transform 180ms ease;
 }
 
@@ -378,7 +452,8 @@
     border-color: #2563eb;
     background: #2563eb;
     color: #ffffff;
-    transform: translateY(-1px);
+
+    transform: none;
 }
 
 .intake-explore-button:hover span {
@@ -395,19 +470,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 25px;
+
     margin-top: 34px;
     padding: 22px 25px;
+
     border: 1px solid #dce7f1;
     border-radius: 18px;
+
     background: #ffffff;
-    box-shadow:
-        0 8px 25px rgba(15, 23, 42, 0.04);
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
 }
 
 .study-abroad-intakes-cta-content {
     display: flex;
     align-items: center;
     gap: 14px;
+
     min-width: 0;
 }
 
@@ -416,10 +495,13 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
+
     width: 44px;
     height: 44px;
+
     border-radius: 12px;
     background: #eef4ff;
+
     font-size: 19px;
 }
 
@@ -445,21 +527,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     flex: 0 0 auto;
     gap: 12px;
+
     min-height: 44px;
     padding: 0 17px;
+
     border: 0;
     border-radius: 10px;
+
     background: #2563eb;
     color: #ffffff;
+
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
+
     cursor: pointer;
-    transition:
-        background 180ms ease,
-        transform 180ms ease;
+
+    transition: background 180ms ease;
 }
 
 .study-abroad-intakes-cta-button span {
@@ -468,7 +555,7 @@
 
 .study-abroad-intakes-cta-button:hover {
     background: #1d4ed8;
-    transform: translateY(-1px);
+    transform: none;
 }
 
 
@@ -476,7 +563,7 @@
    TABLET
 ========================================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 1000px) and (min-width: 701px) {
 
     .study-abroad-intakes-timeline {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -484,8 +571,11 @@
 
     .study-abroad-intake-card:last-child {
         grid-column: 1 / -1;
-        max-width: calc(50% - 11px);
+
         width: 100%;
+        max-width: calc(50% - 11px);
+
+        justify-self: center;
         margin: 0 auto;
     }
 
@@ -521,17 +611,24 @@
 
     .study-abroad-intakes-timeline {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 18px;
     }
 
+    .study-abroad-intake-card,
     .study-abroad-intake-card:last-child {
         grid-column: auto;
-        max-width: none;
-    }
 
-    .study-abroad-intake-card {
-        min-height: auto;
+        width: 100%;
+        max-width: none;
+
+        min-height: 0;
+        height: auto;
+
+        margin: 0;
         padding: 21px;
+
+        transform: none !important;
+        translate: none !important;
     }
 
     .intake-card-header {
@@ -540,6 +637,11 @@
 
     .intake-card-content h3 {
         font-size: 22px;
+    }
+
+    .intake-explore-button {
+        width: 100%;
+        min-height: 48px;
     }
 
     .study-abroad-intakes-cta {
@@ -565,7 +667,8 @@
         font-size: 32px;
     }
 
-    .study-abroad-intake-card {
+    .study-abroad-intake-card,
+    .study-abroad-intake-card:last-child {
         padding: 18px;
         border-radius: 18px;
     }
@@ -612,41 +715,7 @@
     .intake-explore-button:hover,
     .study-abroad-intakes-cta-button:hover {
         transform: none;
+        translate: none;
     }
 
-}/* =========================================
-    COMPACT INTAKE CARDS
- ========================================= */
-
- .study-abroad-intake-card {
-    width: 100% !important;
-       max-width: 360px !important;
-       height: 460px !important;
-       min-height: 0 !important;
- }
-
-
- .study-abroad-intake-card > * {
-     margin-top: 0 !important;
-     margin-bottom: 0 !important;
- }
-
- /* Reduce internal spacing */
- .study-abroad-intake-card-content {
-     padding: 14px !important;
- }
-
- .study-abroad-intake-card h3 {
-     margin-bottom: 8px !important;
- }
-
- .study-abroad-intake-card p {
-     margin-bottom: 10px !important;
- }
-
- @media (max-width: 600px) {
-     .study-abroad-intake-card {
-         max-width: 100% !important;
-         height: auto !important;
-     }
- }
+}

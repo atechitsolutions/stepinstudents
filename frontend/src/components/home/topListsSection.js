@@ -6,19 +6,17 @@ export function TopListsSection() {
         {
             rank: "01",
 
-            name: "Top Schools in India",
+            name: "Schools in India",
 
-            category: "Best Schools",
+            category: "School Directory",
 
             program: "Schools & K-12 Education",
 
             location: "India",
 
             highlight:
-                "Explore top schools in India based on " +
-                "academics, facilities, reputation, " +
-                "school education and student " +
-                "opportunities.",
+                "Browse schools by curriculum, location and school type, including " +
+                "CBSE, ICSE and other school options.",
 
             image:
                 "https://images.unsplash.com/photo-150906" +
@@ -31,16 +29,16 @@ export function TopListsSection() {
         {
             rank: "02",
 
-            name: "Top Colleges in India",
+            name: "Colleges in India",
 
-            category: "Best Colleges",
+            category: "College Directory",
 
             program: "UG & PG Programs",
 
             location: "India",
 
             highlight:
-                "Discover top colleges in India across " +
+                "Browse colleges in India across " +
                 "streams, UG courses, PG courses and " +
                 "academic disciplines.",
 
@@ -55,16 +53,16 @@ export function TopListsSection() {
         {
             rank: "03",
 
-            name: "Top Universities in India",
+            name: "Universities in India",
 
-            category: "Best Universities",
+            category: "University Directory",
 
             program: "UG • PG • Research",
 
             location: "India",
 
             highlight:
-                "Explore top universities in India " +
+                "Browse universities in India " +
                 "offering undergraduate, postgraduate, " +
                 "research and professional degree " +
                 "programs.",
@@ -82,7 +80,7 @@ export function TopListsSection() {
         {
             rank: "04",
 
-            name: "Top Engineering Colleges",
+            name: "Engineering Colleges in India",
 
             category: "Engineering",
 
@@ -91,7 +89,7 @@ export function TopListsSection() {
             location: "India",
 
             highlight:
-                "Compare top engineering colleges in " +
+                "Browse engineering colleges in " +
                 "India through academics, B.Tech and " +
                 "M.Tech courses, placements, " +
                 "infrastructure and programs.",
@@ -107,7 +105,7 @@ export function TopListsSection() {
         {
             rank: "05",
 
-            name: "Top Management Colleges",
+            name: "Management Colleges in India",
 
             category: "MBA & Management",
 
@@ -116,7 +114,7 @@ export function TopListsSection() {
             location: "India",
 
             highlight:
-                "Explore top management colleges and " +
+                "Browse management colleges and " +
                 "business schools in India offering BBA, " +
                 "MBA and management programs.",
 
@@ -131,7 +129,7 @@ export function TopListsSection() {
         {
             rank: "06",
 
-            name: "Top Medical Colleges",
+            name: "Medical Colleges in India",
 
             category: "Medical Education",
 
@@ -140,7 +138,7 @@ export function TopListsSection() {
             location: "India",
 
             highlight:
-                "Discover top medical colleges in India " +
+                "Browse medical colleges in India " +
                 "offering MBBS, MD and healthcare " +
                 "education programs.",
 
@@ -197,13 +195,13 @@ export function TopListsSection() {
 
 
                     <h2>
-                        Top Education Lists in India
+                        Education Directories in India
                     </h2>
 
 
                     <p>
-                        Explore top schools, colleges, universities,
-                        engineering colleges, management colleges
+                        Browse schools, colleges, universities,
+                        engineering colleges, management institutions
                         and medical colleges in India across
                         different education categories.
                     </p>
@@ -218,8 +216,8 @@ export function TopListsSection() {
                     </strong>
 
                     <span>
-                        Featured<br>
-                        Lists
+                        Directory<br>
+                        Guides
                     </span>
 
                 </div>

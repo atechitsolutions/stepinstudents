@@ -71,6 +71,9 @@ export default function renderOnlineEducationLeadForm() {
             </div>
 
             <form class="lead3d-form" id="oe-lead-form">
+              <input type="hidden" name="selectedInstitution" value="">
+              <input type="hidden" name="enquiryIntent" value="Online education enquiry">
+              <input type="hidden" name="enquiryAction" value="">
               <div class="lead3d-field-grid">
                 <div class="lead3d-field">
                   <label for="oe-lead-name">Full name *</label>

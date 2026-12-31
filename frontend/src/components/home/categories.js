@@ -50,7 +50,7 @@ export default function Categories() {
                 "1797816-1043664bf78d?auto=format&fit=cro" +
                 "p&w=900&q=80",
             category: "Higher Education",
-            target: "#top-lists",
+            target: "/colleges",
             description:
                 "Explore colleges, degree courses, campuses, admissions and career opportunities.",
         },
@@ -62,7 +62,7 @@ export default function Categories() {
                 "https://images.unsplash.com/photo-156277" +
                 "4053-701939374585?auto=format&fit=crop&w" +
                 "=1200&q=85",
-            target: "#rankings",
+            target: "/colleges",
             category: "Higher Education",
             description:
                 "Explore universities, academic " +
@@ -135,7 +135,7 @@ export default function Categories() {
                 "https://images.unsplash.com/photo-152173" +
                 "7711867-e3b97375f902?auto=format&fit=cro" +
                 "p&w=1200&q=85",
-            target: "#jobs",
+            target: "#top-companies",
             category: "Career Opportunities",
             description:
                 "Explore internships, training programs " +
@@ -162,7 +162,7 @@ export default function Categories() {
                 "https://images.unsplash.com/photo-160676" +
                 "1568499-6d2451b23c66?auto=format&fit=cro" +
                 "p&w=1200&q=85",
-            target: "#certificate",
+            target: "/online-education",
             category: "Professional Learning",
             description:
                 "Explore professional certificates, " +
@@ -177,7 +177,7 @@ export default function Categories() {
                 "https://images.unsplash.com/photo-149805" +
                 "0108023-c5249f4df085?auto=format&fit=cro" +
                 "p&w=1200&q=85",
-            target: "#online-courses",
+            target: "/online-education",
             category: "Digital Learning",
             description:
                 "Learn new skills through online " +
